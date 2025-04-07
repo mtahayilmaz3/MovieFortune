@@ -1,0 +1,45 @@
+<html>
+<head>
+<title>MovieList.jsx</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #bcbec4;}
+.s4 { color: #d5b778;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MovieList.jsx</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">React from </span><span class="s2">'react'</span><span class="s3">;</span>
+<span class="s0">import </span><span class="s2">'./MovieList.css'</span><span class="s3">;</span>
+
+<span class="s0">const </span><span class="s1">MovieList </span><span class="s3">= ({ </span><span class="s1">movies </span><span class="s3">}) =&gt; (</span>
+    <span class="s4">&lt;div </span><span class="s3">className</span><span class="s2">=&quot;movie-list&quot;</span><span class="s4">&gt;</span>
+        <span class="s3">{</span><span class="s1">movies</span><span class="s3">.</span><span class="s1">map</span><span class="s3">((</span><span class="s1">movie</span><span class="s3">) =&gt; (</span>
+            <span class="s4">&lt;div </span><span class="s3">key</span><span class="s2">=</span><span class="s3">{</span><span class="s1">movie</span><span class="s3">.</span><span class="s1">id</span><span class="s3">} className</span><span class="s2">=&quot;movie-item&quot;</span><span class="s4">&gt;</span>
+                <span class="s4">&lt;a </span><span class="s3">href</span><span class="s2">=</span><span class="s3">{</span><span class="s2">`/movie/</span><span class="s1">$</span><span class="s3">{</span><span class="s1">movie</span><span class="s3">.</span><span class="s1">id</span><span class="s3">}</span><span class="s2">`</span><span class="s3">}</span><span class="s4">&gt;</span>
+                    <span class="s4">&lt;img</span>
+                        <span class="s3">src</span><span class="s2">=</span><span class="s3">{</span><span class="s2">`https://image.tmdb.org/t/p/w500</span><span class="s1">$</span><span class="s3">{</span><span class="s1">movie</span><span class="s3">.</span><span class="s1">poster_path</span><span class="s3">}</span><span class="s2">`</span><span class="s3">}</span>
+                        <span class="s3">alt</span><span class="s2">=</span><span class="s3">{</span><span class="s1">movie</span><span class="s3">.</span><span class="s1">title</span><span class="s3">}</span>
+                    <span class="s4">/&gt;</span>
+                    <span class="s4">&lt;div </span><span class="s3">className</span><span class="s2">=&quot;movie-hover-info&quot;</span><span class="s4">&gt;</span>
+                        <span class="s4">&lt;h3&gt;</span><span class="s3">{</span><span class="s1">movie</span><span class="s3">.</span><span class="s1">title</span><span class="s3">}</span><span class="s4">&lt;/h3&gt;</span>
+                        <span class="s4">&lt;p&gt;</span><span class="s1">Rating: </span><span class="s3">{</span><span class="s1">movie</span><span class="s3">.</span><span class="s1">vote_average</span><span class="s3">}</span><span class="s4">&lt;/p&gt;</span>
+                        <span class="s4">&lt;p&gt;</span><span class="s1">Release Date: </span><span class="s3">{</span><span class="s1">movie</span><span class="s3">.</span><span class="s1">release_date</span><span class="s3">}</span><span class="s4">&lt;/p&gt;</span>
+                    <span class="s4">&lt;/div&gt;</span>
+                <span class="s4">&lt;/a&gt;</span>
+            <span class="s4">&lt;/div&gt;</span>
+        <span class="s3">))}</span>
+    <span class="s4">&lt;/div&gt;</span>
+<span class="s3">);</span>
+
+<span class="s0">export default </span><span class="s1">MovieList</span><span class="s3">;</span>
+</pre>
+</body>
+</html>

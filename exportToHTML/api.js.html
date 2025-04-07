@@ -1,0 +1,44 @@
+<html>
+<head>
+<title>api.js</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+api.js</font>
+</center></td></tr></table>
+<pre><span class="s0">const </span><span class="s1">API_KEY </span><span class="s2">= </span><span class="s3">'d5b9d9c2863ac60e28150549e4ef3a13'</span><span class="s2">;</span>
+<span class="s0">const </span><span class="s1">BASE_URL </span><span class="s2">= </span><span class="s3">'https://api.themoviedb.org/3'</span><span class="s2">;</span>
+
+<span class="s0">export const </span><span class="s1">fetchMoviesByGenre </span><span class="s2">= </span><span class="s1">async </span><span class="s2">(</span><span class="s1">genreId</span><span class="s2">, </span><span class="s1">page </span><span class="s2">= </span><span class="s4">1</span><span class="s2">) =&gt; {</span>
+    <span class="s0">const </span><span class="s1">response </span><span class="s2">= </span><span class="s0">await </span><span class="s1">fetch</span><span class="s2">(</span>
+        <span class="s3">`</span><span class="s1">$</span><span class="s2">{</span><span class="s1">BASE_URL</span><span class="s2">}</span><span class="s3">/discover/movie?api_key=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">API_KEY</span><span class="s2">}</span><span class="s3">&amp;with_genres=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">genreId</span><span class="s2">}</span><span class="s3">&amp;page=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">page</span><span class="s2">}</span><span class="s3">`</span>
+    <span class="s2">);</span>
+    <span class="s0">return </span><span class="s1">response</span><span class="s2">.</span><span class="s1">json</span><span class="s2">();</span>
+<span class="s2">};</span>
+
+<span class="s0">export const </span><span class="s1">fetchPopularMovies </span><span class="s2">= </span><span class="s1">async </span><span class="s2">(</span><span class="s1">page </span><span class="s2">= </span><span class="s4">1</span><span class="s2">) =&gt; {</span>
+    <span class="s0">const </span><span class="s1">response </span><span class="s2">= </span><span class="s0">await </span><span class="s1">fetch</span><span class="s2">(</span>
+        <span class="s3">`</span><span class="s1">$</span><span class="s2">{</span><span class="s1">BASE_URL</span><span class="s2">}</span><span class="s3">/movie/popular?api_key=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">API_KEY</span><span class="s2">}</span><span class="s3">&amp;page=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">page</span><span class="s2">}</span><span class="s3">`</span>
+    <span class="s2">);</span>
+    <span class="s0">return </span><span class="s1">response</span><span class="s2">.</span><span class="s1">json</span><span class="s2">();</span>
+<span class="s2">};</span>
+
+<span class="s0">export const </span><span class="s1">fetchMovieDetails </span><span class="s2">= </span><span class="s1">async </span><span class="s2">(</span><span class="s1">movieId</span><span class="s2">) =&gt; {</span>
+    <span class="s0">const </span><span class="s1">response </span><span class="s2">= </span><span class="s0">await </span><span class="s1">fetch</span><span class="s2">(</span>
+        <span class="s3">`</span><span class="s1">$</span><span class="s2">{</span><span class="s1">BASE_URL</span><span class="s2">}</span><span class="s3">/movie/</span><span class="s1">$</span><span class="s2">{</span><span class="s1">movieId</span><span class="s2">}</span><span class="s3">?api_key=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">API_KEY</span><span class="s2">}</span><span class="s3">&amp;append_to_response=credits`</span>
+    <span class="s2">);</span>
+    <span class="s0">return </span><span class="s1">response</span><span class="s2">.</span><span class="s1">json</span><span class="s2">();</span>
+<span class="s2">};</span>
+</pre>
+</body>
+</html>

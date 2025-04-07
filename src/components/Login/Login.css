@@ -1,0 +1,123 @@
+/* Wrapper */
+.wrapper {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e1e2f, #111);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Form Container */
+.form-container {
+    padding: 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.1),
+            rgba(255, 255, 255, 0.05)
+    ),
+    rgba(0, 0, 0, 0.8);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    position: relative;
+    z-index: 2;
+    max-width: 400px;
+    width: 90%;
+    text-align: center; /* Tüm yazıları ortalar */
+}
+
+/* Title */
+.form-container h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffe0a6;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffe0a6, #ffc700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Input Group */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Input ve label'ı ortalar */
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.form-group label {
+    font-size: 1rem;
+    color: #ccc;
+}
+
+input {
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+input:focus {
+    border-color: #ffe0a6;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 8px rgba(255, 224, 166, 0.5);
+}
+
+/* Register Button */
+.submit-button {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #111;
+    background: linear-gradient(145deg, #ffe0a6, #ffc700);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(145deg, #ffc700, #ffe0a6);
+    box-shadow: 0 4px 10px rgba(255, 224, 166, 0.3);
+}
+
+.submit-button:active {
+    transform: scale(0.95);
+}
+
+/* Redirect Message */
+.redirect-message {
+    font-size: 0.9rem;
+    color: #ccc;
+    text-align: center;
+}
+
+.redirect-button {
+    background: none;
+    border: none;
+    color: #ffe0a6;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.redirect-button:hover {
+    color: #ffc700;
+}

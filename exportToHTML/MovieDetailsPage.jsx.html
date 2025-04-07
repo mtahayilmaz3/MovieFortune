@@ -1,0 +1,138 @@
+<html>
+<head>
+<title>MovieDetailsPage.jsx</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #d5b778;}
+.s5 { color: #7a7e85;}
+.s6 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MovieDetailsPage.jsx</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">React</span><span class="s2">, { </span><span class="s1">useEffect</span><span class="s2">, </span><span class="s1">useState </span><span class="s2">} </span><span class="s1">from </span><span class="s3">'react'</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s2">{ </span><span class="s1">useParams</span><span class="s2">, </span><span class="s1">useNavigate </span><span class="s2">} </span><span class="s1">from </span><span class="s3">'react-router-dom'</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s3">'./MovieDetailsPage.css'</span><span class="s2">;</span>
+
+<span class="s0">const </span><span class="s1">MovieDetailsPage </span><span class="s2">= () =&gt; {</span>
+    <span class="s0">const </span><span class="s2">{ </span><span class="s1">id </span><span class="s2">} = </span><span class="s1">useParams</span><span class="s2">();</span>
+    <span class="s0">const </span><span class="s1">navigate </span><span class="s2">= </span><span class="s1">useNavigate</span><span class="s2">();</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">movie</span><span class="s2">, </span><span class="s1">setMovie</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s0">null</span><span class="s2">);</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">error</span><span class="s2">, </span><span class="s1">setError</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s0">null</span><span class="s2">);</span>
+
+    <span class="s1">useEffect</span><span class="s2">(() =&gt; {</span>
+        <span class="s0">const </span><span class="s1">fetchMovieDetails </span><span class="s2">= </span><span class="s1">async </span><span class="s2">() =&gt; {</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s0">const </span><span class="s1">response </span><span class="s2">= </span><span class="s0">await </span><span class="s1">fetch</span><span class="s2">(</span>
+                    <span class="s3">`https://api.themoviedb.org/3/movie/</span><span class="s1">$</span><span class="s2">{</span><span class="s1">id</span><span class="s2">}</span><span class="s3">?api_key=d5b9d9c2863ac60e28150549e4ef3a13&amp;append_to_response=credits,videos`</span>
+                <span class="s2">);</span>
+                <span class="s0">if </span><span class="s2">(!</span><span class="s1">response</span><span class="s2">.</span><span class="s1">ok</span><span class="s2">) {</span>
+                    <span class="s0">throw new </span><span class="s1">Error</span><span class="s2">(</span><span class="s3">`Error fetching movie details: </span><span class="s1">$</span><span class="s2">{</span><span class="s1">response</span><span class="s2">.</span><span class="s1">status</span><span class="s2">}</span><span class="s3">`</span><span class="s2">);</span>
+                <span class="s2">}</span>
+                <span class="s0">const </span><span class="s1">data </span><span class="s2">= </span><span class="s0">await </span><span class="s1">response</span><span class="s2">.</span><span class="s1">json</span><span class="s2">();</span>
+                <span class="s1">setMovie</span><span class="s2">(</span><span class="s1">data</span><span class="s2">);</span>
+            <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">err</span><span class="s2">) {</span>
+                <span class="s1">setError</span><span class="s2">(</span><span class="s3">'Failed to fetch movie details. Please try again later.'</span><span class="s2">);</span>
+                <span class="s1">console</span><span class="s2">.</span><span class="s1">error</span><span class="s2">(</span><span class="s3">'Error:'</span><span class="s2">, </span><span class="s1">err</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">};</span>
+
+        <span class="s1">fetchMovieDetails</span><span class="s2">();</span>
+    <span class="s2">}, [</span><span class="s1">id</span><span class="s2">]);</span>
+
+    <span class="s0">if </span><span class="s2">(</span><span class="s1">error</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s4">&lt;p </span><span class="s2">className</span><span class="s3">=&quot;error-message&quot;</span><span class="s4">&gt;</span><span class="s2">{</span><span class="s1">error</span><span class="s2">}</span><span class="s4">&lt;/p&gt;</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">if </span><span class="s2">(!</span><span class="s1">movie</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s2">(</span>
+            <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;loading-container&quot;</span><span class="s4">&gt;</span>
+                <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;spinner&quot;</span><span class="s4">&gt;&lt;/div&gt;</span>
+                <span class="s4">&lt;p </span><span class="s2">className</span><span class="s3">=&quot;loading-message&quot;</span><span class="s4">&gt;</span><span class="s1">Loading movie details...</span><span class="s4">&lt;/p&gt;</span>
+            <span class="s4">&lt;/div&gt;</span>
+        <span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">const </span><span class="s2">{ </span><span class="s1">title</span><span class="s2">, </span><span class="s1">poster_path</span><span class="s2">, </span><span class="s1">backdrop_path</span><span class="s2">, </span><span class="s1">release_date</span><span class="s2">, </span><span class="s1">overview</span><span class="s2">, </span><span class="s1">vote_average</span><span class="s2">, </span><span class="s1">credits</span><span class="s2">, </span><span class="s1">videos</span><span class="s2">, </span><span class="s1">genres</span><span class="s2">, </span><span class="s1">runtime</span><span class="s2">, </span><span class="s1">tagline </span><span class="s2">} = </span><span class="s1">movie</span><span class="s2">;</span>
+
+    <span class="s5">// Yönetmen bilgisini al</span>
+    <span class="s0">const </span><span class="s1">director </span><span class="s2">= </span><span class="s1">credits</span><span class="s2">?.</span><span class="s1">crew</span><span class="s2">?.</span><span class="s1">find</span><span class="s2">(</span><span class="s1">member </span><span class="s2">=&gt; </span><span class="s1">member</span><span class="s2">.</span><span class="s1">job </span><span class="s2">=== </span><span class="s3">'Director'</span><span class="s2">);</span>
+
+    <span class="s0">const </span><span class="s1">cast </span><span class="s2">= </span><span class="s1">credits</span><span class="s2">?.</span><span class="s1">cast</span><span class="s2">?.</span><span class="s1">slice</span><span class="s2">(</span><span class="s6">0</span><span class="s2">, </span><span class="s6">8</span><span class="s2">) || []; </span><span class="s5">// Display up to 8 cast members</span>
+    <span class="s0">const </span><span class="s1">trailer </span><span class="s2">= </span><span class="s1">videos</span><span class="s2">?.</span><span class="s1">results</span><span class="s2">?.</span><span class="s1">find</span><span class="s2">(</span><span class="s1">video </span><span class="s2">=&gt; </span><span class="s1">video</span><span class="s2">.</span><span class="s1">type </span><span class="s2">=== </span><span class="s3">'Trailer'</span><span class="s2">);</span>
+
+    <span class="s0">return </span><span class="s2">(</span>
+        <span class="s4">&lt;div</span>
+            <span class="s2">className</span><span class="s3">=&quot;movie-details&quot;</span>
+            <span class="s2">style</span><span class="s3">=</span><span class="s2">{{</span>
+                <span class="s1">backgroundImage</span><span class="s2">: </span><span class="s3">`url(https://image.tmdb.org/t/p/original</span><span class="s1">$</span><span class="s2">{</span><span class="s1">backdrop_path</span><span class="s2">}</span><span class="s3">)`</span><span class="s2">,</span>
+                <span class="s1">backgroundSize</span><span class="s2">: </span><span class="s3">'cover'</span><span class="s2">,</span>
+                <span class="s1">backgroundPosition</span><span class="s2">: </span><span class="s3">'center'</span><span class="s2">,</span>
+                <span class="s1">backgroundBlendMode</span><span class="s2">: </span><span class="s3">'darken'</span><span class="s2">,</span>
+                <span class="s1">backgroundColor</span><span class="s2">: </span><span class="s3">'rgba(0, 0, 0, 0.8)'</span><span class="s2">,</span>
+            <span class="s2">}}</span>
+        <span class="s4">&gt;</span>
+            <span class="s4">&lt;button </span><span class="s2">className</span><span class="s3">=&quot;back-button&quot; </span><span class="s2">onClick</span><span class="s3">=</span><span class="s2">{() =&gt; </span><span class="s1">navigate</span><span class="s2">(-</span><span class="s6">1</span><span class="s2">)}</span><span class="s4">&gt;</span><span class="s1">⬅ Back</span><span class="s4">&lt;/button&gt;</span>
+            <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;movie-details-content&quot;</span><span class="s4">&gt;</span>
+                <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;movie-poster&quot;</span><span class="s4">&gt;</span>
+                    <span class="s4">&lt;img </span><span class="s2">src</span><span class="s3">=</span><span class="s2">{</span><span class="s3">`https://image.tmdb.org/t/p/w500</span><span class="s1">$</span><span class="s2">{</span><span class="s1">poster_path</span><span class="s2">}</span><span class="s3">`</span><span class="s2">} alt</span><span class="s3">=</span><span class="s2">{</span><span class="s1">title</span><span class="s2">} </span><span class="s4">/&gt;</span>
+                    <span class="s2">{</span><span class="s1">trailer </span><span class="s2">&amp;&amp; (</span>
+                        <span class="s4">&lt;a</span>
+                            <span class="s2">href</span><span class="s3">=</span><span class="s2">{</span><span class="s3">`https://www.youtube.com/watch?v=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">trailer</span><span class="s2">.</span><span class="s1">key</span><span class="s2">}</span><span class="s3">`</span><span class="s2">}</span>
+                            <span class="s2">target</span><span class="s3">=&quot;_blank&quot;</span>
+                            <span class="s2">rel</span><span class="s3">=&quot;noopener noreferrer&quot;</span>
+                            <span class="s2">className</span><span class="s3">=&quot;trailer-link&quot;</span>
+                        <span class="s4">&gt;</span>
+                            <span class="s1">Play Trailer</span>
+                        <span class="s4">&lt;/a&gt;</span>
+                    <span class="s2">)}</span>
+                <span class="s4">&lt;/div&gt;</span>
+                <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;movie-info&quot;</span><span class="s4">&gt;</span>
+                    <span class="s4">&lt;h2&gt;</span><span class="s2">{</span><span class="s1">title</span><span class="s2">}</span><span class="s4">&lt;/h2&gt;</span>
+                    <span class="s2">{</span><span class="s1">tagline </span><span class="s2">&amp;&amp; </span><span class="s4">&lt;p </span><span class="s2">className</span><span class="s3">=&quot;tagline&quot;</span><span class="s4">&gt;&lt;em&gt;</span><span class="s1">&quot;</span><span class="s2">{</span><span class="s1">tagline</span><span class="s2">}</span><span class="s1">&quot;</span><span class="s4">&lt;/em&gt;&lt;/p&gt;</span><span class="s2">}</span>
+                    <span class="s4">&lt;p&gt;&lt;strong&gt;</span><span class="s1">Release Date:</span><span class="s4">&lt;/strong&gt; </span><span class="s2">{</span><span class="s1">release_date </span><span class="s2">|| </span><span class="s3">'N/A'</span><span class="s2">}</span><span class="s4">&lt;/p&gt;</span>
+                    <span class="s4">&lt;p&gt;&lt;strong&gt;</span><span class="s1">Runtime:</span><span class="s4">&lt;/strong&gt; </span><span class="s2">{</span><span class="s1">runtime </span><span class="s2">? </span><span class="s3">`</span><span class="s1">$</span><span class="s2">{</span><span class="s1">runtime</span><span class="s2">} </span><span class="s3">minutes` </span><span class="s2">: </span><span class="s3">'N/A'</span><span class="s2">}</span><span class="s4">&lt;/p&gt;</span>
+                    <span class="s2">{</span><span class="s1">director </span><span class="s2">&amp;&amp; (</span>
+                        <span class="s4">&lt;p&gt;&lt;strong&gt;</span><span class="s1">Director:</span><span class="s4">&lt;/strong&gt; </span><span class="s2">{</span><span class="s1">director</span><span class="s2">.</span><span class="s1">name</span><span class="s2">}</span><span class="s4">&lt;/p&gt;</span>
+                    <span class="s2">)}</span>
+                    <span class="s4">&lt;p&gt;&lt;strong&gt;</span><span class="s1">Overview:</span><span class="s4">&lt;/strong&gt; </span><span class="s2">{</span><span class="s1">overview </span><span class="s2">|| </span><span class="s3">'No overview available.'</span><span class="s2">}</span><span class="s4">&lt;/p&gt;</span>
+                    <span class="s4">&lt;p&gt;&lt;strong&gt;</span><span class="s1">Rating:</span><span class="s4">&lt;/strong&gt; </span><span class="s2">{</span><span class="s1">vote_average</span><span class="s2">}</span><span class="s1">/10</span><span class="s4">&lt;/p&gt;</span>
+
+                    <span class="s2">{</span><span class="s1">genres </span><span class="s2">&amp;&amp; </span><span class="s1">genres</span><span class="s2">.</span><span class="s1">length </span><span class="s2">&gt; </span><span class="s6">0 </span><span class="s2">&amp;&amp; (</span>
+                        <span class="s4">&lt;p&gt;&lt;strong&gt;</span><span class="s1">Genres:</span><span class="s4">&lt;/strong&gt; </span><span class="s2">{</span><span class="s1">genres</span><span class="s2">.</span><span class="s1">map</span><span class="s2">(</span><span class="s1">genre </span><span class="s2">=&gt; </span><span class="s1">genre</span><span class="s2">.</span><span class="s1">name</span><span class="s2">).</span><span class="s1">join</span><span class="s2">(</span><span class="s3">', '</span><span class="s2">)}</span><span class="s4">&lt;/p&gt;</span>
+                    <span class="s2">)}</span>
+                <span class="s4">&lt;/div&gt;</span>
+            <span class="s4">&lt;/div&gt;</span>
+            <span class="s2">{</span><span class="s1">cast</span><span class="s2">.</span><span class="s1">length </span><span class="s2">&gt; </span><span class="s6">0 </span><span class="s2">&amp;&amp; (</span>
+                <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;movie-cast&quot;</span><span class="s4">&gt;</span>
+                    <span class="s4">&lt;h3&gt;</span><span class="s1">Cast:</span><span class="s4">&lt;/h3&gt;</span>
+                    <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;cast-list&quot;</span><span class="s4">&gt;</span>
+                        <span class="s2">{</span><span class="s1">cast</span><span class="s2">.</span><span class="s1">map</span><span class="s2">(</span><span class="s1">actor </span><span class="s2">=&gt; (</span>
+                            <span class="s4">&lt;div </span><span class="s2">key</span><span class="s3">=</span><span class="s2">{</span><span class="s1">actor</span><span class="s2">.</span><span class="s1">id</span><span class="s2">} className</span><span class="s3">=&quot;cast-item&quot;</span><span class="s4">&gt;</span>
+                                <span class="s4">&lt;img</span>
+                                    <span class="s2">src</span><span class="s3">=</span><span class="s2">{</span><span class="s1">actor</span><span class="s2">.</span><span class="s1">profile_path </span><span class="s2">? </span><span class="s3">`https://image.tmdb.org/t/p/w200</span><span class="s1">$</span><span class="s2">{</span><span class="s1">actor</span><span class="s2">.</span><span class="s1">profile_path</span><span class="s2">}</span><span class="s3">` </span><span class="s2">: </span><span class="s3">'/images/default-profile.png'</span><span class="s2">}</span>
+                                    <span class="s2">alt</span><span class="s3">=</span><span class="s2">{</span><span class="s1">actor</span><span class="s2">.</span><span class="s1">name</span><span class="s2">}</span>
+                                    <span class="s2">className</span><span class="s3">=&quot;cast-photo&quot;</span>
+                                <span class="s4">/&gt;</span>
+                                <span class="s4">&lt;span&gt;</span><span class="s2">{</span><span class="s1">actor</span><span class="s2">.</span><span class="s1">name</span><span class="s2">}</span><span class="s4">&lt;/span&gt;</span>
+                            <span class="s4">&lt;/div&gt;</span>
+                        <span class="s2">))}</span>
+                    <span class="s4">&lt;/div&gt;</span>
+                <span class="s4">&lt;/div&gt;</span>
+            <span class="s2">)}</span>
+        <span class="s4">&lt;/div&gt;</span>
+    <span class="s2">);</span>
+<span class="s2">};</span>
+
+<span class="s0">export default </span><span class="s1">MovieDetailsPage</span><span class="s2">;</span>
+</pre>
+</body>
+</html>

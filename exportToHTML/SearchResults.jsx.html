@@ -1,0 +1,166 @@
+<html>
+<head>
+<title>SearchResults.jsx</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #d5b778;}
+.s5 { color: #2aacb8;}
+.s6 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+SearchResults.jsx</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">React</span><span class="s2">, { </span><span class="s1">useEffect</span><span class="s2">, </span><span class="s1">useState </span><span class="s2">} </span><span class="s1">from </span><span class="s3">'react'</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s2">{ </span><span class="s1">useParams </span><span class="s2">} </span><span class="s1">from </span><span class="s3">'react-router-dom'</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s3">'./SearchResults.css'</span><span class="s2">;</span>
+
+<span class="s0">const </span><span class="s1">LoadingSpinner </span><span class="s2">= () =&gt; (</span>
+    <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;loading-spinner&quot;</span><span class="s4">&gt;</span>
+        <span class="s4">&lt;img </span><span class="s2">src</span><span class="s3">=&quot;/images/logo.png&quot; </span><span class="s2">alt</span><span class="s3">=&quot;Loading...&quot; </span><span class="s2">className</span><span class="s3">=&quot;spinner-image&quot; </span><span class="s4">/&gt;</span>
+    <span class="s4">&lt;/div&gt;</span>
+<span class="s2">);</span>
+
+<span class="s0">const </span><span class="s1">SearchResults </span><span class="s2">= () =&gt; {</span>
+    <span class="s0">const </span><span class="s2">{ </span><span class="s1">query </span><span class="s2">} = </span><span class="s1">useParams</span><span class="s2">();</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">movies</span><span class="s2">, </span><span class="s1">setMovies</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">([]);</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">currentPage</span><span class="s2">, </span><span class="s1">setCurrentPage</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s5">1</span><span class="s2">);</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">totalPages</span><span class="s2">, </span><span class="s1">setTotalPages</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s5">0</span><span class="s2">);</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">isLoading</span><span class="s2">, </span><span class="s1">setIsLoading</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+
+    <span class="s0">const </span><span class="s1">fetchMovies </span><span class="s2">= </span><span class="s1">async </span><span class="s2">(</span><span class="s1">page </span><span class="s2">= </span><span class="s5">1</span><span class="s2">) =&gt; {</span>
+        <span class="s1">setIsLoading</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+        <span class="s0">const </span><span class="s1">response </span><span class="s2">= </span><span class="s0">await </span><span class="s1">fetch</span><span class="s2">(</span>
+            <span class="s3">`https://api.themoviedb.org/3/search/movie?api_key=d5b9d9c2863ac60e28150549e4ef3a13&amp;query=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">query</span><span class="s2">}</span><span class="s3">&amp;page=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">page</span><span class="s2">}</span><span class="s3">`</span>
+        <span class="s2">);</span>
+        <span class="s0">const </span><span class="s1">data </span><span class="s2">= </span><span class="s0">await </span><span class="s1">response</span><span class="s2">.</span><span class="s1">json</span><span class="s2">();</span>
+        <span class="s1">setMovies</span><span class="s2">(</span><span class="s1">data</span><span class="s2">.</span><span class="s1">results </span><span class="s2">|| []);</span>
+        <span class="s1">setTotalPages</span><span class="s2">(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">min</span><span class="s2">(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">ceil</span><span class="s2">((</span><span class="s1">data</span><span class="s2">.</span><span class="s1">total_results </span><span class="s2">|| </span><span class="s5">0</span><span class="s2">) / </span><span class="s5">20</span><span class="s2">), </span><span class="s5">100</span><span class="s2">)); </span><span class="s6">// Limit pages to 100</span>
+        <span class="s1">setIsLoading</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+    <span class="s2">};</span>
+
+    <span class="s1">useEffect</span><span class="s2">(() =&gt; {</span>
+        <span class="s1">setCurrentPage</span><span class="s2">(</span><span class="s5">1</span><span class="s2">); </span><span class="s6">// Reset to the first page when the query changes</span>
+    <span class="s2">}, [</span><span class="s1">query</span><span class="s2">]);</span>
+
+    <span class="s1">useEffect</span><span class="s2">(() =&gt; {</span>
+        <span class="s1">fetchMovies</span><span class="s2">(</span><span class="s1">currentPage</span><span class="s2">);</span>
+    <span class="s2">}, [</span><span class="s1">query</span><span class="s2">, </span><span class="s1">currentPage</span><span class="s2">]);</span>
+
+    <span class="s0">const </span><span class="s1">handlePageChange </span><span class="s2">= (</span><span class="s1">page</span><span class="s2">) =&gt; {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">page </span><span class="s2">&gt; </span><span class="s5">0 </span><span class="s2">&amp;&amp; </span><span class="s1">page </span><span class="s2">&lt;= </span><span class="s1">totalPages</span><span class="s2">) {</span>
+            <span class="s1">setCurrentPage</span><span class="s2">(</span><span class="s1">page</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">};</span>
+
+    <span class="s0">const </span><span class="s1">renderPagination </span><span class="s2">= () =&gt; {</span>
+        <span class="s0">const </span><span class="s1">pages </span><span class="s2">= [];</span>
+        <span class="s0">const </span><span class="s1">maxVisible </span><span class="s2">= </span><span class="s5">9</span><span class="s2">;</span>
+        <span class="s0">const </span><span class="s1">startPage </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">max</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">currentPage </span><span class="s2">- </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">floor</span><span class="s2">(</span><span class="s1">maxVisible </span><span class="s2">/ </span><span class="s5">2</span><span class="s2">));</span>
+        <span class="s0">const </span><span class="s1">endPage </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">min</span><span class="s2">(</span><span class="s1">totalPages</span><span class="s2">, </span><span class="s1">startPage </span><span class="s2">+ </span><span class="s1">maxVisible </span><span class="s2">- </span><span class="s5">1</span><span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">startPage </span><span class="s2">&gt; </span><span class="s5">1</span><span class="s2">) {</span>
+            <span class="s1">pages</span><span class="s2">.</span><span class="s1">push</span><span class="s2">(</span>
+                <span class="s4">&lt;button</span>
+                    <span class="s2">key</span><span class="s3">=</span><span class="s2">{</span><span class="s5">1</span><span class="s2">}</span>
+                    <span class="s2">className</span><span class="s3">=</span><span class="s2">{</span><span class="s3">`pagination-button </span><span class="s1">$</span><span class="s2">{</span><span class="s1">currentPage </span><span class="s2">=== </span><span class="s5">1 </span><span class="s2">? </span><span class="s3">'active' </span><span class="s2">: </span><span class="s3">''</span><span class="s2">}</span><span class="s3">`</span><span class="s2">}</span>
+                    <span class="s2">onClick</span><span class="s3">=</span><span class="s2">{() =&gt; </span><span class="s1">handlePageChange</span><span class="s2">(</span><span class="s5">1</span><span class="s2">)}</span>
+                <span class="s4">&gt;</span>
+                    <span class="s1">1</span>
+                <span class="s4">&lt;/button&gt;</span>
+            <span class="s2">);</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">startPage </span><span class="s2">&gt; </span><span class="s5">2</span><span class="s2">) {</span>
+                <span class="s1">pages</span><span class="s2">.</span><span class="s1">push</span><span class="s2">(</span><span class="s4">&lt;span </span><span class="s2">key</span><span class="s3">=&quot;dots-start&quot; </span><span class="s2">className</span><span class="s3">=&quot;pagination-dots&quot;</span><span class="s4">&gt;</span><span class="s1">...</span><span class="s4">&lt;/span&gt;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">let </span><span class="s1">i </span><span class="s2">= </span><span class="s1">startPage</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt;= </span><span class="s1">endPage</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s1">pages</span><span class="s2">.</span><span class="s1">push</span><span class="s2">(</span>
+                <span class="s4">&lt;button</span>
+                    <span class="s2">key</span><span class="s3">=</span><span class="s2">{</span><span class="s1">i</span><span class="s2">}</span>
+                    <span class="s2">className</span><span class="s3">=</span><span class="s2">{</span><span class="s3">`pagination-button </span><span class="s1">$</span><span class="s2">{</span><span class="s1">currentPage </span><span class="s2">=== </span><span class="s1">i </span><span class="s2">? </span><span class="s3">'active' </span><span class="s2">: </span><span class="s3">''</span><span class="s2">}</span><span class="s3">`</span><span class="s2">}</span>
+                    <span class="s2">onClick</span><span class="s3">=</span><span class="s2">{() =&gt; </span><span class="s1">handlePageChange</span><span class="s2">(</span><span class="s1">i</span><span class="s2">)}</span>
+                <span class="s4">&gt;</span>
+                    <span class="s2">{</span><span class="s1">i</span><span class="s2">}</span>
+                <span class="s4">&lt;/button&gt;</span>
+            <span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">endPage </span><span class="s2">&lt; </span><span class="s1">totalPages</span><span class="s2">) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">endPage </span><span class="s2">&lt; </span><span class="s1">totalPages </span><span class="s2">- </span><span class="s5">1</span><span class="s2">) {</span>
+                <span class="s1">pages</span><span class="s2">.</span><span class="s1">push</span><span class="s2">(</span><span class="s4">&lt;span </span><span class="s2">key</span><span class="s3">=&quot;dots-end&quot; </span><span class="s2">className</span><span class="s3">=&quot;pagination-dots&quot;</span><span class="s4">&gt;</span><span class="s1">...</span><span class="s4">&lt;/span&gt;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+            <span class="s1">pages</span><span class="s2">.</span><span class="s1">push</span><span class="s2">(</span>
+                <span class="s4">&lt;button</span>
+                    <span class="s2">key</span><span class="s3">=</span><span class="s2">{</span><span class="s1">totalPages</span><span class="s2">}</span>
+                    <span class="s2">className</span><span class="s3">=</span><span class="s2">{</span><span class="s3">`pagination-button </span><span class="s1">$</span><span class="s2">{</span><span class="s1">currentPage </span><span class="s2">=== </span><span class="s1">totalPages </span><span class="s2">? </span><span class="s3">'active' </span><span class="s2">: </span><span class="s3">''</span><span class="s2">}</span><span class="s3">`</span><span class="s2">}</span>
+                    <span class="s2">onClick</span><span class="s3">=</span><span class="s2">{() =&gt; </span><span class="s1">handlePageChange</span><span class="s2">(</span><span class="s1">totalPages</span><span class="s2">)}</span>
+                <span class="s4">&gt;</span>
+                    <span class="s2">{</span><span class="s1">totalPages</span><span class="s2">}</span>
+                <span class="s4">&lt;/button&gt;</span>
+            <span class="s2">);</span>
+        <span class="s2">}</span>
+
+        <span class="s0">return </span><span class="s1">pages</span><span class="s2">;</span>
+    <span class="s2">};</span>
+
+    <span class="s0">return </span><span class="s2">(</span>
+        <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;search-results&quot;</span><span class="s4">&gt;</span>
+            <span class="s4">&lt;h2&gt;</span><span class="s1">Search Results for &quot;</span><span class="s2">{</span><span class="s1">query</span><span class="s2">}</span><span class="s1">&quot;</span><span class="s4">&lt;/h2&gt;</span>
+            <span class="s2">{</span><span class="s1">isLoading </span><span class="s2">? (</span>
+                <span class="s4">&lt;LoadingSpinner /&gt;</span>
+            <span class="s2">) : (</span>
+                <span class="s4">&lt;&gt;</span>
+                    <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=</span><span class="s2">{</span><span class="s3">`movie-list </span><span class="s1">$</span><span class="s2">{</span><span class="s1">movies</span><span class="s2">.</span><span class="s1">length </span><span class="s2">=== </span><span class="s5">1 </span><span class="s2">? </span><span class="s3">'single-result' </span><span class="s2">: </span><span class="s3">''</span><span class="s2">}</span><span class="s3">`</span><span class="s2">}</span><span class="s4">&gt;</span>
+                        <span class="s2">{</span><span class="s1">movies</span><span class="s2">.</span><span class="s1">map</span><span class="s2">((</span><span class="s1">movie</span><span class="s2">) =&gt; (</span>
+                            <span class="s4">&lt;div </span><span class="s2">key</span><span class="s3">=</span><span class="s2">{</span><span class="s1">movie</span><span class="s2">.</span><span class="s1">id</span><span class="s2">} className</span><span class="s3">=&quot;movie-item&quot;</span><span class="s4">&gt;</span>
+                                <span class="s4">&lt;a </span><span class="s2">href</span><span class="s3">=</span><span class="s2">{</span><span class="s3">`/movie/</span><span class="s1">$</span><span class="s2">{</span><span class="s1">movie</span><span class="s2">.</span><span class="s1">id</span><span class="s2">}</span><span class="s3">`</span><span class="s2">}</span><span class="s4">&gt;</span>
+                                    <span class="s4">&lt;img</span>
+                                        <span class="s2">src</span><span class="s3">=</span><span class="s2">{</span><span class="s3">`https://image.tmdb.org/t/p/w500</span><span class="s1">$</span><span class="s2">{</span><span class="s1">movie</span><span class="s2">.</span><span class="s1">poster_path</span><span class="s2">}</span><span class="s3">`</span><span class="s2">}</span>
+                                        <span class="s2">alt</span><span class="s3">=</span><span class="s2">{</span><span class="s1">movie</span><span class="s2">.</span><span class="s1">title</span><span class="s2">}</span>
+                                    <span class="s4">/&gt;</span>
+                                    <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;movie-hover-info&quot;</span><span class="s4">&gt;</span>
+                                        <span class="s4">&lt;h3&gt;</span><span class="s2">{</span><span class="s1">movie</span><span class="s2">.</span><span class="s1">title</span><span class="s2">}</span><span class="s4">&lt;/h3&gt;</span>
+                                        <span class="s4">&lt;p&gt;</span><span class="s1">Rating: </span><span class="s2">{</span><span class="s1">movie</span><span class="s2">.</span><span class="s1">vote_average</span><span class="s2">}</span><span class="s4">&lt;/p&gt;</span>
+                                        <span class="s4">&lt;p&gt;</span><span class="s1">Release Date: </span><span class="s2">{</span><span class="s1">movie</span><span class="s2">.</span><span class="s1">release_date</span><span class="s2">}</span><span class="s4">&lt;/p&gt;</span>
+                                    <span class="s4">&lt;/div&gt;</span>
+                                <span class="s4">&lt;/a&gt;</span>
+                            <span class="s4">&lt;/div&gt;</span>
+                        <span class="s2">))}</span>
+                    <span class="s4">&lt;/div&gt;</span>
+                    <span class="s2">{</span><span class="s1">totalPages </span><span class="s2">&gt; </span><span class="s5">1 </span><span class="s2">&amp;&amp; (</span>
+                        <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;pagination-container&quot;</span><span class="s4">&gt;</span>
+                            <span class="s4">&lt;button</span>
+                                <span class="s2">className</span><span class="s3">=&quot;pagination-nav&quot;</span>
+                                <span class="s2">onClick</span><span class="s3">=</span><span class="s2">{() =&gt; </span><span class="s1">handlePageChange</span><span class="s2">(</span><span class="s1">currentPage </span><span class="s2">- </span><span class="s5">1</span><span class="s2">)}</span>
+                                <span class="s2">disabled</span><span class="s3">=</span><span class="s2">{</span><span class="s1">currentPage </span><span class="s2">=== </span><span class="s5">1</span><span class="s2">}</span>
+                            <span class="s4">&gt;</span>
+                                <span class="s1">Prev</span>
+                            <span class="s4">&lt;/button&gt;</span>
+                            <span class="s4">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;pagination&quot;</span><span class="s4">&gt;</span><span class="s2">{</span><span class="s1">renderPagination</span><span class="s2">()}</span><span class="s4">&lt;/div&gt;</span>
+                            <span class="s4">&lt;button</span>
+                                <span class="s2">className</span><span class="s3">=&quot;pagination-nav&quot;</span>
+                                <span class="s2">onClick</span><span class="s3">=</span><span class="s2">{() =&gt; </span><span class="s1">handlePageChange</span><span class="s2">(</span><span class="s1">currentPage </span><span class="s2">+ </span><span class="s5">1</span><span class="s2">)}</span>
+                                <span class="s2">disabled</span><span class="s3">=</span><span class="s2">{</span><span class="s1">currentPage </span><span class="s2">=== </span><span class="s1">totalPages</span><span class="s2">}</span>
+                            <span class="s4">&gt;</span>
+                                <span class="s1">Next</span>
+                            <span class="s4">&lt;/button&gt;</span>
+                        <span class="s4">&lt;/div&gt;</span>
+                    <span class="s2">)}</span>
+                <span class="s4">&lt;/&gt;</span>
+            <span class="s2">)}</span>
+        <span class="s4">&lt;/div&gt;</span>
+    <span class="s2">);</span>
+<span class="s2">};</span>
+
+<span class="s0">export default </span><span class="s1">SearchResults</span><span class="s2">;</span>
+</pre>
+</body>
+</html>

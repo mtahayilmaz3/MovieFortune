@@ -1,0 +1,103 @@
+/* Pagination Container */
+.pagination-container {
+    display: flex;
+    justify-content: center; /* Ortalanır */
+    align-items: center; /* Dikey ortalama */
+    gap: 10px; /* Elemanlar arası boşluk */
+    margin: 20px 0; /* Üst ve alt boşluk */
+}
+
+/* Pagination Buttons */
+.pagination {
+    display: flex;
+    gap: 5px; /* Sayfa düğmeleri arasındaki boşluk */
+}
+
+.pagination button {
+    background-color: #FFD700; /* Altın sarısı arka plan */
+    color: black; /* Siyah yazı */
+    border: none; /* Kenarlık kaldırıldı */
+    border-radius: 5px; /* Hafif yuvarlak köşeler */
+    padding: 10px 15px; /* İç boşluk */
+    cursor: pointer; /* El işareti */
+    font-size: 0.9rem; /* Yazı boyutu */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Geçiş efekti */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Hafif gölge */
+}
+
+.pagination button:hover {
+    background-color: #FFC107; /* Hover durumu için daha açık sarı */
+    transform: scale(1.05); /* Hafif büyütme */
+}
+
+/* Aktif Sayfa */
+.pagination .active {
+    background-color: #FFC107; /* Aktif sayfa için açık sarı */
+    font-weight: bold; /* Kalın yazı */
+    transform: scale(1.05); /* Hafif büyütme */
+}
+
+/* Navigation Buttons (Prev/Next) */
+.pagination-nav {
+    background-color: #14241C; /* Koyu yeşil arka plan */
+    color: white; /* Beyaz yazı */
+    border: 1px solid #FFD700; /* Altın sarısı kenar */
+    border-radius: 5px; /* Hafif yuvarlak köşeler */
+    padding: 10px 15px; /* İç boşluk */
+    cursor: pointer; /* El işareti */
+    font-size: 1rem; /* Yazı boyutu */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Geçiş efekti */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Hafif gölge */
+}
+
+.pagination-nav:hover {
+    background-color: #FFD700; /* Hover durumu için altın sarısı */
+    color: black; /* Siyah yazı */
+    transform: scale(1.05); /* Hafif büyütme */
+}
+
+/* Disabled Navigation Buttons */
+.pagination-nav:disabled {
+    background-color: #ddd; /* Gri arka plan */
+    color: #aaa; /* Açık gri yazı */
+    cursor: not-allowed; /* Yasak işareti */
+    box-shadow: none; /* Gölge kaldırıldı */
+}
+
+/* Genre Movies Container */
+.genre-movies {
+    position: relative; /* İçerik konumlandırma için referans */
+    padding: 20px; /* İç boşluk */
+}
+
+/* Section Title */
+.section-title {
+    margin-top: 60px; /* Üstten boşluk */
+    font-size: 2rem; /* Başlık boyutu */
+    text-align: center; /* Ortalanmış metin */
+    color: #ffd700; /* Altın sarısı yazı */
+}
+
+/* Filters Section */
+.filters {
+    margin: 20px auto; /* Ortalanmış margin */
+    text-align: center; /* Ortalanmış metin */
+}
+
+/* Genre Dropdown */
+.genre-select {
+    padding: 12px; /* İç boşluk */
+    font-size: 1.1rem; /* Yazı boyutu */
+    border-radius: 12px; /* Hafif yuvarlak köşeler */
+    border: none; /* Kenarlık kaldırıldı */
+    height: 50px; /* Sabit yükseklik */
+    background-color: #ffd700; /* Altın sarısı arka plan */
+    color: #000000; /* Siyah yazı */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Geçiş efekti */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Hafif gölge */
+}
+
+.genre-select:hover {
+    background-color: rgba(255, 215, 0, 0.8); /* Hover durumu için daha açık sarı */
+    color: black; /* Siyah yazı */
+}

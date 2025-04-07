@@ -1,0 +1,242 @@
+.movie-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    min-height: 89vh;
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    position: relative;
+}
+.movie-details-content {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 1000px;
+    width: 90%;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.movie-poster-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 300px; /* Poster alanını sabit tut */
+}
+
+.movie-poster {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.movie-poster img {
+    border-radius: 12px;
+    width: 100%; /* Poster genişliğini alanına uyumlu yap */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease;
+}
+
+.movie-poster img:hover {
+    transform: scale(1.05);
+}
+
+.trailer-link {
+    margin-top: 15px; /* Poster ile aradaki boşluğu artır */
+    padding: 0.5em 2em 0.5em 2.5em;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 15px;
+    color: #fff;
+    letter-spacing: 0.2em;
+    text-shadow: -2px 2px 5px #ffc107;
+    background-color: transparent;
+    border: 2px solid #ffd700;
+    box-shadow:
+            0 0 0px 1px #ffeb3b,
+            0 0 10px 2px #ffc107,
+            inset 0 0 0px 1px #ffd700,
+            inset 0 0 10px 2px #ffc107;
+    transition: 100ms;
+    text-decoration: none; /* Link olarak çalışmaya devam etmesi için */
+    display: inline-block;
+    text-align: center;
+    cursor: pointer;
+    font-family: 'Raleway', sans-serif;
+}
+
+.trailer-link:hover {
+    box-shadow:
+            0 0 0px 1px #ffd700,
+            0 0 10px 2px #ffeb3b,
+            inset 0 0 0px 1px #ffd700,
+            inset 0 0 30px 2px #ffc107;
+    text-shadow: 0 0 10px #ffeb3b;
+    transform: translateY(-5px);
+}
+
+.trailer-link:active {
+    box-shadow:
+            0 0 0px 1px #ffd700,
+            0 0 25px 2px #ffc107,
+            inset 0 0 0px 1px #ffd700,
+            inset 0 0 30px 2px #ffc107;
+    transform: translateY(1px);
+}
+
+
+.movie-info {
+    display: grid;
+    position: relative;
+    gap: 20px;
+    flex: 1; /* Info box genişliğini kalan alana yay */
+}
+
+.movie-part {
+    padding: 10px;
+}
+
+.movie-part h2 {
+    font-size: 2.5rem;
+    color: #ffd700;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.5); /* Parlama efekti */
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 5px; /* Başlık ile tagline arasındaki boşluk */
+}
+
+.movie-part .tagline {
+    font-style: italic;
+    text-align: center;
+    margin-top: 0;
+    color: #ccc;
+}
+
+.movie-part p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+    color: #ccc;
+    line-height: 1.8;
+    font-family: 'Roboto', sans-serif;
+}
+
+.movie-part p strong {
+    color: #ffd700;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.genres-buttons {
+    display: flex;
+    justify-content: center; /* Genres butonlarını yatayda ortala */
+    gap: 15px; /* Butonlar arasındaki boşluk */
+    flex-wrap: wrap; /* Butonları yeni satıra taşı */
+    margin-top: 10px; /* Tagline ile genres arası boşluk */
+}
+
+.genre-button {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    background-color: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.genre-button:hover {
+    background-color: #ffd700;
+    color: #000;
+    transform: scale(1.1);
+}
+
+.movie-cast {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.cast-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cast-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cast-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.cast-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.cast-photo:hover {
+    transform: scale(1.1);
+}
+
+.cast-item span {
+    color: #ffd700;
+    font-weight: bold;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.error-message {
+    color: red;
+    font-size: 1rem;
+    margin: 20px;
+    text-align: center;
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+}
+
+.loading-message {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #ccc;
+    font-family: 'Raleway', sans-serif;
+}

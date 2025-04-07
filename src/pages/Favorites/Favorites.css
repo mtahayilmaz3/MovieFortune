@@ -1,0 +1,19 @@
+
+
+.favorites-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+.favorites-container .back-button {
+    position: absolute;
+    top: 90px; /* Header'ın hemen altında */
+    left: 20px;
+    z-index: 10; /* Header'ın altında kalmasını önlemek için */
+}

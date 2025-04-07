@@ -1,0 +1,49 @@
+<html>
+<head>
+<title>App.js</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #bcbec4;}
+.s4 { color: #7a7e85;}
+.s5 { color: #d5b778;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+App.js</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">React from </span><span class="s2">'react'</span><span class="s3">;</span>
+<span class="s0">import </span><span class="s3">{ </span><span class="s1">BrowserRouter </span><span class="s3">as </span><span class="s1">Router</span><span class="s3">, </span><span class="s1">Routes</span><span class="s3">, </span><span class="s1">Route </span><span class="s3">} </span><span class="s1">from </span><span class="s2">'react-router-dom'</span><span class="s3">;</span>
+<span class="s0">import </span><span class="s1">Home from </span><span class="s2">'./pages/Home/Home'</span><span class="s3">;</span>
+<span class="s0">import </span><span class="s1">GenreMovies from </span><span class="s2">'./pages/GenreMovies/GenreMovies'</span><span class="s3">;</span>
+<span class="s0">import </span><span class="s1">MovieDetailsPage from </span><span class="s2">'./pages/MovieDetailsPage/MovieDetailsPage'</span><span class="s3">;</span>
+<span class="s0">import </span><span class="s1">SearchResults from </span><span class="s2">'./pages/SearchResults/SearchResults'</span><span class="s3">;</span>
+<span class="s0">import </span><span class="s1">Header from </span><span class="s2">'./components/Header/Header'</span><span class="s3">;</span>
+<span class="s0">import </span><span class="s1">Footer from </span><span class="s2">'./components/Footer/Footer'</span><span class="s3">; </span><span class="s4">// Footer bileşeni import edildi</span>
+<span class="s0">import </span><span class="s1">BackToTop from </span><span class="s2">'./components/BackToTop/BackToTop'</span><span class="s3">; </span><span class="s4">// BackToTop import</span>
+
+<span class="s0">const </span><span class="s1">App </span><span class="s3">= () =&gt; {</span>
+    <span class="s0">return </span><span class="s3">(</span>
+        <span class="s5">&lt;Router&gt;</span>
+            <span class="s5">&lt;Header /&gt;</span>
+            <span class="s5">&lt;Routes&gt;</span>
+                <span class="s5">&lt;Route </span><span class="s3">path</span><span class="s2">=&quot;/&quot; </span><span class="s3">element</span><span class="s2">=</span><span class="s3">{</span><span class="s5">&lt;Home /&gt;</span><span class="s3">} </span><span class="s5">/&gt;</span>
+                <span class="s5">&lt;Route </span><span class="s3">path</span><span class="s2">=&quot;/genre/:id&quot; </span><span class="s3">element</span><span class="s2">=</span><span class="s3">{</span><span class="s5">&lt;GenreMovies /&gt;</span><span class="s3">} </span><span class="s5">/&gt;</span>
+                <span class="s5">&lt;Route </span><span class="s3">path</span><span class="s2">=&quot;/movie/:id&quot; </span><span class="s3">element</span><span class="s2">=</span><span class="s3">{</span><span class="s5">&lt;MovieDetailsPage /&gt;</span><span class="s3">} </span><span class="s5">/&gt;</span>
+                <span class="s5">&lt;Route </span><span class="s3">path</span><span class="s2">=&quot;/search/:query&quot; </span><span class="s3">element</span><span class="s2">=</span><span class="s3">{</span><span class="s5">&lt;SearchResults /&gt;</span><span class="s3">} </span><span class="s5">/&gt;</span>
+            <span class="s5">&lt;/Routes&gt;</span>
+            <span class="s5">&lt;Footer /&gt; </span><span class="s3">{</span><span class="s4">/* Footer bileşeni eklendi */</span><span class="s3">}</span>
+            <span class="s5">&lt;BackToTop /&gt; </span><span class="s3">{</span><span class="s4">/* Her sayfada görünmesi için buraya ekledik */</span><span class="s3">}</span>
+        <span class="s5">&lt;/Router&gt;</span>
+    <span class="s3">);</span>
+<span class="s3">};</span>
+
+<span class="s0">export default </span><span class="s1">App</span><span class="s3">;</span>
+</pre>
+</body>
+</html>

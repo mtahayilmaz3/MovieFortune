@@ -1,0 +1,249 @@
+<html>
+<head>
+<title>Home.jsx</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+.s5 { color: #d5b778;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Home.jsx</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">React</span><span class="s2">, { </span><span class="s1">useEffect</span><span class="s2">, </span><span class="s1">useState</span><span class="s2">, </span><span class="s1">useRef </span><span class="s2">} </span><span class="s1">from </span><span class="s3">'react'</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s2">{ </span><span class="s1">useNavigate </span><span class="s2">} </span><span class="s1">from </span><span class="s3">'react-router-dom'</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s3">'./Home.css'</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">MovieList from </span><span class="s3">'../../components/MovieList/MovieList'</span><span class="s2">;</span>
+
+<span class="s0">const </span><span class="s1">Home </span><span class="s2">= () =&gt; {</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">genres</span><span class="s2">, </span><span class="s1">setGenres</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">([]);</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">selectedGenre</span><span class="s2">, </span><span class="s1">setSelectedGenre</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s3">''</span><span class="s2">);</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">selectedGenreName</span><span class="s2">, </span><span class="s1">setSelectedGenreName</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s3">''</span><span class="s2">);</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">movies</span><span class="s2">, </span><span class="s1">setMovies</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">([]);</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">currentPage</span><span class="s2">, </span><span class="s1">setCurrentPage</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s4">1</span><span class="s2">);</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">visibleRange</span><span class="s2">, </span><span class="s1">setVisibleRange</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">({ </span><span class="s1">start</span><span class="s2">: </span><span class="s4">1</span><span class="s2">, </span><span class="s1">end</span><span class="s2">: </span><span class="s4">9 </span><span class="s2">});</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">errorMessage</span><span class="s2">, </span><span class="s1">setErrorMessage</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s3">''</span><span class="s2">);</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">searchQuery</span><span class="s2">, </span><span class="s1">setSearchQuery</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">(</span><span class="s3">''</span><span class="s2">);</span>
+    <span class="s0">const </span><span class="s2">[</span><span class="s1">suggestions</span><span class="s2">, </span><span class="s1">setSuggestions</span><span class="s2">] = </span><span class="s1">useState</span><span class="s2">([]);</span>
+    <span class="s0">const </span><span class="s1">navigate </span><span class="s2">= </span><span class="s1">useNavigate</span><span class="s2">();</span>
+
+    <span class="s0">const </span><span class="s1">movieSectionRef </span><span class="s2">= </span><span class="s1">useRef</span><span class="s2">(</span><span class="s0">null</span><span class="s2">);</span>
+
+    <span class="s0">const </span><span class="s1">handleShuffleByGenre </span><span class="s2">= </span><span class="s1">async </span><span class="s2">() =&gt; {</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">selectedGenre</span><span class="s2">) {</span>
+            <span class="s1">setErrorMessage</span><span class="s2">(</span><span class="s3">'Please select a genre to get random movie suggestions.'</span><span class="s2">);</span>
+            <span class="s0">return</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s0">const </span><span class="s1">response </span><span class="s2">= </span><span class="s0">await </span><span class="s1">fetch</span><span class="s2">(</span>
+            <span class="s3">`https://api.themoviedb.org/3/discover/movie?api_key=d5b9d9c2863ac60e28150549e4ef3a13&amp;with_genres=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">selectedGenre</span><span class="s2">}</span><span class="s3">`</span>
+        <span class="s2">);</span>
+        <span class="s0">const </span><span class="s1">data </span><span class="s2">= </span><span class="s0">await </span><span class="s1">response</span><span class="s2">.</span><span class="s1">json</span><span class="s2">();</span>
+        <span class="s0">const </span><span class="s1">randomMovie </span><span class="s2">= </span><span class="s1">data</span><span class="s2">.</span><span class="s1">results</span><span class="s2">[</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">floor</span><span class="s2">(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() * </span><span class="s1">data</span><span class="s2">.</span><span class="s1">results</span><span class="s2">.</span><span class="s1">length</span><span class="s2">)];</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">randomMovie</span><span class="s2">) {</span>
+            <span class="s1">navigate</span><span class="s2">(</span><span class="s3">`/movie/</span><span class="s1">$</span><span class="s2">{</span><span class="s1">randomMovie</span><span class="s2">.</span><span class="s1">id</span><span class="s2">}</span><span class="s3">`</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">};</span>
+
+    <span class="s0">const </span><span class="s1">handleSearch </span><span class="s2">= () =&gt; {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">searchQuery</span><span class="s2">.</span><span class="s1">trim</span><span class="s2">()) {</span>
+            <span class="s1">setSuggestions</span><span class="s2">([]);</span>
+            <span class="s1">navigate</span><span class="s2">(</span><span class="s3">`/search/</span><span class="s1">$</span><span class="s2">{</span><span class="s1">searchQuery</span><span class="s2">}</span><span class="s3">`</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">};</span>
+
+    <span class="s0">const </span><span class="s1">handleKeyPress </span><span class="s2">= (</span><span class="s1">e</span><span class="s2">) =&gt; {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">key </span><span class="s2">=== </span><span class="s3">'Enter' </span><span class="s2">&amp;&amp; </span><span class="s1">searchQuery</span><span class="s2">.</span><span class="s1">trim</span><span class="s2">()) {</span>
+            <span class="s1">handleSearch</span><span class="s2">();</span>
+        <span class="s2">}</span>
+    <span class="s2">};</span>
+
+    <span class="s1">useEffect</span><span class="s2">(() =&gt; {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">searchQuery</span><span class="s2">.</span><span class="s1">trim</span><span class="s2">()) {</span>
+            <span class="s1">fetch</span><span class="s2">(</span>
+                <span class="s3">`https://api.themoviedb.org/3/search/movie?api_key=d5b9d9c2863ac60e28150549e4ef3a13&amp;query=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">searchQuery</span><span class="s2">}</span><span class="s3">`</span>
+            <span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">then</span><span class="s2">((</span><span class="s1">response</span><span class="s2">) =&gt; </span><span class="s1">response</span><span class="s2">.</span><span class="s1">json</span><span class="s2">())</span>
+                <span class="s2">.</span><span class="s1">then</span><span class="s2">((</span><span class="s1">data</span><span class="s2">) =&gt; </span><span class="s1">setSuggestions</span><span class="s2">(</span><span class="s1">data</span><span class="s2">.</span><span class="s1">results </span><span class="s2">|| []));</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">setSuggestions</span><span class="s2">([]);</span>
+        <span class="s2">}</span>
+    <span class="s2">}, [</span><span class="s1">searchQuery</span><span class="s2">]);</span>
+
+    <span class="s1">useEffect</span><span class="s2">(() =&gt; {</span>
+        <span class="s1">fetch</span><span class="s2">(</span>
+            <span class="s3">'https://api.themoviedb.org/3/genre/movie/list?api_key=d5b9d9c2863ac60e28150549e4ef3a13&amp;language=en-US'</span>
+        <span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">then</span><span class="s2">((</span><span class="s1">response</span><span class="s2">) =&gt; </span><span class="s1">response</span><span class="s2">.</span><span class="s1">json</span><span class="s2">())</span>
+            <span class="s2">.</span><span class="s1">then</span><span class="s2">((</span><span class="s1">data</span><span class="s2">) =&gt; </span><span class="s1">setGenres</span><span class="s2">(</span><span class="s1">data</span><span class="s2">.</span><span class="s1">genres</span><span class="s2">));</span>
+    <span class="s2">}, []);</span>
+
+    <span class="s1">useEffect</span><span class="s2">(() =&gt; {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">selectedGenre</span><span class="s2">) {</span>
+            <span class="s1">setErrorMessage</span><span class="s2">(</span><span class="s3">''</span><span class="s2">);</span>
+            <span class="s0">const </span><span class="s1">genreName </span><span class="s2">= </span><span class="s1">genres</span><span class="s2">.</span><span class="s1">find</span><span class="s2">((</span><span class="s1">genre</span><span class="s2">) =&gt; </span><span class="s1">genre</span><span class="s2">.</span><span class="s1">id </span><span class="s2">=== </span><span class="s1">parseInt</span><span class="s2">(</span><span class="s1">selectedGenre</span><span class="s2">))?.</span><span class="s1">name</span><span class="s2">;</span>
+            <span class="s1">setSelectedGenreName</span><span class="s2">(</span><span class="s1">genreName </span><span class="s2">|| </span><span class="s3">''</span><span class="s2">);</span>
+            <span class="s1">scrollToMovies</span><span class="s2">();</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">setSelectedGenreName</span><span class="s2">(</span><span class="s3">'Popular Movies'</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}, [</span><span class="s1">selectedGenre</span><span class="s2">, </span><span class="s1">genres</span><span class="s2">]);</span>
+
+    <span class="s0">const </span><span class="s1">scrollToMovies </span><span class="s2">= () =&gt; {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">movieSectionRef</span><span class="s2">.</span><span class="s1">current</span><span class="s2">) {</span>
+            <span class="s0">const </span><span class="s1">targetPosition </span><span class="s2">= </span><span class="s1">movieSectionRef</span><span class="s2">.</span><span class="s1">current</span><span class="s2">.</span><span class="s1">offsetTop </span><span class="s2">- </span><span class="s4">20</span><span class="s2">;</span>
+            <span class="s0">const </span><span class="s1">startPosition </span><span class="s2">= </span><span class="s1">window</span><span class="s2">.</span><span class="s1">scrollY</span><span class="s2">;</span>
+            <span class="s0">const </span><span class="s1">distance </span><span class="s2">= </span><span class="s1">targetPosition </span><span class="s2">- </span><span class="s1">startPosition</span><span class="s2">;</span>
+            <span class="s0">const </span><span class="s1">duration </span><span class="s2">= </span><span class="s4">1500</span><span class="s2">;</span>
+            <span class="s0">let </span><span class="s1">startTime </span><span class="s2">= </span><span class="s0">null</span><span class="s2">;</span>
+
+            <span class="s0">const </span><span class="s1">animation </span><span class="s2">= (</span><span class="s1">currentTime</span><span class="s2">) =&gt; {</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">startTime </span><span class="s2">=== </span><span class="s0">null</span><span class="s2">) </span><span class="s1">startTime </span><span class="s2">= </span><span class="s1">currentTime</span><span class="s2">;</span>
+                <span class="s0">const </span><span class="s1">timeElapsed </span><span class="s2">= </span><span class="s1">currentTime </span><span class="s2">- </span><span class="s1">startTime</span><span class="s2">;</span>
+                <span class="s0">const </span><span class="s1">progress </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">min</span><span class="s2">(</span><span class="s1">timeElapsed </span><span class="s2">/ </span><span class="s1">duration</span><span class="s2">, </span><span class="s4">1</span><span class="s2">);</span>
+                <span class="s0">const </span><span class="s1">ease </span><span class="s2">= </span><span class="s1">progress </span><span class="s2">* (</span><span class="s4">2 </span><span class="s2">- </span><span class="s1">progress</span><span class="s2">);</span>
+                <span class="s1">window</span><span class="s2">.</span><span class="s1">scrollTo</span><span class="s2">(</span><span class="s4">0</span><span class="s2">, </span><span class="s1">startPosition </span><span class="s2">+ </span><span class="s1">distance </span><span class="s2">* </span><span class="s1">ease</span><span class="s2">);</span>
+
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">progress </span><span class="s2">&lt; </span><span class="s4">1</span><span class="s2">) {</span>
+                    <span class="s1">requestAnimationFrame</span><span class="s2">(</span><span class="s1">animation</span><span class="s2">);</span>
+                <span class="s2">}</span>
+            <span class="s2">};</span>
+
+            <span class="s1">requestAnimationFrame</span><span class="s2">(</span><span class="s1">animation</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">};</span>
+
+    <span class="s1">useEffect</span><span class="s2">(() =&gt; {</span>
+        <span class="s0">const </span><span class="s1">fetchMovies </span><span class="s2">= </span><span class="s1">async </span><span class="s2">() =&gt; {</span>
+            <span class="s0">const </span><span class="s1">url </span><span class="s2">= </span><span class="s1">selectedGenre</span>
+                <span class="s2">? </span><span class="s3">`https://api.themoviedb.org/3/discover/movie?api_key=d5b9d9c2863ac60e28150549e4ef3a13&amp;with_genres=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">selectedGenre</span><span class="s2">}</span><span class="s3">&amp;page=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">currentPage</span><span class="s2">}</span><span class="s3">`</span>
+                <span class="s2">: </span><span class="s3">`https://api.themoviedb.org/3/movie/popular?api_key=d5b9d9c2863ac60e28150549e4ef3a13&amp;page=</span><span class="s1">$</span><span class="s2">{</span><span class="s1">currentPage</span><span class="s2">}</span><span class="s3">`</span><span class="s2">;</span>
+
+            <span class="s0">const </span><span class="s1">response </span><span class="s2">= </span><span class="s0">await </span><span class="s1">fetch</span><span class="s2">(</span><span class="s1">url</span><span class="s2">);</span>
+            <span class="s0">const </span><span class="s1">data </span><span class="s2">= </span><span class="s0">await </span><span class="s1">response</span><span class="s2">.</span><span class="s1">json</span><span class="s2">();</span>
+            <span class="s1">setMovies</span><span class="s2">(</span><span class="s1">data</span><span class="s2">.</span><span class="s1">results</span><span class="s2">);</span>
+        <span class="s2">};</span>
+
+        <span class="s1">fetchMovies</span><span class="s2">();</span>
+    <span class="s2">}, [</span><span class="s1">selectedGenre</span><span class="s2">, </span><span class="s1">currentPage</span><span class="s2">]);</span>
+
+    <span class="s0">const </span><span class="s1">totalPages </span><span class="s2">= </span><span class="s4">99</span><span class="s2">;</span>
+
+    <span class="s0">const </span><span class="s1">handleNextGroup </span><span class="s2">= () =&gt; {</span>
+        <span class="s0">const </span><span class="s1">newStart </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">min</span><span class="s2">(</span><span class="s1">visibleRange</span><span class="s2">.</span><span class="s1">start </span><span class="s2">+ </span><span class="s4">9</span><span class="s2">, </span><span class="s1">totalPages </span><span class="s2">- </span><span class="s4">8</span><span class="s2">);</span>
+        <span class="s0">const </span><span class="s1">newEnd </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">min</span><span class="s2">(</span><span class="s1">newStart </span><span class="s2">+ </span><span class="s4">8</span><span class="s2">, </span><span class="s1">totalPages</span><span class="s2">);</span>
+        <span class="s1">setVisibleRange</span><span class="s2">({ </span><span class="s1">start</span><span class="s2">: </span><span class="s1">newStart</span><span class="s2">, </span><span class="s1">end</span><span class="s2">: </span><span class="s1">newEnd </span><span class="s2">});</span>
+        <span class="s1">setCurrentPage</span><span class="s2">(</span><span class="s1">newStart</span><span class="s2">);</span>
+    <span class="s2">};</span>
+
+    <span class="s0">const </span><span class="s1">handlePrevGroup </span><span class="s2">= () =&gt; {</span>
+        <span class="s0">const </span><span class="s1">newStart </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">max</span><span class="s2">(</span><span class="s1">visibleRange</span><span class="s2">.</span><span class="s1">start </span><span class="s2">- </span><span class="s4">9</span><span class="s2">, </span><span class="s4">1</span><span class="s2">);</span>
+        <span class="s0">const </span><span class="s1">newEnd </span><span class="s2">= </span><span class="s1">newStart </span><span class="s2">+ </span><span class="s4">8</span><span class="s2">;</span>
+        <span class="s1">setVisibleRange</span><span class="s2">({ </span><span class="s1">start</span><span class="s2">: </span><span class="s1">newStart</span><span class="s2">, </span><span class="s1">end</span><span class="s2">: </span><span class="s1">newEnd </span><span class="s2">});</span>
+        <span class="s1">setCurrentPage</span><span class="s2">(</span><span class="s1">newStart</span><span class="s2">);</span>
+    <span class="s2">};</span>
+
+    <span class="s0">const </span><span class="s1">renderPagination </span><span class="s2">= () =&gt; {</span>
+        <span class="s0">const </span><span class="s1">pages </span><span class="s2">= [];</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">let </span><span class="s1">i </span><span class="s2">= </span><span class="s1">visibleRange</span><span class="s2">.</span><span class="s1">start</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt;= </span><span class="s1">visibleRange</span><span class="s2">.</span><span class="s1">end</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s1">pages</span><span class="s2">.</span><span class="s1">push</span><span class="s2">(</span>
+                <span class="s5">&lt;button</span>
+                    <span class="s2">key</span><span class="s3">=</span><span class="s2">{</span><span class="s1">i</span><span class="s2">}</span>
+                    <span class="s2">onClick</span><span class="s3">=</span><span class="s2">{() =&gt; </span><span class="s1">setCurrentPage</span><span class="s2">(</span><span class="s1">i</span><span class="s2">)}</span>
+                    <span class="s2">className</span><span class="s3">=</span><span class="s2">{</span><span class="s1">currentPage </span><span class="s2">=== </span><span class="s1">i </span><span class="s2">? </span><span class="s3">'active' </span><span class="s2">: </span><span class="s3">''</span><span class="s2">}</span>
+                <span class="s5">&gt;</span>
+                    <span class="s2">{</span><span class="s1">i</span><span class="s2">}</span>
+                <span class="s5">&lt;/button&gt;</span>
+            <span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">pages</span><span class="s2">;</span>
+    <span class="s2">};</span>
+
+    <span class="s0">return </span><span class="s2">(</span>
+        <span class="s5">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;home&quot;</span><span class="s5">&gt;</span>
+            <span class="s5">&lt;section </span><span class="s2">className</span><span class="s3">=&quot;hero&quot;</span><span class="s5">&gt;</span>
+                <span class="s5">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;hero-left&quot;</span><span class="s5">&gt;</span>
+                    <span class="s5">&lt;h1&gt;</span><span class="s1">What's in Your Fortune Today? A Movie Awaits!</span><span class="s5">&lt;/h1&gt;</span>
+                    <span class="s5">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;filters&quot;</span><span class="s5">&gt;</span>
+                        <span class="s5">&lt;select</span>
+                            <span class="s2">className</span><span class="s3">=&quot;genre-select&quot;</span>
+                            <span class="s2">value</span><span class="s3">=</span><span class="s2">{</span><span class="s1">selectedGenre</span><span class="s2">}</span>
+                            <span class="s2">onChange</span><span class="s3">=</span><span class="s2">{(</span><span class="s1">e</span><span class="s2">) =&gt; </span><span class="s1">setSelectedGenre</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">target</span><span class="s2">.</span><span class="s1">value</span><span class="s2">)}</span>
+                        <span class="s5">&gt;</span>
+                            <span class="s5">&lt;option </span><span class="s2">value</span><span class="s3">=&quot;&quot;</span><span class="s5">&gt;</span><span class="s1">Select Genre</span><span class="s5">&lt;/option&gt;</span>
+                            <span class="s2">{</span><span class="s1">genres</span><span class="s2">.</span><span class="s1">map</span><span class="s2">((</span><span class="s1">genre</span><span class="s2">) =&gt; (</span>
+                                <span class="s5">&lt;option </span><span class="s2">key</span><span class="s3">=</span><span class="s2">{</span><span class="s1">genre</span><span class="s2">.</span><span class="s1">id</span><span class="s2">} value</span><span class="s3">=</span><span class="s2">{</span><span class="s1">genre</span><span class="s2">.</span><span class="s1">id</span><span class="s2">}</span><span class="s5">&gt;</span>
+                                    <span class="s2">{</span><span class="s1">genre</span><span class="s2">.</span><span class="s1">name</span><span class="s2">}</span>
+                                <span class="s5">&lt;/option&gt;</span>
+                            <span class="s2">))}</span>
+                        <span class="s5">&lt;/select&gt;</span>
+                        <span class="s5">&lt;button </span><span class="s2">onClick</span><span class="s3">=</span><span class="s2">{</span><span class="s1">handleShuffleByGenre</span><span class="s2">} className</span><span class="s3">=&quot;shuffle-button&quot;</span><span class="s5">&gt;</span>
+                            <span class="s1">Random Movie</span>
+                        <span class="s5">&lt;/button&gt;</span>
+                    <span class="s5">&lt;/div&gt;</span>
+                    <span class="s2">{</span><span class="s1">errorMessage </span><span class="s2">&amp;&amp; </span><span class="s5">&lt;p </span><span class="s2">className</span><span class="s3">=&quot;error-message&quot;</span><span class="s5">&gt;</span><span class="s2">{</span><span class="s1">errorMessage</span><span class="s2">}</span><span class="s5">&lt;/p&gt;</span><span class="s2">}</span>
+                    <span class="s5">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;search-bar&quot;</span><span class="s5">&gt;</span>
+                        <span class="s5">&lt;input</span>
+                            <span class="s2">type</span><span class="s3">=&quot;text&quot;</span>
+                            <span class="s2">placeholder</span><span class="s3">=&quot;Search movies...&quot;</span>
+                            <span class="s2">value</span><span class="s3">=</span><span class="s2">{</span><span class="s1">searchQuery</span><span class="s2">}</span>
+                            <span class="s2">onChange</span><span class="s3">=</span><span class="s2">{(</span><span class="s1">e</span><span class="s2">) =&gt; </span><span class="s1">setSearchQuery</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">target</span><span class="s2">.</span><span class="s1">value</span><span class="s2">)}</span>
+                            <span class="s2">onKeyDown</span><span class="s3">=</span><span class="s2">{</span><span class="s1">handleKeyPress</span><span class="s2">}</span>
+                        <span class="s5">/&gt;</span>
+                        <span class="s5">&lt;button </span><span class="s2">onClick</span><span class="s3">=</span><span class="s2">{</span><span class="s1">handleSearch</span><span class="s2">}</span><span class="s5">&gt;</span><span class="s1">Search</span><span class="s5">&lt;/button&gt;</span>
+                        <span class="s2">{</span><span class="s1">suggestions</span><span class="s2">.</span><span class="s1">length </span><span class="s2">&gt; </span><span class="s4">0 </span><span class="s2">&amp;&amp; (</span>
+                            <span class="s5">&lt;ul </span><span class="s2">className</span><span class="s3">=&quot;suggestions&quot;</span><span class="s5">&gt;</span>
+                                <span class="s2">{</span><span class="s1">suggestions</span><span class="s2">.</span><span class="s1">map</span><span class="s2">((</span><span class="s1">movie</span><span class="s2">) =&gt; (</span>
+                                    <span class="s5">&lt;li</span>
+                                        <span class="s2">key</span><span class="s3">=</span><span class="s2">{</span><span class="s1">movie</span><span class="s2">.</span><span class="s1">id</span><span class="s2">}</span>
+                                        <span class="s2">onClick</span><span class="s3">=</span><span class="s2">{() =&gt; {</span>
+                                            <span class="s1">setSuggestions</span><span class="s2">([]);</span>
+                                            <span class="s1">navigate</span><span class="s2">(</span><span class="s3">`/movie/</span><span class="s1">$</span><span class="s2">{</span><span class="s1">movie</span><span class="s2">.</span><span class="s1">id</span><span class="s2">}</span><span class="s3">`</span><span class="s2">);</span>
+                                        <span class="s2">}}</span>
+                                    <span class="s5">&gt;</span>
+                                        <span class="s2">{</span><span class="s1">movie</span><span class="s2">.</span><span class="s1">title</span><span class="s2">}</span>
+                                    <span class="s5">&lt;/li&gt;</span>
+                                <span class="s2">))}</span>
+                            <span class="s5">&lt;/ul&gt;</span>
+                        <span class="s2">)}</span>
+                    <span class="s5">&lt;/div&gt;</span>
+                <span class="s5">&lt;/div&gt;</span>
+                <span class="s5">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;hero-right&quot;</span><span class="s5">&gt;</span>
+                    <span class="s5">&lt;img </span><span class="s2">src</span><span class="s3">=&quot;/images/hero-image.jpg&quot; </span><span class="s2">alt</span><span class="s3">=&quot;Hero&quot; </span><span class="s5">/&gt;</span>
+                <span class="s5">&lt;/div&gt;</span>
+            <span class="s5">&lt;/section&gt;</span>
+            <span class="s5">&lt;h3 </span><span class="s2">className</span><span class="s3">=&quot;section-title&quot; </span><span class="s2">ref</span><span class="s3">=</span><span class="s2">{</span><span class="s1">movieSectionRef</span><span class="s2">}</span><span class="s5">&gt;</span>
+                <span class="s2">{</span><span class="s1">selectedGenreName </span><span class="s2">|| </span><span class="s3">'Popular Movies'</span><span class="s2">}</span>
+            <span class="s5">&lt;/h3&gt;</span>
+            <span class="s5">&lt;MovieList </span><span class="s2">movies</span><span class="s3">=</span><span class="s2">{</span><span class="s1">movies</span><span class="s2">} </span><span class="s5">/&gt;</span>
+            <span class="s5">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;pagination-container&quot;</span><span class="s5">&gt;</span>
+                <span class="s5">&lt;button</span>
+                    <span class="s2">onClick</span><span class="s3">=</span><span class="s2">{</span><span class="s1">handlePrevGroup</span><span class="s2">}</span>
+                    <span class="s2">disabled</span><span class="s3">=</span><span class="s2">{</span><span class="s1">visibleRange</span><span class="s2">.</span><span class="s1">start </span><span class="s2">=== </span><span class="s4">1</span><span class="s2">}</span>
+                    <span class="s2">className</span><span class="s3">=&quot;pagination-nav&quot;</span>
+                <span class="s5">&gt;</span>
+                    <span class="s1">Prev</span>
+                <span class="s5">&lt;/button&gt;</span>
+                <span class="s5">&lt;div </span><span class="s2">className</span><span class="s3">=&quot;pagination&quot;</span><span class="s5">&gt;</span><span class="s2">{</span><span class="s1">renderPagination</span><span class="s2">()}</span><span class="s5">&lt;/div&gt;</span>
+                <span class="s5">&lt;button</span>
+                    <span class="s2">onClick</span><span class="s3">=</span><span class="s2">{</span><span class="s1">handleNextGroup</span><span class="s2">}</span>
+                    <span class="s2">disabled</span><span class="s3">=</span><span class="s2">{</span><span class="s1">visibleRange</span><span class="s2">.</span><span class="s1">end </span><span class="s2">=== </span><span class="s1">totalPages</span><span class="s2">}</span>
+                    <span class="s2">className</span><span class="s3">=&quot;pagination-nav&quot;</span>
+                <span class="s5">&gt;</span>
+                    <span class="s1">Next</span>
+                <span class="s5">&lt;/button&gt;</span>
+            <span class="s5">&lt;/div&gt;</span>
+        <span class="s5">&lt;/div&gt;</span>
+    <span class="s2">);</span>
+<span class="s2">};</span>
+
+<span class="s0">export default </span><span class="s1">Home</span><span class="s2">;</span></pre>
+</body>
+</html>

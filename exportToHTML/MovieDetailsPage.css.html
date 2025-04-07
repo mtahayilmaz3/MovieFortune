@@ -1,0 +1,201 @@
+<html>
+<head>
+<title>MovieDetailsPage.css</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #d5b778;}
+.s2 { color: #bcbec4;}
+.s3 { color: #bababa;}
+.s4 { color: #bcbec4;}
+.s5 { color: #6aab73;}
+.s6 { color: #2aacb8;}
+.s7 { color: #56a8f5;}
+.s8 { color: #cf8e6d;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MovieDetailsPage.css</font>
+</center></td></tr></table>
+<pre><span class="s0">.</span><span class="s1">movie-details </span><span class="s0">{</span>
+    <span class="s3">display</span><span class="s4">: </span><span class="s5">flex</span><span class="s0">;</span>
+    <span class="s3">flex-direction</span><span class="s4">: </span><span class="s5">column</span><span class="s0">;</span>
+    <span class="s3">align-items</span><span class="s4">: </span><span class="s5">center</span><span class="s0">;</span>
+    <span class="s3">justify-content</span><span class="s4">: </span><span class="s5">center</span><span class="s0">;</span>
+    <span class="s3">padding</span><span class="s4">: </span><span class="s6">0</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">min-height</span><span class="s4">: </span><span class="s6">89</span><span class="s5">vh</span><span class="s0">;</span>
+    <span class="s3">background-size</span><span class="s4">: </span><span class="s5">cover</span><span class="s0">;</span>
+    <span class="s3">background-position</span><span class="s4">: </span><span class="s5">center</span><span class="s0">;</span>
+    <span class="s3">background-color</span><span class="s4">: </span><span class="s1">rgba</span><span class="s0">(</span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0.8</span><span class="s0">);</span>
+    <span class="s3">background-blend-mode</span><span class="s4">: </span><span class="s5">darken</span><span class="s0">;</span>
+    <span class="s3">color</span><span class="s4">: </span><span class="s7">#fff</span><span class="s0">;</span>
+    <span class="s3">position</span><span class="s4">: </span><span class="s5">relative</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">back-button </span><span class="s0">{</span>
+    <span class="s3">position</span><span class="s4">: </span><span class="s5">absolute</span><span class="s0">;</span>
+    <span class="s3">top</span><span class="s4">: </span><span class="s6">20</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">left</span><span class="s4">: </span><span class="s6">20</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">background-color</span><span class="s4">: </span><span class="s7">#ffd700</span><span class="s0">;</span>
+    <span class="s3">color</span><span class="s4">: </span><span class="s7">#000</span><span class="s0">;</span>
+    <span class="s3">border</span><span class="s4">: </span><span class="s5">none</span><span class="s0">;</span>
+    <span class="s3">border-radius</span><span class="s4">: </span><span class="s6">5</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">padding</span><span class="s4">: </span><span class="s6">10</span><span class="s5">px </span><span class="s6">15</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">font-size</span><span class="s4">: </span><span class="s6">1</span><span class="s5">rem</span><span class="s0">;</span>
+    <span class="s3">cursor</span><span class="s4">: </span><span class="s5">pointer</span><span class="s0">;</span>
+    <span class="s3">transition</span><span class="s4">: </span><span class="s5">background-color </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">, </span><span class="s1">transform </span><span class="s6">0.2</span><span class="s5">s ease</span><span class="s0">;</span>
+    <span class="s3">box-shadow</span><span class="s4">: </span><span class="s6">0 4</span><span class="s5">px </span><span class="s6">8</span><span class="s5">px </span><span class="s1">rgba</span><span class="s0">(</span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0.2</span><span class="s0">);</span>
+    <span class="s3">font-family</span><span class="s4">: </span><span class="s5">'Raleway'</span><span class="s0">, </span><span class="s5">sans-serif</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">back-button</span><span class="s4">:</span><span class="s1">hover </span><span class="s0">{</span>
+    <span class="s3">background-color</span><span class="s4">: </span><span class="s7">#ffc107</span><span class="s0">;</span>
+    <span class="s3">transform</span><span class="s4">: </span><span class="s1">scale</span><span class="s0">(</span><span class="s6">1.1</span><span class="s0">);</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-details-content </span><span class="s0">{</span>
+    <span class="s3">display</span><span class="s4">: </span><span class="s5">flex</span><span class="s0">;</span>
+    <span class="s3">flex-direction</span><span class="s4">: </span><span class="s5">row</span><span class="s0">;</span>
+    <span class="s3">gap</span><span class="s4">: </span><span class="s6">20</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">background</span><span class="s4">: </span><span class="s1">rgba</span><span class="s0">(</span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0.7</span><span class="s0">);</span>
+    <span class="s3">border-radius</span><span class="s4">: </span><span class="s6">12</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">padding</span><span class="s4">: </span><span class="s6">20</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">max-width</span><span class="s4">: </span><span class="s6">1000</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">width</span><span class="s4">: </span><span class="s6">90</span><span class="s0">%;</span>
+    <span class="s3">box-shadow</span><span class="s4">: </span><span class="s6">0 8</span><span class="s5">px </span><span class="s6">16</span><span class="s5">px </span><span class="s1">rgba</span><span class="s0">(</span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0.5</span><span class="s0">);</span>
+    <span class="s3">animation</span><span class="s4">: </span><span class="s1">fadeIn </span><span class="s6">0.8</span><span class="s5">s ease-in-out</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-poster </span><span class="s0">{</span>
+    <span class="s3">position</span><span class="s4">: </span><span class="s5">relative</span><span class="s0">;</span>
+    <span class="s3">display</span><span class="s4">: </span><span class="s5">flex</span><span class="s0">;</span>
+    <span class="s3">flex-direction</span><span class="s4">: </span><span class="s5">column</span><span class="s0">;</span>
+    <span class="s3">align-items</span><span class="s4">: </span><span class="s5">center</span><span class="s0">;</span>
+    <span class="s3">gap</span><span class="s4">: </span><span class="s6">10</span><span class="s5">px</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-poster img </span><span class="s0">{</span>
+    <span class="s3">border-radius</span><span class="s4">: </span><span class="s6">12</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">width</span><span class="s4">: </span><span class="s6">300</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">box-shadow</span><span class="s4">: </span><span class="s6">0 4</span><span class="s5">px </span><span class="s6">12</span><span class="s5">px </span><span class="s1">rgba</span><span class="s0">(</span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0.6</span><span class="s0">);</span>
+    <span class="s3">transition</span><span class="s4">: </span><span class="s1">transform </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-poster img</span><span class="s4">:</span><span class="s1">hover </span><span class="s0">{</span>
+    <span class="s3">transform</span><span class="s4">: </span><span class="s1">scale</span><span class="s0">(</span><span class="s6">1.05</span><span class="s0">);</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">trailer-link </span><span class="s0">{</span>
+    <span class="s3">margin-top</span><span class="s4">: </span><span class="s6">10</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">background</span><span class="s4">: </span><span class="s7">#ffd700</span><span class="s0">;</span>
+    <span class="s3">color</span><span class="s4">: </span><span class="s7">#000</span><span class="s0">;</span>
+    <span class="s3">padding</span><span class="s4">: </span><span class="s6">10</span><span class="s5">px </span><span class="s6">15</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">border-radius</span><span class="s4">: </span><span class="s6">5</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">text-decoration</span><span class="s4">: </span><span class="s5">none</span><span class="s0">;</span>
+    <span class="s3">font-size</span><span class="s4">: </span><span class="s6">1</span><span class="s5">rem</span><span class="s0">;</span>
+    <span class="s3">font-weight</span><span class="s4">: </span><span class="s5">bold</span><span class="s0">;</span>
+    <span class="s3">transition</span><span class="s4">: </span><span class="s5">background-color </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">, </span><span class="s1">transform </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">;</span>
+    <span class="s3">font-family</span><span class="s4">: </span><span class="s5">'Raleway'</span><span class="s0">, </span><span class="s5">sans-serif</span><span class="s0">;</span>
+    <span class="s3">box-shadow</span><span class="s4">: </span><span class="s6">0 4</span><span class="s5">px </span><span class="s6">8</span><span class="s5">px </span><span class="s1">rgba</span><span class="s0">(</span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0.4</span><span class="s0">);</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">trailer-link</span><span class="s4">:</span><span class="s1">hover </span><span class="s0">{</span>
+    <span class="s3">background</span><span class="s4">: </span><span class="s7">#ffc107</span><span class="s0">;</span>
+    <span class="s3">transform</span><span class="s4">: </span><span class="s1">scale</span><span class="s0">(</span><span class="s6">1.1</span><span class="s0">);</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-info </span><span class="s0">{</span>
+    <span class="s3">flex</span><span class="s4">: </span><span class="s6">1</span><span class="s0">;</span>
+    <span class="s3">display</span><span class="s4">: </span><span class="s5">flex</span><span class="s0">;</span>
+    <span class="s3">flex-direction</span><span class="s4">: </span><span class="s5">column</span><span class="s0">;</span>
+    <span class="s3">justify-content</span><span class="s4">: </span><span class="s5">center</span><span class="s0">;</span>
+    <span class="s3">gap</span><span class="s4">: </span><span class="s6">15</span><span class="s5">px</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-info h2 </span><span class="s0">{</span>
+    <span class="s3">font-size</span><span class="s4">: </span><span class="s6">2.5</span><span class="s5">rem</span><span class="s0">;</span>
+    <span class="s3">margin-bottom</span><span class="s4">: </span><span class="s6">10</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">color</span><span class="s4">: </span><span class="s7">#ffd700</span><span class="s0">;</span>
+    <span class="s3">text-shadow</span><span class="s4">: </span><span class="s6">0 2</span><span class="s5">px </span><span class="s6">6</span><span class="s5">px </span><span class="s1">rgba</span><span class="s0">(</span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0.7</span><span class="s0">);</span>
+    <span class="s3">font-family</span><span class="s4">: </span><span class="s5">'Playfair Display'</span><span class="s0">, </span><span class="s5">serif</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-info p </span><span class="s0">{</span>
+    <span class="s3">margin</span><span class="s4">: </span><span class="s6">5</span><span class="s5">px </span><span class="s6">0</span><span class="s0">;</span>
+    <span class="s3">font-size</span><span class="s4">: </span><span class="s6">1</span><span class="s5">rem</span><span class="s0">;</span>
+    <span class="s3">line-height</span><span class="s4">: </span><span class="s6">1.6</span><span class="s0">;</span>
+    <span class="s3">color</span><span class="s4">: </span><span class="s7">#ccc</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-cast </span><span class="s0">{</span>
+    <span class="s3">margin-top</span><span class="s4">: </span><span class="s0">-</span><span class="s6">5</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">width</span><span class="s4">: </span><span class="s6">100</span><span class="s0">%;</span>
+    <span class="s3">text-align</span><span class="s4">: </span><span class="s5">center</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-cast h3 </span><span class="s0">{</span>
+    <span class="s3">font-size</span><span class="s4">: </span><span class="s6">2</span><span class="s5">rem</span><span class="s0">;</span>
+    <span class="s3">color</span><span class="s4">: </span><span class="s7">#ffd700</span><span class="s0">;</span>
+    <span class="s3">margin-bottom</span><span class="s4">: </span><span class="s6">10</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">text-shadow</span><span class="s4">: </span><span class="s6">0 2</span><span class="s5">px </span><span class="s6">4</span><span class="s5">px </span><span class="s1">rgba</span><span class="s0">(</span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0.6</span><span class="s0">);</span>
+    <span class="s3">font-family</span><span class="s4">: </span><span class="s5">'Raleway'</span><span class="s0">, </span><span class="s5">sans-serif</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">cast-list </span><span class="s0">{</span>
+    <span class="s3">display</span><span class="s4">: </span><span class="s5">flex</span><span class="s0">;</span>
+    <span class="s3">justify-content</span><span class="s4">: </span><span class="s5">center</span><span class="s0">;</span>
+    <span class="s3">gap</span><span class="s4">: </span><span class="s6">20</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">flex-wrap</span><span class="s4">: </span><span class="s5">wrap</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">cast-item </span><span class="s0">{</span>
+    <span class="s3">display</span><span class="s4">: </span><span class="s5">flex</span><span class="s0">;</span>
+    <span class="s3">flex-direction</span><span class="s4">: </span><span class="s5">column</span><span class="s0">;</span>
+    <span class="s3">align-items</span><span class="s4">: </span><span class="s5">center</span><span class="s0">;</span>
+    <span class="s3">width</span><span class="s4">: </span><span class="s6">100</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">text-align</span><span class="s4">: </span><span class="s5">center</span><span class="s0">;</span>
+    <span class="s3">transition</span><span class="s4">: </span><span class="s1">transform </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">, </span><span class="s1">box-shadow </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">cast-item</span><span class="s4">:</span><span class="s1">hover </span><span class="s0">{</span>
+    <span class="s3">transform</span><span class="s4">: </span><span class="s1">translateY</span><span class="s0">(-</span><span class="s6">5</span><span class="s5">px</span><span class="s0">);</span>
+    <span class="s3">box-shadow</span><span class="s4">: </span><span class="s6">0 4</span><span class="s5">px </span><span class="s6">10</span><span class="s5">px </span><span class="s1">rgba</span><span class="s0">(</span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0.5</span><span class="s0">);</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">cast-photo </span><span class="s0">{</span>
+    <span class="s3">width</span><span class="s4">: </span><span class="s6">80</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">height</span><span class="s4">: </span><span class="s6">80</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">border-radius</span><span class="s4">: </span><span class="s6">50</span><span class="s0">%;</span>
+    <span class="s3">box-shadow</span><span class="s4">: </span><span class="s6">0 4</span><span class="s5">px </span><span class="s6">8</span><span class="s5">px </span><span class="s1">rgba</span><span class="s0">(</span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0.3</span><span class="s0">);</span>
+    <span class="s3">object-fit</span><span class="s4">: </span><span class="s5">cover</span><span class="s0">;</span>
+    <span class="s3">transition</span><span class="s4">: </span><span class="s1">transform </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">cast-photo</span><span class="s4">:</span><span class="s1">hover </span><span class="s0">{</span>
+    <span class="s3">transform</span><span class="s4">: </span><span class="s1">scale</span><span class="s0">(</span><span class="s6">1.1</span><span class="s0">);</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">cast-item span </span><span class="s0">{</span>
+    <span class="s3">color</span><span class="s4">: </span><span class="s7">#ffd700</span><span class="s0">;</span>
+    <span class="s3">font-weight</span><span class="s4">: </span><span class="s5">bold</span><span class="s0">;</span>
+    <span class="s3">font-family</span><span class="s4">: </span><span class="s5">'Raleway'</span><span class="s0">, </span><span class="s5">sans-serif</span><span class="s0">;</span>
+    <span class="s3">font-size</span><span class="s4">: </span><span class="s6">0.9</span><span class="s5">rem</span><span class="s0">;</span>
+    <span class="s3">margin-top</span><span class="s4">: </span><span class="s6">5</span><span class="s5">px</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s8">@keyframes </span><span class="s1">fadeIn </span><span class="s0">{</span>
+    <span class="s1">from </span><span class="s0">{</span>
+        <span class="s3">opacity</span><span class="s4">: </span><span class="s6">0</span><span class="s0">;</span>
+        <span class="s3">transform</span><span class="s4">: </span><span class="s1">translateY</span><span class="s0">(</span><span class="s6">20</span><span class="s5">px</span><span class="s0">);</span>
+    <span class="s0">}</span>
+    <span class="s1">to </span><span class="s0">{</span>
+        <span class="s3">opacity</span><span class="s4">: </span><span class="s6">1</span><span class="s0">;</span>
+        <span class="s3">transform</span><span class="s4">: </span><span class="s1">translateY</span><span class="s0">(</span><span class="s6">0</span><span class="s0">);</span>
+    <span class="s0">}</span>
+<span class="s0">}</span>
+</pre>
+</body>
+</html>

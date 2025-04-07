@@ -1,0 +1,62 @@
+.input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 109%;
+
+}
+
+.input-container input {
+    flex: 1;
+    padding-right: 30px; /* İkona yer bırak */
+}
+
+.input-icon {
+    position: absolute;
+    right: 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.password-toggle {
+    cursor: pointer;
+}
+
+.password-requirements-box {
+    position: absolute;
+    top: 455px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    width: 90%;
+    text-align: center;
+}
+
+.password-requirements {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.password-requirements span {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    gap: 5px;
+}
+
+.password-requirements .valid {
+    color: green;
+}
+
+.password-requirements .invalid {
+    color: red;
+}
+
+.form-message {
+    color: #ccc;
+    z-index: 10;
+}

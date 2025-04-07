@@ -1,0 +1,63 @@
+<html>
+<head>
+<title>MovieList.css</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #d5b778;}
+.s2 { color: #bcbec4;}
+.s3 { color: #bababa;}
+.s4 { color: #bcbec4;}
+.s5 { color: #6aab73;}
+.s6 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MovieList.css</font>
+</center></td></tr></table>
+<pre><span class="s0">.</span><span class="s1">movie-list </span><span class="s0">{</span>
+    <span class="s3">display</span><span class="s4">: </span><span class="s5">grid</span><span class="s0">;</span>
+    <span class="s3">grid-template-columns</span><span class="s4">: </span><span class="s1">repeat</span><span class="s0">(</span><span class="s6">5</span><span class="s0">, </span><span class="s6">1</span><span class="s5">fr</span><span class="s0">);</span>
+    <span class="s3">gap</span><span class="s4">: </span><span class="s6">20</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">justify-content</span><span class="s4">: </span><span class="s5">center</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-item </span><span class="s0">{</span>
+    <span class="s3">position</span><span class="s4">: </span><span class="s5">relative</span><span class="s0">;</span>
+    <span class="s3">overflow</span><span class="s4">: </span><span class="s5">hidden</span><span class="s0">;</span>
+    <span class="s3">border-radius</span><span class="s4">: </span><span class="s6">12</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">transition</span><span class="s4">: </span><span class="s1">transform </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">, </span><span class="s1">box-shadow </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-item img </span><span class="s0">{</span>
+    <span class="s3">width</span><span class="s4">: </span><span class="s6">100</span><span class="s0">%;</span>
+    <span class="s3">height</span><span class="s4">: </span><span class="s5">auto</span><span class="s0">;</span>
+    <span class="s3">transition</span><span class="s4">: </span><span class="s1">transform </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">, </span><span class="s1">filter </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-item</span><span class="s4">:</span><span class="s1">hover img </span><span class="s0">{</span>
+    <span class="s3">transform</span><span class="s4">: </span><span class="s1">scale</span><span class="s0">(</span><span class="s6">1.1</span><span class="s0">);</span>
+    <span class="s3">filter</span><span class="s4">: </span><span class="s1">brightness</span><span class="s0">(</span><span class="s6">0.5</span><span class="s0">);</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-hover-info </span><span class="s0">{</span>
+    <span class="s3">position</span><span class="s4">: </span><span class="s5">absolute</span><span class="s0">;</span>
+    <span class="s3">bottom</span><span class="s4">: </span><span class="s6">0</span><span class="s0">;</span>
+    <span class="s3">background-color</span><span class="s4">: </span><span class="s1">rgba</span><span class="s0">(</span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0</span><span class="s0">, </span><span class="s6">0.8</span><span class="s0">);</span>
+    <span class="s3">color</span><span class="s4">: </span><span class="s5">white</span><span class="s0">;</span>
+    <span class="s3">width</span><span class="s4">: </span><span class="s6">100</span><span class="s0">%;</span>
+    <span class="s3">padding</span><span class="s4">: </span><span class="s6">10</span><span class="s5">px</span><span class="s0">;</span>
+    <span class="s3">text-align</span><span class="s4">: </span><span class="s5">center</span><span class="s0">;</span>
+    <span class="s3">opacity</span><span class="s4">: </span><span class="s6">0</span><span class="s0">;</span>
+    <span class="s3">transition</span><span class="s4">: </span><span class="s5">opacity </span><span class="s6">0.3</span><span class="s5">s ease</span><span class="s0">;</span>
+<span class="s0">}</span>
+
+<span class="s0">.</span><span class="s1">movie-item</span><span class="s4">:</span><span class="s1">hover </span><span class="s0">.</span><span class="s1">movie-hover-info </span><span class="s0">{</span>
+    <span class="s3">opacity</span><span class="s4">: </span><span class="s6">1</span><span class="s0">;</span>
+<span class="s0">}</span>
+</pre>
+</body>
+</html>

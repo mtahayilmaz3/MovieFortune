@@ -1,0 +1,135 @@
+/* Genel Ayarlar */
+.contact-us {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 50px auto;
+    max-width: 1200px;
+    padding: 20px;
+    background-color: #000; /* Siyah arka plan */
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+    font-family: 'Arial', sans-serif;
+    color: #fff; /* Beyaz yazılar */
+}
+
+/* Harita Alanı */
+.contact-us-map {
+    flex: 1;
+    min-width: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid #ffd700; /* Altın çerçeve */
+    box-shadow: 0 4px 10px rgba(255, 215, 0, 0.2);
+    display: flex; /* Haritanın içeriği tamamen kapsaması için */
+    align-items: center; /* İçeriği dikey ortala */
+    justify-content: center; /* İçeriği yatay ortala */
+}
+
+.contact-us-map iframe {
+    width: 100%; /* Haritayı tam genişlikte göster */
+    height: 100%; /* Haritayı tam yükseklikte göster */
+    border: none; /* Harita iframe'ine kenarlık eklenmesin */
+    border-radius: 20px; /* Kenar yuvarlama uyumu */
+}
+
+/* Detaylar Alanı */
+.contact-us-details {
+    flex: 1;
+    min-width: 400px;
+    background-color: #111; /* Siyah arka plan */
+    padding: 30px;
+    border-radius: 20px; /* Yuvarlatılmış kenarlar */
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1); /* Hafif gölge efekti */
+    position: relative; /* Konumlandırma için */
+}
+
+/* Başlık */
+.contact-us-title {
+    text-align: center; /* Başlık ortalanıyor */
+    font-size: 2rem; /* Büyük yazı boyutu */
+    font-weight: bold; /* Kalın yazı */
+    margin-bottom: 20px;
+    color: #ffd700; /* Altın renk */
+    text-shadow: 0 2px 5px rgba(255, 215, 0, 0.5); /* Hafif gölge efekti */
+}
+
+/* Liste */
+.contact-us-details ul {
+    list-style: none; /* Noktaları kaldır */
+    padding: 0; /* Varsayılan padding'i kaldır */
+    margin: 0; /* Varsayılan margin'i kaldır */
+}
+
+.contact-us-details ul li {
+    display: flex; /* İkon ve yazıyı yan yana yerleştir */
+    align-items: flex-start; /* Yazıların hizası */
+    gap: 15px; /* İkon ile yazı arasındaki boşluk */
+    margin-bottom: 20px; /* Elemanlar arasındaki boşluk */
+    background-color: rgba(255, 255, 255, 0.05); /* Hafif saydam arka plan */
+    padding: 15px; /* İçerik için boşluk */
+    border-radius: 12px; /* Kenarları yuvarla */
+    transition: transform 0.2s, background-color 0.3s; /* Hover efekti geçişler */
+}
+
+.contact-us-details ul li:hover {
+    background-color: rgba(255, 215, 0, 0.1); /* Hover arka plan rengi */
+    transform: scale(1.02); /* Hover büyütme efekti */
+}
+
+/* İkonlar */
+.contact-icon {
+    font-size: 24px; /* Büyük ikonlar */
+    color: #ffd700; /* Altın renk ikonlar */
+    flex-shrink: 0; /* İkonun boyutunun küçülmesini engelle */
+}
+
+/* Detay Yazıları */
+.contact-us-details ul li div strong {
+    font-size: 1rem; /* Yazı boyutu */
+    color: #ffd700; /* Altın başlık yazısı */
+}
+
+.contact-us-details ul li div p {
+    font-size: 0.95rem; /* Yazı boyutu */
+    margin: 0; /* Varsayılan boşlukları kaldır */
+    color: #ddd; /* Açık gri metin */
+}
+
+/* Bağlantılar */
+.contact-us-details ul li div p a {
+    color: #1e90ff; /* Mavi bağlantılar */
+    text-decoration: none; /* Alt çizgi kaldırıldı */
+}
+
+.contact-us-details ul li div p a:hover {
+    text-decoration: underline; /* Hoverda alt çizgi ekle */
+    color: #00bfff; /* Daha açık mavi hover rengi */
+}
+
+/* Haritada Görüntüle Butonu */
+.map-link {
+    display: inline-block; /* Buton görünümü */
+    margin-top: 20px; /* Yukarıdan boşluk */
+    padding: 10px 20px; /* İçerik boşluğu */
+    font-size: 1rem; /* Yazı boyutu */
+    color: #000000; /* Siyah yazı */
+    background-color: #ffd700; /* Altın arka plan */
+    text-align: center; /* Yazıyı ortala */
+    text-decoration: none; /* Alt çizgi kaldırıldı */
+    border-radius: 12px; /* Yuvarlatılmış kenarlar */
+    transition: background-color 0.3s, transform 0.2s; /* Hover geçiş efekti */
+}
+
+.map-link:hover {
+    background-color: #e5b700; /* Hover arka plan rengi */
+    transform: scale(1.05); /* Hover büyütme efekti */
+}
+
+/* Geri Dön Butonu */
+.contact-us .back-button {
+    position: absolute; /* Serbest konumlandırma */
+    top: 90px; /* Header'ın hemen altında */
+    left: 20px; /* Soldan uzaklık */
+    z-index: 10; /* Header'ın altında kalmasını önler */
+}

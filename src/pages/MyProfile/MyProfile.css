@@ -1,0 +1,177 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: url('/public/images/background.jpg') no-repeat center center fixed;
+    background-size: cover; /* Görselin tam sığması için */
+    background-position: top;
+    font-family: 'Roboto', sans-serif;
+    position: relative; /* ::before için gerekli */
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Karartma efekti */
+    z-index: -1; /* Arka planda kalmasını sağla */
+}
+
+.MyProfile {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.1),
+            rgba(255, 255, 255, 0.05)
+    ),
+    rgba(0, 0, 0, 0.8);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    font-family: 'Roboto', sans-serif;
+    position: relative; /* Diğer içerikleri konumlandırmak için */
+    z-index: 1; /* İçeriklerin görselin üstünde olmasını sağlamak için */
+    color: #fff; /* Yazı rengini beyaz yapıyoruz ki okunabilir olsun */
+}
+
+
+
+/* Profil Başlığı */
+.profile-header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.profile-header h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffe0a6;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffe0a6, #ffc700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    }
+.profile-header p {
+    font-size: 1rem;
+    color: #ffe0a6;
+    background: linear-gradient(90deg, #ffe0a6, #ffc700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;}
+
+/* Profil İstatistik Kartları */
+.profile-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgb(255, 215, 0);
+    background: rgba(245, 245, 245, 0.71); /* Açık gri tonu */
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.stat-card p {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Grafikler Bölümü */
+.charts-container {
+    display: flex; /* Yatay hizalama */
+    gap: 20px;
+    margin-top: 20px;
+    justify-content: space-between;
+}
+
+.chart {
+    flex: 1; /* Eşit genişlik */
+    padding: 10px;
+    background:rgba(245, 245, 245, 0.71);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Daha ince gölge */
+    transition: all 0.3s ease;
+    max-width: 45%; /* Yatayda küçültme */
+    height: 200px; /* Dikeyde küçültme */
+}
+
+.chart h3 {
+    text-align: center;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.chart canvas {
+    max-height: 150px; /* Grafik için maksimum yükseklik */
+}
+
+/* Son İzlenen Filmler */
+/* Şerit şeklinde kaydırılabilir yapı */
+/* Carousel için düzenlemeler */
+.recent-movies-carousel {
+    display: flex;
+    gap: 20px;
+    overflow: hidden;
+    scroll-behavior: smooth;
+    padding: 10px 0;
+}
+
+.recent-movie {
+    flex: 0 0 200px; /* Sabit genişlik */
+    height: 300px; /* Sabit yükseklik */
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recent-movie img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Görsellerin taşmasını engelle */
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.recent-movie img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.recent-movies h3 {
+    margin-top: 30px;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    color: #ffe0a6;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffe0a6, #ffc700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;}
+
+
+
+

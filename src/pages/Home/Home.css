@@ -1,0 +1,236 @@
+/* HERO ALANI: Ana görsel arka plan alanı */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 91.5vh; /* Sayfanın büyük kısmını kaplar */
+    background-image: url('/public/images/background.jpg'); /* Arka plan resmi */
+    background-size: cover; /* Görselin tamamını kaplar */
+    background-position: top; /* Görselin yukarı hizalanması */
+    background-repeat: no-repeat; /* Tekrar etmeyen arka plan */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Yatay ortalama */
+    justify-content: center; /* Dikey ortalama */
+    color: white; /* Beyaz yazı */
+    text-align: center; /* Ortalanmış metin */
+    overflow: hidden; /* Taşan içerikleri gizler */
+}
+
+/* HERO ALANI: Karartma efekti */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Siyah karartma */
+    z-index: 0; /* Arka planda kalması için */
+}
+
+/* ANA KAPLAYICI: Sol, sağ ve orta alanlar */
+.split-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1; /* Üst katmanda yer alır */
+}
+
+.left-section,
+.right-section {
+    flex: 1; /* Eşit genişlikte yer kaplar */
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Ortalanmış içerik */
+    position: relative;
+}
+
+/* TAROT KARTLARI: Ana kapsayıcı */
+.tarot-button-container {
+    position: relative;
+    display: inline-block;
+    width: 500px; /* Kart genişliği */
+    height: 500px; /* Kart yüksekliği */
+    perspective: 1000px; /* 3D perspektif */
+    cursor: pointer; /* El işareti */
+}
+
+/* TAROT KARTLARI: Kartın ön ve arka yüzü */
+.card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d; /* 3D dönüşüm için */
+    transition: transform 0.6s ease; /* Dönüşüm animasyonu */
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Kartın arkasını gizler */
+    border-radius: 12px; /* Köşeleri yuvarlar */
+    overflow: hidden; /* Taşan içerikleri gizler */
+}
+
+.card-front img,
+.card-back img {
+    width: 100%; /* Görsel genişliği */
+    height: 100%; /* Görsel yüksekliği */
+    object-fit: cover; /* Görselleri düzgün sığdırır */
+}
+
+/* TAROT KARTLARI: Kartın arka yüzü */
+.card-back {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Ortalanmış içerik */
+    transform: rotateY(180deg); /* Y ekseninde döner */
+    position: relative;
+}
+
+/* TAROT KARTLARI: Arka yüz metni */
+.card-back-text {
+    position: absolute;
+    z-index: 2; /* Üst katmanda yer alır */
+    color: white; /* Beyaz metin */
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 140px; /* İç boşluk */
+    box-sizing: border-box;
+    line-height: 2; /* Satır yüksekliği */
+    max-width: 90%; /* Maksimum genişlik */
+    word-wrap: break-word; /* Metin taşmalarını önler */
+}
+
+/* TAROT KARTLARI: Hover durumu */
+.tarot-button-container:hover .card {
+    transform: rotateY(180deg); /* Y ekseninde 180 derece döner */
+}
+
+/* ORTADAKİ YAZILAR: Başlık ve kayan metin kapsayıcı */
+.center-text-container {
+    position: absolute;
+    top: 50%; /* Yatay merkez */
+    left: 50%; /* Dikey merkez */
+    transform: translate(-50%, -50%); /* Tam merkez */
+    text-align: center;
+    z-index: 5; /* Üst katmanda yer alır */
+    font-family: 'Cinzel Decorative', serif;
+}
+
+/* ORTADAKİ YAZILAR: Başlık */
+.movie-fortune-title {
+    font-size: 3.1rem;
+    font-weight: bold;
+    color: #ffe0a6; /* Altın yazı */
+    text-transform: uppercase; /* Büyük harf */
+    margin: 20px 0;
+    line-height: 3; /* Satır aralığı */
+    background: linear-gradient(90deg, #ffe0a6, #ffc700); /* Altın sarısı geçiş efekti */
+    -webkit-background-clip: text; /* Arka plan geçişini yazıya uygular */
+    -webkit-text-fill-color: transparent; /* Şeffaf metin */
+}
+
+/* KAYAN YAZILAR: Kapsayıcı */
+.scrolling-text {
+    position: absolute;
+    top: -100px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Metinler arası boşluk */
+    animation: scrollAnimation 15s linear infinite; /* Sürekli kayan animasyon */
+}
+
+/* KAYAN YAZILAR: Her bir metin */
+.scrolling-text span {
+    font-size: 2.5rem;
+    color: #ffd700; /* Altın yazı */
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.9); /* Gölge efekti */
+}
+
+/* ANİMASYONLAR: Kayan yazılar */
+@keyframes scrollAnimation {
+    0% {
+        transform: translateY(-500px);
+        opacity: 0.6;
+    }
+    25% {
+        transform: translateY(-250px);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+    75% {
+        transform: translateY(250px);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(500px);
+        opacity: 0.6;
+    }
+}
+
+/* FADE IN ANİMASYONU */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ORTADAKİ BAŞLIK İÇİN ANİMASYON */
+.center-text-container span {
+    display: block;
+    opacity: 0;
+    transform: translateY(-50px);
+    animation: fadeInDown 1s ease forwards;
+}
+
+/* Her metne farklı bir gecikme süresi */
+.center-text-container span:nth-child(1) {
+    animation-delay: 1s;
+}
+
+.center-text-container span:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.center-text-container span:nth-child(3) {
+    animation-delay: 1s;
+}
+
+/* RESPONSIVE TASARIM */
+@media (max-width: 768px) {
+    .split-container {
+        flex-direction: column; /* Dikey hizalama */
+        align-items: center;
+        height: auto; /* Yüksekliği otomatik ayarla */
+    }
+
+    .tarot-button-container {
+        width: 150px; /* Daha küçük genişlik */
+        height: 250px; /* Daha küçük yükseklik */
+    }
+
+    .tarot-hover-text {
+        font-size: 0.8rem;
+        padding: 15px 20px;
+    }
+
+    .center-text-container {
+        font-size: 1rem; /* Daha küçük yazı boyutu */
+    }
+}

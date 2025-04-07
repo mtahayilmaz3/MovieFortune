@@ -1,0 +1,39 @@
+<html>
+<head>
+<title>Header.jsx</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #bcbec4;}
+.s4 { color: #d5b778;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Header.jsx</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">React from </span><span class="s2">'react'</span><span class="s3">;</span>
+<span class="s0">import </span><span class="s3">{ </span><span class="s1">Link </span><span class="s3">} </span><span class="s1">from </span><span class="s2">'react-router-dom'</span><span class="s3">;</span>
+<span class="s0">import </span><span class="s2">'./Header.css'</span><span class="s3">;</span>
+
+<span class="s0">const </span><span class="s1">Header </span><span class="s3">= () =&gt; {</span>
+    <span class="s0">return </span><span class="s3">(</span>
+        <span class="s4">&lt;header </span><span class="s3">className</span><span class="s2">=&quot;header&quot;</span><span class="s4">&gt;</span>
+            <span class="s4">&lt;div </span><span class="s3">className</span><span class="s2">=&quot;logo&quot;</span><span class="s4">&gt;</span>
+                <span class="s4">&lt;Link </span><span class="s3">to</span><span class="s2">=&quot;/&quot;</span><span class="s4">&gt;</span>
+                    <span class="s4">&lt;img </span><span class="s3">src</span><span class="s2">=&quot;/images/logo.png&quot; </span><span class="s3">alt</span><span class="s2">=&quot;Movie Fortune Logo&quot;</span><span class="s4">/&gt;</span>
+                <span class="s4">&lt;/Link&gt;</span>
+            <span class="s4">&lt;/div&gt;</span>
+            <span class="s4">&lt;h1 </span><span class="s3">className</span><span class="s2">=&quot;header-title&quot;</span><span class="s4">&gt;</span><span class="s1">MOVIE FORTUNE</span><span class="s4">&lt;/h1&gt;</span>
+        <span class="s4">&lt;/header&gt;</span>
+    <span class="s3">);</span>
+<span class="s3">};</span>
+
+<span class="s0">export default </span><span class="s1">Header</span><span class="s3">;</span>
+</pre>
+</body>
+</html>
