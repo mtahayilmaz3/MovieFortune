@@ -3,7 +3,7 @@ const mysql = require('mysql2');
 const db = mysql.createConnection({
     host: 'localhost',
     user: 'root',           // MySQL kullanıcı adı
-    password: '7412369taha', // Şifreniz
+    password: 'gktgmc', // Şifreniz
     database: 'moviefortune_db', // Veritabanı adı
 });
 
