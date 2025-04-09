@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './MovieList.css';
-import WatchedButton from '.././WatchedButton/WatchedButton'; // WatchedButton komponenti içe aktarıldı
+import WatchedButton from '../WatchedButton/WatchedButton'; // WatchedButton komponenti içe aktarıldı
 import FavoriteButton from '.././FavoriteButton/FavoriteButton'; // FavoriteButton komponenti içe aktarıldı
 
 const MovieList = ({ movies, onRemove }) => {
