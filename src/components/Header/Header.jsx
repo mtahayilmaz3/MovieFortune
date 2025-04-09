@@ -154,7 +154,7 @@ const Header = () => {
                     className="icon-button"
                     onClick={() => navigateProtected('/watchedmovies')}
                 >
-                    <FaBookmark /> Watched Movies
+                    <FaBookmark /> WatchList
                 </button>
                 <div className="divider" />
                 <div className="profile-container">

@@ -41,12 +41,12 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
                     {!isWatched ? (
                         <>
                             <span className="plus">+</span>
-                            <span className="text">Add to Watchlist</span>
+                            <span className="text">Add to WatchList</span>
                         </>
                     ) : (
                         <>
                             <span className="check">✓</span>
-                            <span className="text">Added to Watchlist!</span>
+                            <span className="text">Added to WatchList!</span>
                         </>
                     )}
                 </span>
