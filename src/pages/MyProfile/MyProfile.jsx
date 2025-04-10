@@ -14,8 +14,8 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Tooltip, Le
 
 const MyProfile = () => {
     const [profileData, setProfileData] = useState({
-        name: "John Doe",
-        email: "john.doe@example.com",
+        name: " ",
+        email: " ",
         favoritesCount: 0,
         watchedCount: 0, // Watched movies sayısı
         totalWatchTime: 0,
