@@ -22,7 +22,7 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
             });
 
             if (response.ok) {
-                onToggleWatched(movie.id, !isWatched);
+                onToggleWatched(movie.id, !isWatched); // Notify parent component
             } else {
                 console.error('Failed to update watched status.');
             }
@@ -32,25 +32,20 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
     };
 
     return (
-        <div className={`watched-button-wrapper ${position}`}>
-            <button
-                className={`animated-btn ${isWatched ? 'watched' : ''}`}
-                onClick={handleToggleWatched}
-            >
-                <span className="icon-wrapper">
-                    {!isWatched ? (
-                        <>
-                            <span className="plus">+</span>
-                            <span className="text">Add to WatchList</span>
-                        </>
-                    ) : (
-                        <>
-                            <span className="check">✓</span>
-                            <span className="text">Added to WatchList!</span>
-                        </>
-                    )}
-                </span>
-            </button>
+        <div className={`checkbox-wrapper-10 ${position}`}>
+            <input
+                type="checkbox"
+                id={`watched-checkbox-${movie.id}`}
+                className="tgl tgl-flip"
+                checked={isWatched}
+                onChange={handleToggleWatched}
+            />
+            <label
+                htmlFor={`watched-checkbox-${movie.id}`}
+                data-tg-on="Watched"
+                data-tg-off="Not Watched"
+                className="tgl-btn"
+            ></label>
         </div>
     );
 };

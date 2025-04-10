@@ -99,7 +99,7 @@ const WatchedMovies = () => {
         <div className="watched-container">
             <BackButton /> {/* BackButton çağrıldı */}
 
-            <h2 className="section-title">WatchList</h2>
+            <h2 className="section-title">My Watched Movies</h2>
             {isLoading ? (
                 <LoadingSpinner />
             ) : (
