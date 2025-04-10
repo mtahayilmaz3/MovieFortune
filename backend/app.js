@@ -299,15 +299,15 @@ app.post('/api/watched', authenticateToken, async (req, res) => {
             movieDetails.genre_ids[0], // İlk genre_id
         ]);
 
-        // WatchList tablosuna ekle
+// WatchedMovies tablosuna ekle
         const watchedQuery = `
-            INSERT INTO WatchList (user_id, movie_id, added_at)
+            INSERT INTO WatchedMovies  (user_id, movie_id, added_at)
             VALUES (?, ?, NOW())
             ON DUPLICATE KEY UPDATE added_at = NOW()
         `;
         await db.promise().query(watchedQuery, [userId, movie_id]);
 
-        res.status(201).json({ message: 'Movie added to watchlist and stored in Movies table!' });
+        res.status(201).json({ message: 'Movie marked as watched and stored in Movies table!' });
     } catch (error) {
         console.error('Error adding to watchlist:', error.message);
         res.status(500).json({ error: 'Failed to add movie to watchlist' });
@@ -322,30 +322,37 @@ app.delete('/api/watched/remove', authenticateToken, (req, res) => {
     const { movie_id } = req.body;
     const userId = req.user.id;
 
-    const query = 'DELETE FROM WatchList WHERE user_id = ? AND movie_id = ?';
+    const query = 'DELETE FROM WatchedMovies  WHERE user_id = ? AND movie_id = ?';
     db.query(query, [userId, movie_id], (err) => {
         if (err) {
-            console.error('Error removing from watchlist:', err);
+            console.error('Error removing from watched movies:', err);
             return res.status(500).json({ error: 'Database error' });
         }
-        res.json({ message: 'Movie removed from watchlist!' });
+        res.json({ message: 'Movie unmarked as watched!' });
     });
 });
 
 // 3. Kullanıcının izlenmiş filmlerini listeleme
 app.get('/api/watched', authenticateToken, (req, res) => {
-    const userId = req.user.id;
+    console.log("GET /api/watched çalıştı!");
+    console.log("user_id:", req.user?.id);  // User ID'yi kontrol et
 
-    const query = 'SELECT movie_id FROM WatchList WHERE user_id = ?';
-    db.query(query, [userId], (err, results) => {
+    const query = 'SELECT movie_id FROM WatchedMovies WHERE user_id = ?';
+    console.log("SQL Query:", query);  // SQL sorgusunu kontrol et
+
+    db.query(query, [req.user?.id], (err, results) => {
         if (err) {
-            console.error('Error fetching watchlist:', err);
+            console.error("SQL HATASI:", err);  // SQL hatasını kontrol et
             return res.status(500).json({ error: 'Database error' });
         }
-        const watchedIds = results.map((row) => row.movie_id);
-        res.json({ watchedIds });
+
+        console.log("WatchedMovies SQL sonuçları:", results);  // Sonuçları kontrol et
+
+        const watchedIds = results.map((row) => row.movie_id); // Film ID'lerini al
+        res.json({ watchedIds });  // Sonuçları JSON olarak gönder
     });
 });
+
 
 // Test için basit bir GET endpoint'i
 app.get('/api/login', (req, res) => {
@@ -357,7 +364,7 @@ app.get('/api/profile/watched-summary', authenticateToken, (req, res) => {
     // Toplam izleme süresi
     const totalTimeQuery = `
         SELECT SUM(m.runtime) AS totalTime
-        FROM WatchList w
+        FROM WatchedMovies  w
         JOIN Movies m ON w.movie_id = m.movie_id
         WHERE w.user_id = ?
     `;
@@ -365,7 +372,7 @@ app.get('/api/profile/watched-summary', authenticateToken, (req, res) => {
     // Aylık izleme verisi
     const monthlyDataQuery = `
         SELECT DATE_FORMAT(w.added_at, '%Y-%m') AS month, SUM(m.runtime) AS totalTime
-        FROM WatchList w
+        FROM WatchedMovies  w
         JOIN Movies m ON w.movie_id = m.movie_id
         WHERE w.user_id = ?
         GROUP BY DATE_FORMAT(w.added_at, '%Y-%m')
@@ -401,7 +408,7 @@ app.get('/api/profile/favorite-genres', authenticateToken, (req, res) => {
 
     const favoriteGenresQuery = `
         SELECT g.name AS genre, COUNT(*) AS count
-        FROM WatchList w
+        FROM WatchedMovies  w
         JOIN Movies m ON w.movie_id = m.movie_id
         JOIN Genres g ON m.genre_id = g.genre_id
         WHERE w.user_id = ?
@@ -429,7 +436,7 @@ app.get('/api/profile/recent-movies', authenticateToken, (req, res) => {
 
     const recentMoviesQuery = `
         SELECT m.movie_id, m.title, m.runtime, m.rating_average, m.release_year, m.poster_path
-        FROM WatchList w
+        FROM WatchedMovies  w
         JOIN Movies m ON w.movie_id = m.movie_id
         WHERE w.user_id = ?
         ORDER BY w.added_at DESC
