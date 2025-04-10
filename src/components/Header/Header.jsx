@@ -166,7 +166,7 @@ const Header = () => {
                     />
                     {isMenuOpen && (
                         <div className="dropdown-menu">
-                            <button onClick={() => navigate('/profile')}>
+                            <button onClick={() => navigateProtected('/profile')}>
                                 <FaUser /> My Profile
                             </button>
                             {isLoggedIn ? (
