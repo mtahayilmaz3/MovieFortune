@@ -9,8 +9,21 @@ const Header = () => {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [message, setMessage] = useState('');
+    const [isMobile, setIsMobile] = useState(false);
     const suggestionsRef = useRef(null);
     const navigate = useNavigate();
+
+    // Mobil kontrol hook'u
+    useEffect(() => {
+        const checkIsMobile = () => {
+            setIsMobile(window.innerWidth <= 576);
+        };
+        
+        checkIsMobile();
+        window.addEventListener('resize', checkIsMobile);
+        
+        return () => window.removeEventListener('resize', checkIsMobile);
+    }, []);
 
     const fetchSuggestions = async (query) => {
         if (query.trim().length === 0) {
@@ -105,6 +118,36 @@ const Header = () => {
                     <img src="/images/logo.png" alt="Logo" className="logo" />
                     <span className="header-title">Movie Fortune</span>
                 </div>
+                {/* Mobilde profile'ı buraya taşıyalım */}
+                <div className="profile-container mobile-profile">
+                    <img
+                        src="/images/profilePicture.png"
+                        alt="Profile"
+                        className="profile-picture"
+                        onClick={toggleMenu}
+                    />
+                    {isMenuOpen && (
+                        <div className="dropdown-menu">
+                            <button onClick={() => navigateProtected('/profile')}>
+                                <FaUser /> My Profile
+                            </button>
+                            {isLoggedIn ? (
+                                <button onClick={handleLogout}>
+                                    <FaSignInAlt /> Log Out
+                                </button>
+                            ) : (
+                                <button
+                                    onClick={() => {
+                                        localStorage.setItem('showWelcomeMessage', 'true');
+                                        navigate('/login');
+                                    }}
+                                >
+                                    <FaSignInAlt /> Log In
+                                </button>
+                            )}
+                        </div>
+                    )}
+                </div>
             </div>
 
             <div className="header-center" ref={suggestionsRef}>
@@ -148,16 +191,17 @@ const Header = () => {
                     className="icon-button"
                     onClick={() => navigateProtected('/favorites')}
                 >
-                    <FaHeart /> Favorites
+                    <FaHeart /> {isMobile ? 'Favs' : 'Favorites'}
                 </button>
                 <button
                     className="icon-button"
                     onClick={() => navigateProtected('/watchedmovies')}
                 >
-                    <FaBookmark /> Watched Movies
+                    <FaBookmark /> {isMobile ? 'Watched' : 'Watched Movies'}
                 </button>
                 <div className="divider" />
-                <div className="profile-container">
+                {/* Desktop profile - mobilde gizli olacak */}
+                <div className="profile-container desktop-profile">
                     <img
                         src="/images/profilePicture.png"
                         alt="Profile"
