@@ -8,6 +8,7 @@ const Header = () => {
     const [suggestions, setSuggestions] = useState([]);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [message, setMessage] = useState('');
     const [isMobile, setIsMobile] = useState(false);
     const suggestionsRef = useRef(null);
@@ -16,7 +17,13 @@ const Header = () => {
     // Mobil kontrol hook'u
     useEffect(() => {
         const checkIsMobile = () => {
-            setIsMobile(window.innerWidth <= 576);
+            const mobile = window.innerWidth <= 991;
+            setIsMobile(mobile);
+            // Desktop'a geçildiğinde menüleri kapat
+            if (!mobile) {
+                setIsMenuOpen(false);
+                setIsProfileOpen(false);
+            }
         };
         
         checkIsMobile();
@@ -75,6 +82,10 @@ const Header = () => {
         setIsMenuOpen((prev) => !prev);
     };
 
+    const toggleProfile = () => {
+        setIsProfileOpen((prev) => !prev);
+    };
+
     const handleSuggestionClick = (suggestion) => {
         navigate(`/movie/${suggestion.id}`);
         setSearchQuery('');
@@ -112,127 +123,218 @@ const Header = () => {
     }, []);
 
     return (
-        <header className="header">
-            <div className="header-left">
-                <div className="logo-container" onClick={() => navigate('/')}>
-                    <img src="/images/logo.png" alt="Logo" className="logo" />
-                    <span className="header-title">Movie Fortune</span>
-                </div>
-                {/* Mobilde profile'ı buraya taşıyalım */}
-                <div className="profile-container mobile-profile">
-                    <img
-                        src="/images/profilePicture.png"
-                        alt="Profile"
-                        className="profile-picture"
-                        onClick={toggleMenu}
-                    />
-                    {isMenuOpen && (
-                        <div className="dropdown-menu">
-                            <button onClick={() => navigateProtected('/profile')}>
-                                <FaUser /> My Profile
-                            </button>
-                            {isLoggedIn ? (
-                                <button onClick={handleLogout}>
-                                    <FaSignInAlt /> Log Out
-                                </button>
-                            ) : (
-                                <button
-                                    onClick={() => {
-                                        localStorage.setItem('showWelcomeMessage', 'true');
-                                        navigate('/login');
-                                    }}
-                                >
-                                    <FaSignInAlt /> Log In
-                                </button>
+        <header className="header bg-dark">
+            <nav className="navbar navbar-expand-lg navbar-dark w-100 p-0">
+                <div className="container-fluid px-3 py-2">
+                    {/* Sol: Logo ve Title */}
+                    <div className="navbar-brand d-flex align-items-center me-3" onClick={() => navigate('/')}>
+                        <img src="/images/logo.png" alt="Logo" className="logo me-2" />
+                        <span className="header-title text-white fw-bold d-none d-lg-inline">Movie Fortune</span>
+                        <span className="header-title text-white fw-bold d-lg-none">MF</span>
+                    </div>
+
+                    {/* Orta: Desktop Arama çubuğu */}
+                    <div className="header-center flex-grow-1 mx-3 d-none d-lg-block" ref={suggestionsRef}>
+                        <div className="position-relative">
+                            <input
+                                type="text"
+                                className="form-control search-input"
+                                placeholder="Search for movies..."
+                                value={searchQuery}
+                                onChange={(e) => {
+                                    setSearchQuery(e.target.value);
+                                    fetchSuggestions(e.target.value);
+                                }}
+                                onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+                            />
+                            {suggestions.length > 0 && (
+                                <ul className="suggestions-list list-unstyled position-absolute">
+                                    {suggestions.map((suggestion) => (
+                                        <li
+                                            key={suggestion.id}
+                                            className="suggestion-item"
+                                            onClick={() => handleSuggestionClick(suggestion)}
+                                        >
+                                            {suggestion.title}
+                                        </li>
+                                    ))}
+                                </ul>
                             )}
                         </div>
-                    )}
-                </div>
-            </div>
+                    </div>
 
-            <div className="header-center" ref={suggestionsRef}>
-                <input
-                    type="text"
-                    className="search-input"
-                    placeholder="Search for movies..."
-                    value={searchQuery}
-                    onChange={(e) => {
-                        setSearchQuery(e.target.value);
-                        fetchSuggestions(e.target.value);
-                    }}
-                    onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-                />
-                {suggestions.length > 0 && (
-                    <ul className="suggestions-list">
-                        {suggestions.map((suggestion) => (
-                            <li
-                                key={suggestion.id}
-                                className="suggestion-item"
-                                onClick={() => handleSuggestionClick(suggestion)}
-                            >
-                                {suggestion.title}
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </div>
-
-            <div className="header-right">
-                <div className="divider" />
-
-                <button className="icon-button" onClick={() => navigate('/')}>
-                    <FaHome /> Home
-                </button>
-                <button className="icon-button" onClick={() => navigate('/popular')}>
-                    <FaStar /> Popular
-                </button>
-                <div className="divider" />
-                <button
-                    className="icon-button"
-                    onClick={() => navigateProtected('/favorites')}
-                >
-                    <FaHeart /> {isMobile ? 'Favs' : 'Favorites'}
-                </button>
-                <button
-                    className="icon-button"
-                    onClick={() => navigateProtected('/watchedmovies')}
-                >
-                    <FaBookmark /> {isMobile ? 'Watched' : 'Watched Movies'}
-                </button>
-                <div className="divider" />
-                {/* Desktop profile - mobilde gizli olacak */}
-                <div className="profile-container desktop-profile">
-                    <img
-                        src="/images/profilePicture.png"
-                        alt="Profile"
-                        className="profile-picture"
-                        onClick={toggleMenu}
-                    />
-                    {isMenuOpen && (
-                        <div className="dropdown-menu">
-                            <button onClick={() => navigateProtected('/profile')}>
-                                <FaUser /> My Profile
-                            </button>
-                            {isLoggedIn ? (
-                                <button onClick={handleLogout}>
-                                    <FaSignInAlt /> Log Out
-                                </button>
-                            ) : (
-                                <button
-                                    onClick={() => {
-                                        localStorage.setItem('showWelcomeMessage', 'true');
-                                        navigate('/login');
-                                    }}
-                                >
-                                    <FaSignInAlt /> Log In
-                                </button>
+                    {/* Sağ: Desktop Navigasyon */}
+                    <div className="d-none d-lg-flex align-items-center gap-2">
+                        <div className="divider"></div>
+                        <button className="btn icon-button d-flex align-items-center" onClick={() => navigate('/')}>
+                            <FaHome className="me-1" /> Home
+                        </button>
+                        <button className="btn icon-button d-flex align-items-center" onClick={() => navigate('/popular')}>
+                            <FaStar className="me-1" /> Popular
+                        </button>
+                        <div className="divider"></div>
+                        <button
+                            className="btn icon-button d-flex align-items-center"
+                            onClick={() => navigateProtected('/favorites')}
+                        >
+                            <FaHeart className="me-1" /> Favorites
+                        </button>
+                        <button
+                            className="btn icon-button d-flex align-items-center"
+                            onClick={() => navigateProtected('/watchedmovies')}
+                        >
+                            <FaBookmark className="me-1" /> Watched
+                        </button>
+                        <div className="divider"></div>
+                        
+                        {/* Desktop Profile */}
+                        <div className="profile-container position-relative">
+                            <img
+                                src="/images/profilePicture.png"
+                                alt="Profile"
+                                className="profile-picture"
+                                onClick={toggleProfile}
+                            />
+                            {isProfileOpen && (
+                                <div className="dropdown-menu show position-absolute">
+                                    <button className="dropdown-item" onClick={() => navigateProtected('/profile')}>
+                                        <FaUser className="me-2" /> My Profile
+                                    </button>
+                                    {isLoggedIn ? (
+                                        <button className="dropdown-item" onClick={handleLogout}>
+                                            <FaSignInAlt className="me-2" /> Log Out
+                                        </button>
+                                    ) : (
+                                        <button
+                                            className="dropdown-item"
+                                            onClick={() => {
+                                                localStorage.setItem('showWelcomeMessage', 'true');
+                                                navigate('/login');
+                                            }}
+                                        >
+                                            <FaSignInAlt className="me-2" /> Log In
+                                        </button>
+                                    )}
+                                </div>
                             )}
                         </div>
-                    )}
-                </div>
-            </div>
+                    </div>
 
-            {message && <div className="welcome-box">{message}</div>}
+                    {/* Mobile: Profile ve Hamburger */}
+                    <div className="d-lg-none d-flex align-items-center gap-2">
+                        {/* Mobile Profile */}
+                        <div className="profile-container position-relative">
+                            <img
+                                src="/images/profilePicture.png"
+                                alt="Profile"
+                                className="profile-picture"
+                                onClick={toggleProfile}
+                            />
+                            {isProfileOpen && (
+                                <div className="dropdown-menu show position-absolute">
+                                    <button className="dropdown-item" onClick={() => navigateProtected('/profile')}>
+                                        <FaUser className="me-2" /> My Profile
+                                    </button>
+                                    {isLoggedIn ? (
+                                        <button className="dropdown-item" onClick={handleLogout}>
+                                            <FaSignInAlt className="me-2" /> Log Out
+                                        </button>
+                                    ) : (
+                                        <button
+                                            className="dropdown-item"
+                                            onClick={() => {
+                                                localStorage.setItem('showWelcomeMessage', 'true');
+                                                navigate('/login');
+                                            }}
+                                        >
+                                            <FaSignInAlt className="me-2" /> Log In
+                                        </button>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                        
+                        {/* Hamburger Menu Toggle */}
+                        <button 
+                            className="navbar-toggler border-0" 
+                            type="button" 
+                            onClick={toggleMenu}
+                            aria-label="Toggle navigation"
+                        >
+                            <span className="navbar-toggler-icon"></span>
+                        </button>
+                    </div>
+                </div>
+
+                {/* Mobile Collapsible Menu - Sadece Mobile */}
+                <div className={`mobile-only-collapse d-lg-none ${isMenuOpen ? 'mobile-show' : 'mobile-hide'}`}>
+                    <div className="container-fluid px-3 py-2">
+                        {/* Mobile Arama */}
+                        <div className="mb-3" ref={suggestionsRef}>
+                            <input
+                                type="text"
+                                className="form-control search-input"
+                                placeholder="Search for movies..."
+                                value={searchQuery}
+                                onChange={(e) => {
+                                    setSearchQuery(e.target.value);
+                                    fetchSuggestions(e.target.value);
+                                }}
+                                onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+                            />
+                            {suggestions.length > 0 && (
+                                <ul className="suggestions-list list-unstyled position-absolute">
+                                    {suggestions.map((suggestion) => (
+                                        <li
+                                            key={suggestion.id}
+                                            className="suggestion-item"
+                                            onClick={() => handleSuggestionClick(suggestion)}
+                                        >
+                                            {suggestion.title}
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+
+                        {/* Mobile Navigation Grid */}
+                        <div className="row g-2">
+                            <div className="col-6">
+                                <button className="btn icon-button w-100 d-flex flex-column align-items-center py-3" onClick={() => navigate('/')}>
+                                    <FaHome className="mb-1" />
+                                    <small>Home</small>
+                                </button>
+                            </div>
+                            <div className="col-6">
+                                <button className="btn icon-button w-100 d-flex flex-column align-items-center py-3" onClick={() => navigate('/popular')}>
+                                    <FaStar className="mb-1" />
+                                    <small>Popular</small>
+                                </button>
+                            </div>
+                            <div className="col-6">
+                                <button
+                                    className="btn icon-button w-100 d-flex flex-column align-items-center py-3"
+                                    onClick={() => navigateProtected('/favorites')}
+                                >
+                                    <FaHeart className="mb-1" />
+                                    <small>Favorites</small>
+                                </button>
+                            </div>
+                            <div className="col-6">
+                                <button
+                                    className="btn icon-button w-100 d-flex flex-column align-items-center py-3"
+                                    onClick={() => navigateProtected('/watchedmovies')}
+                                >
+                                    <FaBookmark className="mb-1" />
+                                    <small>Watched</small>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            {message && <div className="welcome-box alert alert-warning position-fixed">{message}</div>}
         </header>
     );
 };
