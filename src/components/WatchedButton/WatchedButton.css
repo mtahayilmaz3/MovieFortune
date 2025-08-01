@@ -19,6 +19,14 @@
     z-index: 10;
 }
 
+/* Inline positioning for poster area */
+.checkbox-wrapper-10.inline {
+    position: relative;
+    display: inline-block;
+    transform: scale(0.8);
+    margin: 0;
+}
+
 /* Responsive adjustments */
 @media (max-width: 576px) {
     .checkbox-wrapper-10.bottom-left {

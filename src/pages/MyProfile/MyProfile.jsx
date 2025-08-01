@@ -181,23 +181,53 @@ const MyProfile = () => {
         ],
     };
 
-    // Carousel kaydırma mekanizması
+    // Carousel kaydırma mekanizması - Düzeltilmiş versiyon
     useEffect(() => {
-        const interval = setInterval(() => {
-            const carousel = document.querySelector(".recent-movies-carousel");
-            if (carousel) {
-                const movieWidth = carousel.querySelector(".recent-movie")?.offsetWidth || 200; // Her filmin genişliği
-                carousel.scrollLeft += movieWidth + 20; // Genişlik + gap kadar kaydır
-
-                // Eğer son filme ulaştıysak başa dön
-                if (carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth) {
-                    carousel.scrollLeft = 0;
+        let interval;
+        
+        const startCarousel = () => {
+            interval = setInterval(() => {
+                const carousel = document.querySelector(".recent-movies-carousel");
+                if (carousel && favorites.length > 0) {
+                    const movieCard = carousel.querySelector(".recent-movie");
+                    if (movieCard) {
+                        const movieWidth = movieCard.offsetWidth;
+                        const gap = 12; // gap-3 = 12px
+                        const scrollStep = movieWidth + gap;
+                        
+                        // Mevcut scroll pozisyonu
+                        const currentScroll = carousel.scrollLeft;
+                        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+                        
+                        // Eğer sona yaklaştıysak veya ulaştıysak başa dön
+                        if (currentScroll >= maxScroll - 10) {
+                            carousel.scrollTo({
+                                left: 0,
+                                behavior: 'smooth'
+                            });
+                        } else {
+                            // Bir sonraki filme geç
+                            carousel.scrollTo({
+                                left: currentScroll + scrollStep,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
                 }
-            }
-        }, 1500); // Her 1.5 saniyede bir kaydır
+            }, 2000); // 2 saniyede bir kaydır
+        };
 
-        return () => clearInterval(interval); // Temizlik için interval'i temizle
-    }, []);
+        // Favori filmler yüklendiğinde carousel'i başlat
+        if (favorites.length > 0 && !loading) {
+            startCarousel();
+        }
+
+        return () => {
+            if (interval) {
+                clearInterval(interval);
+            }
+        };
+    }, [favorites, loading]); // favorites ve loading state'i değiştiğinde yeniden çalıştır
     // 1. Yeni API'den kullanıcı bilgilerini çekmek için useEffect ekleyelim
     useEffect(() => {
         const fetchProfileInfo = async () => {
@@ -230,93 +260,135 @@ const MyProfile = () => {
 
 
     return (
-
         <div className="MyProfile">
             <BackButton /> {/* BackButton çağrıldı */}
 
             {/* Hero Section */}
-            <div className="profile-container">
-                <div className="profile-header">
-                    <h2>{profileData.name}</h2> {/* Kullanıcı Adı */}
-                    <p>{profileData.email}</p> {/* Kullanıcı E-Postası */}
+            <div className="container-fluid px-3 px-md-4">
+                <div className="profile-header text-center mb-4">
+                    <h2 className="display-5 fw-bold mb-2">{profileData.name}</h2> {/* Kullanıcı Adı */}
+                    <p className="lead">{profileData.email}</p> {/* Kullanıcı E-Postası */}
                 </div>
 
-
-                <div className="profile-stats">
-                    <div
-                        className="stat-card"
-                        onClick={() => navigate("/favorites")} // Favorites sayfasına yönlendirme
-                    >
-                        <h3>Favorites</h3>
-                        <p>{profileData.favoritesCount}</p>
+                {/* Stats Cards - Responsive Grid */}
+                <div className="row g-3 mb-5">
+                    <div className="col-12 col-md-4">
+                        <div
+                            className="stat-card h-100 d-flex flex-column justify-content-center text-center p-3 p-md-4"
+                            onClick={() => navigate("/favorites")}
+                            role="button"
+                            tabIndex={0}
+                        >
+                            <h3 className="h5 mb-2">Favorites</h3>
+                            <p className="display-6 mb-0">{profileData.favoritesCount}</p>
+                        </div>
                     </div>
-                    <div
-                        className="stat-card"
-                        onClick={() => navigate("/watchedmovies")} // Watched Movies sayfasına yönlendirme
-                    >
-                        <h3>Watched Movies</h3>
-                        <p>{profileData.watchedCount}</p> {/* Watched movies sayısı */}
+                    <div className="col-12 col-md-4">
+                        <div
+                            className="stat-card h-100 d-flex flex-column justify-content-center text-center p-3 p-md-4"
+                            onClick={() => navigate("/watchedmovies")}
+                            role="button"
+                            tabIndex={0}
+                        >
+                            <h3 className="h5 mb-2">Watched Movies</h3>
+                            <p className="display-6 mb-0">{profileData.watchedCount}</p>
+                        </div>
                     </div>
-                    <div className="stat-card">
-                        <h3>Total Watch Time</h3>
-                        <p>{Math.floor(profileData.totalWatchTime / 60)} hours</p>
+                    <div className="col-12 col-md-4">
+                        <div className="stat-card h-100 d-flex flex-column justify-content-center text-center p-3 p-md-4">
+                            <h3 className="h5 mb-2">Total Watch Time</h3>
+                            <p className="display-6 mb-0">{Math.floor(profileData.totalWatchTime / 60)} hours</p>
+                        </div>
                     </div>
                 </div>
 
-                <div className="charts-container">
-                    <div className="chart">
-                        <h3>Monthly Watch Time</h3>
-                        <Bar data={monthlyWatchChartData}/>
+                {/* Charts - Responsive Grid */}
+                <div className="row g-4 mb-5">
+                    <div className="col-12 col-lg-6">
+                        <div className="chart h-100 p-3">
+                            <h3 className="h5 text-center mb-3">Monthly Watch Time</h3>
+                            <div className="chart-wrapper">
+                                <Bar 
+                                    data={monthlyWatchChartData}
+                                    options={{
+                                        responsive: true,
+                                        maintainAspectRatio: false,
+                                    }}
+                                />
+                            </div>
+                        </div>
                     </div>
 
-                    <div className="chart">
-                        <h3>Favorite Genres</h3>
-                        {Object.keys(profileData.favoriteGenres).length > 0 ? (
-                            <Pie
-                                data={favoriteGenresChartData}
-                                options={{
-                                    plugins: {
-                                        tooltip: {
-                                            callbacks: {
-                                                label: (context) =>
-                                                    `${context.label}: ${context.raw}%`,
+                    <div className="col-12 col-lg-6">
+                        <div className="chart h-100 p-3">
+                            <h3 className="h5 text-center mb-3">Favorite Genres</h3>
+                            <div className="chart-wrapper">
+                                {Object.keys(profileData.favoriteGenres).length > 0 ? (
+                                    <Pie
+                                        data={favoriteGenresChartData}
+                                        options={{
+                                            responsive: true,
+                                            maintainAspectRatio: false,
+                                            plugins: {
+                                                tooltip: {
+                                                    callbacks: {
+                                                        label: (context) =>
+                                                            `${context.label}: ${context.raw}%`,
+                                                    },
+                                                },
                                             },
-                                        },
-                                    },
-                                }}
-                            />
-                        ) : (
-                            <p>Loading...</p>
-                        )}
+                                        }}
+                                    />
+                                ) : (
+                                    <div className="d-flex align-items-center justify-content-center h-100">
+                                        <p className="text-muted">Loading...</p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                {/* Favorite Movies */}
                 <div className="recent-movies">
-                    <h3>Favorite Movies</h3>
+                    <h3 className="h4 mb-4 text-center">Favorite Movies</h3>
                     {loading ? (
-                        <p>Loading...</p>
+                        <div className="d-flex justify-content-center">
+                            <div className="spinner-border text-warning" role="status">
+                                <span className="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
                     ) : favorites.length > 0 ? (
-                        <div className="recent-movies-carousel">
-                            {favorites.map((movie) => (
-                                <div
-                                    key={movie.id}
-                                    className="recent-movie"
-                                    onClick={() => navigate(`/movie/${movie.id}`)}
-                                >
-                                    <img
-                                        src={
-                                            movie.poster_path
-                                                ? `https://image.tmdb.org/t/p/w200${movie.poster_path}`
-                                                : "/images/default-poster.jpg"
-                                        }
-                                        alt={movie.title || "No Title"}
-                                    />
-                                    <p>{movie.title || "Untitled"}</p>
-                                </div>
-                            ))}
+                        <div className="container-fluid p-0">
+                            <div className="recent-movies-carousel d-flex gap-3 overflow-auto pb-3" style={{ paddingLeft: '0', marginLeft: '0' }}>
+                                {favorites.map((movie) => (
+                                    <div
+                                        key={movie.id}
+                                        className="recent-movie flex-shrink-0"
+                                        onClick={() => navigate(`/movie/${movie.id}`)}
+                                        role="button"
+                                        tabIndex={0}
+                                    >
+                                        <div className="movie-card">
+                                            <img
+                                                src={
+                                                    movie.poster_path
+                                                        ? `https://image.tmdb.org/t/p/w200${movie.poster_path}`
+                                                        : "/images/default-poster.jpg"
+                                                }
+                                                alt={movie.title || "No Title"}
+                                                className="img-fluid"
+                                            />
+                                            <p className="mt-2 text-center small">{movie.title || "Untitled"}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     ) : (
-                        <p>No favorite movies yet!</p>
+                        <div className="text-center">
+                            <p className="text-muted">No favorite movies yet!</p>
+                        </div>
                     )}
                 </div>
             </div>

@@ -66,38 +66,96 @@ const PopularMovies = () => {
         }
     };
 
+    // Balanced mobile select handling - works and doesn't shift
+    const isMobile = () => {
+        return window.innerWidth <= 575 || 
+               /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    };
+
+    const handleSelectFocus = (e) => {
+        if (isMobile()) {
+            // Prevent zoom on iOS
+            e.target.style.fontSize = '16px';
+            // Stabilize position without breaking functionality
+            e.target.style.position = 'relative';
+            e.target.style.zIndex = '9999';
+        }
+    };
+
+    const handleSelectBlur = (e) => {
+        if (isMobile()) {
+            // Clean up after selection
+            setTimeout(() => {
+                e.target.style.fontSize = '';
+                e.target.style.zIndex = '';
+            }, 100);
+        }
+    };
+
+    const handleSelectChange = (e) => {
+        // Call the original genre change handler
+        handleGenreChange(e);
+        
+        // Quick cleanup after selection
+        if (isMobile()) {
+            setTimeout(() => {
+                e.target.blur();
+            }, 50);
+        }
+    };
+
     return (
-        <div className="popular-movies">
-            <h2 className="section-title">Popular Movies</h2>
-            <div className="filters">
-                <select className="genre-select" onChange={handleGenreChange}>
-                    <option value="">Select Genre</option>
-                    {genres.map((genre) => (
-                        <option key={genre.id} value={genre.id}>
-                            {genre.name}
-                        </option>
-                    ))}
-                </select>
+        <div className="popular-movies container-fluid">
+            <div className="row justify-content-center">
+                <div className="col-12 text-center">
+                    <h2 className="section-title display-3 display-md-2 display-lg-1 fw-bold text-warning mb-4">
+                        Popular Movies
+                    </h2>
+                </div>
+            </div>
+            
+            <div className="row justify-content-center mb-4">
+                <div className="col-10 col-sm-8 col-md-6 col-lg-4 col-xl-3">
+                    <div className="filters">
+                        <select 
+                            className="form-select genre-select shadow-sm" 
+                            onChange={handleSelectChange}
+                            onFocus={handleSelectFocus}
+                            onBlur={handleSelectBlur}
+                            size="1"
+                        >
+                            <option value="">Select Genre</option>
+                            {genres.map((genre) => (
+                                <option key={genre.id} value={genre.id}>
+                                    {genre.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                </div>
             </div>
 
             <BackButton />
 
-
-            {isLoading ? (
-                <LoadingSpinner />
-            ) : (
-                <>
-                    <MovieList movies={movies} />
-                    <Pagination
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        visibleRange={visibleRange}
-                        onPageChange={handlePageChange}
-                        onNextGroup={() => handleNextGroup(totalPages)}
-                        onPrevGroup={handlePrevGroup}
-                    />
-                </>
-            )}
+            <div className="row">
+                <div className="col-12">
+                    {isLoading ? (
+                        <LoadingSpinner />
+                    ) : (
+                        <>
+                            <MovieList movies={movies} />
+                            <Pagination
+                                currentPage={currentPage}
+                                totalPages={totalPages}
+                                visibleRange={visibleRange}
+                                onPageChange={handlePageChange}
+                                onNextGroup={() => handleNextGroup(totalPages)}
+                                onPrevGroup={handlePrevGroup}
+                            />
+                        </>
+                    )}
+                </div>
+            </div>
         </div>
     );
 };
