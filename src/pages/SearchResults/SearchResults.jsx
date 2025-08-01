@@ -4,6 +4,7 @@ import './SearchResults.css';
 import MovieList from '../../components/MovieList/MovieList';
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
 import Pagination from '../../components/Pagination/Pagination';
+import BackButton from '../../components/BackButton/BackButton';
 import usePagination from '../../hooks/usePagination';
 
 const SearchResults = () => {
@@ -53,6 +54,7 @@ const SearchResults = () => {
 
     return (
         <div className="search-results">
+            <BackButton />
             <h2>Search Results for "{query}"</h2>
             {isLoading ? (
                 <LoadingSpinner />

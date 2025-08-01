@@ -11,6 +11,21 @@
     color: #fff;
     position: relative;
 }
+
+/* BackButton override for MovieDetailsPage */
+.movie-details .back-button {
+    top: 80px !important;
+    left: 15px !important;
+    position: fixed !important;
+    z-index: 1100 !important;
+}
+
+@media (max-width: 575.98px) {
+    .movie-details .back-button {
+        top: 75px !important;
+        left: 10px !important;
+    }
+}
 .movie-details-content {
     display: flex;
     flex-direction: row;

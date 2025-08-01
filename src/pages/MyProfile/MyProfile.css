@@ -38,6 +38,21 @@ body::before {
     color: #fff; /* Yazı rengini beyaz yapıyoruz ki okunabilir olsun */
 }
 
+/* BackButton override for MyProfile */
+.MyProfile .back-button {
+    top: 80px !important;
+    left: 15px !important;
+    position: fixed !important;
+    z-index: 1100 !important;
+}
+
+@media (max-width: 575.98px) {
+    .MyProfile .back-button {
+        top: 75px !important;
+        left: 10px !important;
+    }
+}
+
 
 
 /* Profil Başlığı */

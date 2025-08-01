@@ -68,7 +68,6 @@ const PopularMovies = () => {
 
     return (
         <div className="popular-movies">
-            <button className="back-button" onClick={() => navigate(-1)}>⬅ Back</button>
             <h2 className="section-title">Popular Movies</h2>
             <div className="filters">
                 <select className="genre-select" onChange={handleGenreChange}>
@@ -81,7 +80,7 @@ const PopularMovies = () => {
                 </select>
             </div>
 
-            <BackButton navigate={navigate} /> {/* navigate prop olarak verildi */}
+            <BackButton />
 
 
             {isLoading ? (

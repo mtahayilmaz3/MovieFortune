@@ -64,9 +64,3 @@
     cursor: not-allowed;
     box-shadow: none;
 }
-.watched-container .back-button {
-    position: absolute;
-    top: 90px; /* Header'ın hemen altında */
-    left: 20px;
-    z-index: 10; /* Header'ın altında kalmasını önlemek için */
-}

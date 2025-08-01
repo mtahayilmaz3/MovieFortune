@@ -4,6 +4,21 @@
     position: relative; /* Back butonunu konumlandırmak için relative eklendi */
 }
 
+/* BackButton override for PopularMovies */
+.popular-movies .back-button {
+    top: 80px !important;
+    left: 15px !important;
+    position: fixed !important;
+    z-index: 1100 !important;
+}
+
+@media (max-width: 575.98px) {
+    .popular-movies .back-button {
+        top: 75px !important;
+        left: 10px !important;
+    }
+}
+
 .section-title {
     font-size: 5rem;
     font-weight: bold;
