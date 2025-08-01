@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import Home from './pages/Home/Home';
 import GenreMovies from './pages/GenreMovies/GenreMovies';
 import MovieDetailsPage from './pages/MovieDetailsPage/MovieDetailsPage';
