@@ -2,17 +2,26 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import MovieList from '../../components/MovieList/MovieList';
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
+import Pagination from '../../components/Pagination/Pagination';
+import usePagination from '../../hooks/usePagination';
 import './PopularMovies.css';
 import BackButton from "../../components/BackButton/BackButton";
 
 const PopularMovies = () => {
     const [movies, setMovies] = useState([]);
-    const [currentPage, setCurrentPage] = useState(1);
     const [isLoading, setIsLoading] = useState(false);
     const [totalPages, setTotalPages] = useState(1);
-    const [visibleRange, setVisibleRange] = useState({ start: 1, end: 10 });
     const [genres, setGenres] = useState([]);
     const navigate = useNavigate();
+
+    // Pagination hook'unu kullan
+    const {
+        currentPage,
+        visibleRange,
+        handlePageChange,
+        handleNextGroup,
+        handlePrevGroup
+    } = usePagination(1, { start: 1, end: 5 });
 
     useEffect(() => {
         const fetchGenres = async () => {
@@ -57,39 +66,6 @@ const PopularMovies = () => {
         }
     };
 
-// Sayfa aralığını ileri taşı
-    const handleNextGroup = () => {
-        const newStart = Math.min(visibleRange.start + 9, totalPages - 8);
-        const newEnd = Math.min(newStart + 8, totalPages);
-        setVisibleRange({ start: newStart, end: newEnd });
-        setCurrentPage(newStart);
-    };
-
-    // Sayfa aralığını geri taşı
-    const handlePrevGroup = () => {
-        const newStart = Math.max(visibleRange.start - 9, 1);
-        const newEnd = newStart + 8;
-        setVisibleRange({ start: newStart, end: newEnd });
-        setCurrentPage(newStart);
-    };
-
-    // Sayfa numaralarını oluştur
-    const renderPagination = () => {
-        const pages = [];
-        for (let i = visibleRange.start; i <= Math.min(visibleRange.end, totalPages); i++) {
-            pages.push(
-                <button
-                    key={i}
-                    onClick={() => setCurrentPage(i)}
-                    className={currentPage === i ? 'active' : ''}
-                >
-                    {i}
-                </button>
-            );
-        }
-        return pages;
-    };
-
     return (
         <div className="popular-movies">
             <button className="back-button" onClick={() => navigate(-1)}>⬅ Back</button>
@@ -113,23 +89,14 @@ const PopularMovies = () => {
             ) : (
                 <>
                     <MovieList movies={movies} />
-                    <div className="pagination-container">
-                        <button
-                            className="pagination-nav"
-                            onClick={handlePrevGroup}
-                            disabled={visibleRange.start === 1}
-                        >
-                            Prev
-                        </button>
-                        <div className="pagination">{renderPagination()}</div>
-                        <button
-                            className="pagination-nav"
-                            onClick={handleNextGroup}
-                            disabled={visibleRange.end >= totalPages}
-                        >
-                            Next
-                        </button>
-                    </div>
+                    <Pagination
+                        currentPage={currentPage}
+                        totalPages={totalPages}
+                        visibleRange={visibleRange}
+                        onPageChange={handlePageChange}
+                        onNextGroup={() => handleNextGroup(totalPages)}
+                        onPrevGroup={handlePrevGroup}
+                    />
                 </>
             )}
         </div>

@@ -32,7 +32,7 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
     };
 
     return (
-        <div className={`checkbox-wrapper-10 ${position}`}>
+        <div className={`checkbox-wrapper-10 ${position} user-select-none`}>
             <input
                 type="checkbox"
                 id={`watched-checkbox-${movie.id}`}
