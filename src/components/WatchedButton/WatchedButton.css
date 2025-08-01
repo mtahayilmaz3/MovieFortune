@@ -7,7 +7,8 @@
     position: absolute;
     bottom: 10px;
     left: 10px;
-    transform: scale(0.8); /* Reduce the size to 80% */
+    transform: scale(0.8);
+    z-index: 10;
 }
 
 /* Preserve top-right positioning */
@@ -15,6 +16,55 @@
     position: absolute;
     top: 0;
     right: 50px;
+    z-index: 10;
+}
+
+/* Inline positioning for poster area */
+.checkbox-wrapper-10.inline {
+    position: relative;
+    display: inline-block;
+    transform: scale(0.8);
+    margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .checkbox-wrapper-10.bottom-left {
+        transform: scale(0.5) !important;
+        bottom: 2px !important;
+        left: -20px !important;
+        position: absolute !important;
+    }
+    
+    .checkbox-wrapper-10.top-right {
+        transform: scale(0.5) !important;
+        top: 2px !important;
+        right: 35px !important;
+    }
+}
+
+@media (min-width: 577px) and (max-width: 767px) {
+    .checkbox-wrapper-10.bottom-left {
+        transform: scale(0.6);
+        bottom: 4px;
+        left: 4px;
+    }
+    
+    .checkbox-wrapper-10.top-right {
+        transform: scale(0.6);
+        top: 4px;
+        right: 38px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .checkbox-wrapper-10.bottom-left {
+        transform: scale(0.75);
+    }
+    
+    .checkbox-wrapper-10.top-right {
+        transform: scale(0.75);
+    }
 }
 
 .checkbox-wrapper-10 .tgl {

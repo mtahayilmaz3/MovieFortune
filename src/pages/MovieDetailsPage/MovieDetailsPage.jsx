@@ -25,6 +25,21 @@ const MovieDetailsPage = () => {
                 }
                 const data = await response.json();
                 setMovie(data); // Film detaylarını state'e aktar
+                
+                // Preload background images for better performance
+                if (data.backdrop_path) {
+                    const baseUrl = 'https://image.tmdb.org/t/p/';
+                    const imagesToPreload = [
+                        `${baseUrl}w780${data.backdrop_path}`,
+                        `${baseUrl}w1280${data.backdrop_path}`,
+                        `${baseUrl}original${data.backdrop_path}`
+                    ];
+                    
+                    imagesToPreload.forEach(imageUrl => {
+                        const img = new Image();
+                        img.src = imageUrl;
+                    });
+                }
             } catch (err) {
                 setError('Failed to fetch movie details. Please try again later.');
                 console.error('Error:', err);
@@ -73,59 +88,117 @@ const MovieDetailsPage = () => {
     const cast = credits?.cast?.slice(0, 8) || []; // İlk 8 oyuncuyu al
     const trailer = videos?.results?.find(video => video.type === 'Trailer'); // İlk fragmanı al
 
+    // Responsive background images
+    const getResponsiveBackgroundImage = () => {
+        if (!backdrop_path) {
+            // Fallback: use poster image if backdrop is not available
+            const fallbackImage = poster_path 
+                ? `https://image.tmdb.org/t/p/original${poster_path}`
+                : '/images/background.jpg'; // Default background
+            
+            return {
+                mobile: fallbackImage,
+                tablet: fallbackImage,
+                desktop: fallbackImage
+            };
+        }
+        
+        // Base URL for TMDB images
+        const baseUrl = 'https://image.tmdb.org/t/p/';
+        
+        // Different sizes for different devices
+        const mobileImage = `${baseUrl}w780${backdrop_path}`;
+        const tabletImage = `${baseUrl}w1280${backdrop_path}`;
+        const desktopImage = `${baseUrl}original${backdrop_path}`;
+        
+        return {
+            mobile: mobileImage,
+            tablet: tabletImage,
+            desktop: desktopImage
+        };
+    };
+
+    const backgroundImages = getResponsiveBackgroundImage();
+
     return (
         <div
             className="movie-details"
             style={{
-                backgroundImage: `url(https://image.tmdb.org/t/p/original${backdrop_path})`,
-                backgroundSize: 'cover', // Arka planın tamamını kapla
-                backgroundPosition: 'center', // Arka planı ortala
-                backgroundBlendMode: 'darken', // Karartma efekti
-                backgroundColor: 'rgba(0, 0, 0, 0.8)', // Siyah yarı saydam arka plan
+                '--mobile-bg': `url(${backgroundImages.mobile})`,
+                '--tablet-bg': `url(${backgroundImages.tablet})`,
+                '--desktop-bg': `url(${backgroundImages.desktop})`,
+                backgroundImage: `url(${backgroundImages.desktop})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundBlendMode: 'darken',
+                backgroundColor: 'rgba(0, 0, 0, 0.8)',
             }}
         >
+            {/* Mobil için ekstra overlay */}
+            <div className="mobile-overlay d-md-none"></div>
             {/* Geri butonu */}
             <BackButton navigate={navigate} />
-            <div className="movie-details-content">
-                <div className="movie-poster-wrapper">
-                    <div className="movie-poster">
-                        {/* Film afişi */}
-                        <img src={`https://image.tmdb.org/t/p/w500${poster_path}`} alt={title} />
-                        {trailer && (
-                            <a
-                                href={`https://www.youtube.com/watch?v=${trailer.key}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="trailer-link"
-                            >
-                                Play Trailer
-                            </a>
-                        )}
+            <div className="container-fluid">
+                <div className="row movie-details-content justify-content-center">
+                    <div className="col-12 col-md-4 col-lg-3 movie-poster-wrapper">
+                        <div className="movie-poster">
+                            {/* Film afişi */}
+                            <img 
+                                src={`https://image.tmdb.org/t/p/w500${poster_path}`} 
+                                alt={title} 
+                                className="img-fluid"
+                            />
+                            {trailer && (
+                                <a
+                                    href={`https://www.youtube.com/watch?v=${trailer.key}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="trailer-link"
+                                >
+                                    Play Trailer
+                                </a>
+                            )}
+                            {/* Action Buttons - Only visible on mobile */}
+                            <div className="action-buttons-container d-md-none">
+                                <WatchedButton
+                                    movie={movie}
+                                    isWatched={isWatched}
+                                    onToggleWatched={(movieId, newIsWatched) => setIsWatched(newIsWatched)}
+                                    position="inline"
+                                />
+                                <FavoriteButton
+                                    movie={movie}
+                                    isFavorite={false}
+                                    onFavoritesChange={() => console.log('Favorite status changed')}
+                                    position="inline"
+                                />
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div className="movie-info">
-                    {/* İzlenme durumu butonu */}
-                    <WatchedButton
-                        movie={movie}
-                        isWatched={isWatched} // İzlenme durumu
-                        onToggleWatched={(movieId, newIsWatched) => setIsWatched(newIsWatched)} // Durumu güncelle
-                        position="top-right" // Sağ üst pozisyon
-                    />
-                    {/* Favori butonu */}
-                    <FavoriteButton
-                        movie={movie}
-                        isFavorite={false} // Backend entegrasyonu gerekebilir
-                        onFavoritesChange={() => console.log('Favorite status changed')}
-                        position="top-right" // Sağ üst pozisyon
-                    />
+                    <div className="col-12 col-md-8 col-lg-9 movie-info">
+                        {/* Action Buttons - Only visible on tablet and desktop */}
+                        <div className="d-none d-md-block">
+                            <WatchedButton
+                                movie={movie}
+                                isWatched={isWatched}
+                                onToggleWatched={(movieId, newIsWatched) => setIsWatched(newIsWatched)}
+                                position="top-right"
+                            />
+                            <FavoriteButton
+                                movie={movie}
+                                isFavorite={false}
+                                onFavoritesChange={() => console.log('Favorite status changed')}
+                                position="top-right"
+                            />
+                        </div>
                     <div className="movie-part">
-                        <h2>{title}</h2>
-                        {tagline && <p className="tagline"><em>"{tagline}"</em></p>}
-                        <div className="genres-buttons">
+                        <h2 className="text-center">{title}</h2>
+                        {tagline && <p className="tagline text-center"><em>"{tagline}"</em></p>}
+                        <div className="genres-buttons d-flex flex-wrap justify-content-center gap-2">
                             {genres.map((genre) => (
                                 <button
                                     key={genre.id}
-                                    className="genre-button"
+                                    className="genre-button btn btn-outline-warning"
                                     onClick={() => navigate(`/genre/${genre.id}`)} // Türlere göre yönlendirme
                                 >
                                     {genre.name}
@@ -144,10 +217,11 @@ const MovieDetailsPage = () => {
                     </div>
                 </div>
             </div>
+            </div>
             {/* Oyuncular bölümü */}
             {cast.length > 0 && (
-                <div className="movie-cast">
-                    <h3>Cast:</h3>
+                <div className="container-fluid movie-cast">
+                    <h3 className="text-center mb-4">Cast:</h3>
                     <div className="cast-list">
                         {cast.map(actor => (
                             <div key={actor.id} className="cast-item">

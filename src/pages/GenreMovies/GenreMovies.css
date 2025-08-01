@@ -70,6 +70,21 @@
     padding: 20px; /* İç boşluk */
 }
 
+/* BackButton override for GenreMovies */
+.genre-movies .back-button {
+    top: 80px !important;
+    left: 15px !important;
+    position: fixed !important;
+    z-index: 1100 !important;
+}
+
+@media (max-width: 575.98px) {
+    .genre-movies .back-button {
+        top: 75px !important;
+        left: 10px !important;
+    }
+}
+
 /* Section Title */
 .section-title {
     margin-top: 60px; /* Üstten boşluk */
@@ -82,6 +97,13 @@
 .filters {
     margin: 20px auto; /* Ortalanmış margin */
     text-align: center; /* Ortalanmış metin */
+    /* STABLE CONTAINER FOR DROPDOWN */
+    position: relative !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: 70px !important; /* Space for dropdown */
 }
 
 /* Genre Dropdown */
@@ -95,9 +117,149 @@
     color: #000000; /* Siyah yazı */
     transition: background-color 0.3s ease, color 0.3s ease; /* Geçiş efekti */
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Hafif gölge */
+    /* Keep native appearance for consistency */
+    -webkit-appearance: menulist;
+    -moz-appearance: menulist;
+    appearance: menulist;
+    /* STRICT WIDTH CONTROLS - ABSOLUTE FIXED */
+    max-width: 220px !important;
+    width: 220px !important;
+    min-width: 220px !important;
+    margin: 0 auto;
+    display: block;
+    /* PREVENT ANY EXPANSION - STABLE POSITIONING */
+    box-sizing: border-box !important;
+    position: relative !important;
+    /* DISABLE SCROLL WITHOUT BREAKING POSITION */
+    overflow: hidden !important;
+    /* Force container to maintain position */
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+}
+
+/* Stable focus state - NO POSITION CHANGES */
+.genre-select:focus,
+.genre-select:active {
+    /* Keep same positioning - DO NOT use absolute */
+    position: relative !important;
+    /* Maintain center alignment */
+    margin: 0 auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+    /* Just add higher z-index for dropdown visibility */
+    z-index: 9999 !important;
+}
+
+/* Force options width to match select width and prevent overflow */
+.genre-select option {
+    max-width: 220px !important;
+    width: 220px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    padding: 8px 12px !important;
 }
 
 .genre-select:hover {
     background-color: rgba(255, 215, 0, 0.8); /* Hover durumu için daha açık sarı */
     color: black; /* Siyah yazı */
+}
+
+/* Mobile responsive genre select - BALANCED VERSION */
+@media (max-width: 575.98px) {
+    .genre-select {
+        font-size: 16px !important; /* Prevent iOS zoom */
+        padding: 12px 12px 12px 12px !important; /* Remove extra right padding */
+        min-height: 48px !important;
+        height: 48px !important;
+        max-width: 180px !important; /* Smaller on mobile */
+        width: 180px !important;
+        margin: 0 auto !important;
+        display: block !important;
+        background: #ffd700 !important;
+        border: none !important;
+        border-radius: 12px !important;
+        
+        /* Stable positioning without breaking functionality */
+        position: relative !important;
+        z-index: 999 !important;
+        
+        /* Keep native appearance for better functionality */
+        -webkit-appearance: menulist !important;
+        -moz-appearance: menulist !important;
+        appearance: menulist !important;
+        
+        /* Prevent transforms that cause issues */
+        transform: none !important;
+        -webkit-transform: none !important;
+        transition: background-color 0.2s ease !important;
+        
+        /* Overflow handling */
+        -webkit-overflow-scrolling: touch !important;
+        
+        /* Prevent tap highlighting */
+        -webkit-tap-highlight-color: transparent !important;
+        
+        /* REMOVE custom arrow - use native only */
+        background-image: none !important;
+        background-repeat: no-repeat !important;
+        background-position: right 12px center !important;
+        background-size: 12px !important;
+        
+        /* Prevent viewport overflow */
+        box-sizing: border-box !important;
+    }
+    
+    /* iOS specific - use native dropdown */
+    @supports (-webkit-touch-callout: none) {
+        .genre-select {
+            -webkit-appearance: menulist !important;
+            appearance: menulist !important;
+            background-image: none !important;
+            padding-right: 12px !important;
+        }
+    }
+    
+    /* Options styling */
+    .genre-select option {
+        background-color: #ffd700 !important;
+        color: #000000 !important;
+        padding: 12px !important;
+        font-size: 16px !important;
+        min-height: 48px !important;
+        line-height: 1.4 !important;
+        /* Force options to match select width */
+        max-width: 200px !important; /* Match mobile select width */
+        width: 200px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* Container stability */
+    .filters {
+        position: relative !important;
+        z-index: 998 !important;
+        overflow: visible !important;
+        margin-bottom: 30px !important;
+        
+        /* Stable centering */
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        min-height: 60px !important;
+    }
+    
+    /* Focus state without breaking functionality */
+    .genre-select:focus {
+        outline: 2px solid rgba(255, 215, 0, 0.5) !important;
+        outline-offset: 2px !important;
+        background-color: rgba(255, 215, 0, 0.9) !important;
+    }
 }

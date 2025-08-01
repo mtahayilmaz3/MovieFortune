@@ -22,3 +22,93 @@ button {
 button:hover {
     transform: scale(1.05);
 }
+
+/* Balanced mobile select dropdown fixes - functional AND stable */
+@media (max-width: 575.98px) {
+    select {
+        /* Prevent iOS zoom on focus */
+        font-size: 16px !important;
+        
+        /* Minimal transforms to prevent positioning issues */
+        transform: none !important;
+        -webkit-transform: none !important;
+        
+        /* Keep relative positioning for stability */
+        position: relative !important;
+        z-index: 999 !important;
+        
+        /* Allow native appearance for better functionality */
+        -webkit-appearance: menulist;
+        appearance: menulist;
+        
+        /* Smooth scrolling for touch devices */
+        -webkit-overflow-scrolling: touch;
+        
+        /* Prevent tap highlighting */
+        -webkit-tap-highlight-color: transparent !important;
+        
+        /* Ensure minimum touch target size */
+        min-height: 48px !important;
+        
+        /* Light transition for better UX */
+        transition: background-color 0.2s ease !important;
+    }
+    
+    /* Focus state that doesn't break functionality */
+    select:focus {
+        outline: 2px solid rgba(255, 215, 0, 0.5) !important;
+        outline-offset: 2px !important;
+        transform: none !important;
+        -webkit-transform: none !important;
+    }
+    
+    /* Container stability without over-engineering */
+    .filters, .genre-select-container {
+        overflow: visible !important;
+        position: relative !important;
+        z-index: 998 !important;
+        
+        /* Stable centering */
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        min-height: 60px !important;
+    }
+}
+
+/* Universal option width control */
+select option {
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+
+/* DISABLE SCROLL ON ALL SELECT DROPDOWNS */
+select {
+    /* Prevent scroll bars from appearing */
+    overflow: hidden !important;
+    /* Limit dropdown height to prevent scroll */
+    size: 10 !important; /* Show max 10 options at once */
+}
+
+/* Force native dropdown behavior without scroll */
+select:focus {
+    overflow: visible !important;
+}
+
+/* Device-specific reasonable adjustments */
+@media (max-width: 480px) {
+    select {
+        max-width: 180px !important;
+    }
+}
+
+@media (max-width: 375px) {
+    select {
+        max-width: 160px !important;
+        font-size: 15px !important;
+    }
+}

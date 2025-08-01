@@ -2,17 +2,26 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import MovieList from '../../components/MovieList/MovieList';
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
+import Pagination from '../../components/Pagination/Pagination';
+import usePagination from '../../hooks/usePagination';
 import './PopularMovies.css';
 import BackButton from "../../components/BackButton/BackButton";
 
 const PopularMovies = () => {
     const [movies, setMovies] = useState([]);
-    const [currentPage, setCurrentPage] = useState(1);
     const [isLoading, setIsLoading] = useState(false);
     const [totalPages, setTotalPages] = useState(1);
-    const [visibleRange, setVisibleRange] = useState({ start: 1, end: 10 });
     const [genres, setGenres] = useState([]);
     const navigate = useNavigate();
+
+    // Pagination hook'unu kullan
+    const {
+        currentPage,
+        visibleRange,
+        handlePageChange,
+        handleNextGroup,
+        handlePrevGroup
+    } = usePagination(1, { start: 1, end: 5 });
 
     useEffect(() => {
         const fetchGenres = async () => {
@@ -57,81 +66,96 @@ const PopularMovies = () => {
         }
     };
 
-// Sayfa aralığını ileri taşı
-    const handleNextGroup = () => {
-        const newStart = Math.min(visibleRange.start + 9, totalPages - 8);
-        const newEnd = Math.min(newStart + 8, totalPages);
-        setVisibleRange({ start: newStart, end: newEnd });
-        setCurrentPage(newStart);
+    // Balanced mobile select handling - works and doesn't shift
+    const isMobile = () => {
+        return window.innerWidth <= 575 || 
+               /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     };
 
-    // Sayfa aralığını geri taşı
-    const handlePrevGroup = () => {
-        const newStart = Math.max(visibleRange.start - 9, 1);
-        const newEnd = newStart + 8;
-        setVisibleRange({ start: newStart, end: newEnd });
-        setCurrentPage(newStart);
-    };
-
-    // Sayfa numaralarını oluştur
-    const renderPagination = () => {
-        const pages = [];
-        for (let i = visibleRange.start; i <= Math.min(visibleRange.end, totalPages); i++) {
-            pages.push(
-                <button
-                    key={i}
-                    onClick={() => setCurrentPage(i)}
-                    className={currentPage === i ? 'active' : ''}
-                >
-                    {i}
-                </button>
-            );
+    const handleSelectFocus = (e) => {
+        if (isMobile()) {
+            // Prevent zoom on iOS
+            e.target.style.fontSize = '16px';
+            // Stabilize position without breaking functionality
+            e.target.style.position = 'relative';
+            e.target.style.zIndex = '9999';
         }
-        return pages;
+    };
+
+    const handleSelectBlur = (e) => {
+        if (isMobile()) {
+            // Clean up after selection
+            setTimeout(() => {
+                e.target.style.fontSize = '';
+                e.target.style.zIndex = '';
+            }, 100);
+        }
+    };
+
+    const handleSelectChange = (e) => {
+        // Call the original genre change handler
+        handleGenreChange(e);
+        
+        // Quick cleanup after selection
+        if (isMobile()) {
+            setTimeout(() => {
+                e.target.blur();
+            }, 50);
+        }
     };
 
     return (
-        <div className="popular-movies">
-            <button className="back-button" onClick={() => navigate(-1)}>⬅ Back</button>
-            <h2 className="section-title">Popular Movies</h2>
-            <div className="filters">
-                <select className="genre-select" onChange={handleGenreChange}>
-                    <option value="">Select Genre</option>
-                    {genres.map((genre) => (
-                        <option key={genre.id} value={genre.id}>
-                            {genre.name}
-                        </option>
-                    ))}
-                </select>
+        <div className="popular-movies container-fluid">
+            <div className="row justify-content-center">
+                <div className="col-12 text-center">
+                    <h2 className="section-title display-3 display-md-2 display-lg-1 fw-bold text-warning mb-4">
+                        Popular Movies
+                    </h2>
+                </div>
+            </div>
+            
+            <div className="row justify-content-center mb-4">
+                <div className="col-10 col-sm-8 col-md-6 col-lg-4 col-xl-3">
+                    <div className="filters">
+                        <select 
+                            className="form-select genre-select shadow-sm" 
+                            onChange={handleSelectChange}
+                            onFocus={handleSelectFocus}
+                            onBlur={handleSelectBlur}
+                            size="1"
+                        >
+                            <option value="">Select Genre</option>
+                            {genres.map((genre) => (
+                                <option key={genre.id} value={genre.id}>
+                                    {genre.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                </div>
             </div>
 
-            <BackButton navigate={navigate} /> {/* navigate prop olarak verildi */}
+            <BackButton />
 
-
-            {isLoading ? (
-                <LoadingSpinner />
-            ) : (
-                <>
-                    <MovieList movies={movies} />
-                    <div className="pagination-container">
-                        <button
-                            className="pagination-nav"
-                            onClick={handlePrevGroup}
-                            disabled={visibleRange.start === 1}
-                        >
-                            Prev
-                        </button>
-                        <div className="pagination">{renderPagination()}</div>
-                        <button
-                            className="pagination-nav"
-                            onClick={handleNextGroup}
-                            disabled={visibleRange.end >= totalPages}
-                        >
-                            Next
-                        </button>
-                    </div>
-                </>
-            )}
+            <div className="row">
+                <div className="col-12">
+                    {isLoading ? (
+                        <LoadingSpinner />
+                    ) : (
+                        <>
+                            <MovieList movies={movies} />
+                            <Pagination
+                                currentPage={currentPage}
+                                totalPages={totalPages}
+                                visibleRange={visibleRange}
+                                onPageChange={handlePageChange}
+                                onNextGroup={() => handleNextGroup(totalPages)}
+                                onPrevGroup={handlePrevGroup}
+                            />
+                        </>
+                    )}
+                </div>
+            </div>
         </div>
     );
 };

@@ -125,11 +125,3 @@
     background-color: #e5b700; /* Hover arka plan rengi */
     transform: scale(1.05); /* Hover büyütme efekti */
 }
-
-/* Geri Dön Butonu */
-.contact-us .back-button {
-    position: absolute; /* Serbest konumlandırma */
-    top: 90px; /* Header'ın hemen altında */
-    left: 20px; /* Soldan uzaklık */
-    z-index: 10; /* Header'ın altında kalmasını önler */
-}
