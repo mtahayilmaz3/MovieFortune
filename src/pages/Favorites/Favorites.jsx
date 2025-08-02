@@ -97,7 +97,7 @@ const Favorites = () => {
         }
     };
 
-    // Favori ekleme/çıkarma sonrası id listesini güncelleyen fonksiyon
+    // Favori ekleme/çıkarma sonrası id listesini ve filmleri güncelleyen fonksiyon
     const handleFavoritesChange = (movieId, newIsFavorite) => {
         setFavoriteIds((prev) => {
             if (newIsFavorite) {
@@ -106,6 +106,8 @@ const Favorites = () => {
                 return prev.filter((id) => id !== movieId);
             }
         });
+        // Ekleme veya çıkarma sonrası favori listesini tekrar çek
+        fetchFavorites();
     };
 
     useEffect(() => {
