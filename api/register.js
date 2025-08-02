@@ -45,9 +45,9 @@ module.exports = async function handler(req, res) {
     try {
         await connectMongoDB();
         
-        const { name, email, password } = req.body;
+        const { username, email, password } = req.body;
 
-        if (!name || !email || !password) {
+        if (!username || !email || !password) {
             return res.status(400).json({ error: 'All fields are required' });
         }
 
@@ -56,7 +56,7 @@ module.exports = async function handler(req, res) {
 
         // Create user
         const newUser = new User({
-            username: name,
+            username: username,
             email: email,
             password: hashedPassword
         });
