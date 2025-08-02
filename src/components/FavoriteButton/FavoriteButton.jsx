@@ -2,30 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './FavoriteButton.css';
 
-const FavoriteButton = ({ movie, onFavoritesChange, position = 'default', isFavorite: isFavoriteProp }) => {
-    const [isFavorite, setIsFavorite] = useState(!!isFavoriteProp);
+const FavoriteButton = ({ movie, onFavoritesChange, position = 'default', isFavorite }) => {
     const navigate = useNavigate();
-    const isLoggedIn = !!localStorage.getItem('token'); // Kullanıcının giriş durumu
-
-    useEffect(() => {
-        if (typeof isFavoriteProp === 'boolean') {
-            setIsFavorite(isFavoriteProp);
-        } else if (isLoggedIn) {
-            const fetchFavoriteStatus = async () => {
-                try {
-                    const token = localStorage.getItem('token');
-                    const response = await fetch('/api/favorites', {
-                        headers: { Authorization: `Bearer ${token}` },
-                    });
-                    const data = await response.json();
-                    setIsFavorite(Array.isArray(data) && data.includes(movie.id || movie.movie_id));
-                } catch (error) {
-                    console.error('Error fetching favorite status:', error);
-                }
-            };
-            fetchFavoriteStatus();
-        }
-    }, [isFavoriteProp, isLoggedIn, movie.id, movie.movie_id]);
+    const isLoggedIn = !!localStorage.getItem('token');
 
     const handleAddToFavorites = async () => {
         if (isFavorite) return; // Zaten favorideyse tekrar ekleme
@@ -45,7 +24,6 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default', isFavo
             });
 
             if (response.ok) {
-                setIsFavorite(true);
                 if (onFavoritesChange) {
                     onFavoritesChange(movie.id || movie.movie_id, true);
                 }
@@ -72,7 +50,6 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default', isFavo
             });
 
             if (response.ok) {
-                setIsFavorite(false);
                 if (onFavoritesChange) {
                     onFavoritesChange(movie.id || movie.movie_id, false);
                 }
