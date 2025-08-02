@@ -8,6 +8,11 @@
     background-color: #222;
     max-width: 280px;
     margin: 0 auto;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
 }
 
 .movie-item:hover {
@@ -20,6 +25,11 @@
     height: 380px;
     object-fit: cover;
     transition: transform 0.3s ease, filter 0.3s ease;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
 }
 
 .movie-item:hover img {
@@ -37,6 +47,11 @@
     text-align: center;
     opacity: 0;
     transition: opacity 0.3s ease-in-out;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
 }
 
 .movie-item:hover .movie-hover-info {

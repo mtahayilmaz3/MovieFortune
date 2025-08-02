@@ -22,7 +22,9 @@ export const fetchMovieDetails = async (movieId) => {
     return response.json();
 };
 
-const BACKEND_URL = 'http://localhost:5001';
+const BACKEND_URL = process.env.NODE_ENV === 'production' 
+    ? process.env.REACT_APP_BACKEND_URL || ''
+    : 'http://localhost:5001';
 
 export const login = async (email, password) => {
     const response = await fetch(`${BACKEND_URL}/api/login`, {

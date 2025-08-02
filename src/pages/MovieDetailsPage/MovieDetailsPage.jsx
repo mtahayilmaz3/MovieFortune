@@ -5,6 +5,7 @@ import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
 import BackButton from '../../components/BackButton/BackButton'; // Geri butonu bileşeni
 import FavoriteButton from '../../components/FavoriteButton/FavoriteButton'; // Favorilere ekleme bileşeni
 import WatchedButton from '../../components/WatchedButton/WatchedButton'; // İzlenme durumu bileşeni
+import MovieList from '../../components/MovieList/MovieList'; // Film listesi bileşeni
 
 const MovieDetailsPage = () => {
     const { id } = useParams(); // URL'den film ID'sini alır
@@ -18,7 +19,7 @@ const MovieDetailsPage = () => {
         const fetchMovieDetails = async () => {
             try {
                 const response = await fetch(
-                    `https://api.themoviedb.org/3/movie/${id}?api_key=d5b9d9c2863ac60e28150549e4ef3a13&append_to_response=credits,videos`
+                    `https://api.themoviedb.org/3/movie/${id}?api_key=d5b9d9c2863ac60e28150549e4ef3a13&append_to_response=credits,videos,similar,recommendations,watch/providers`
                 );
                 if (!response.ok) {
                     throw new Error(`Error fetching movie details: ${response.status}`);
@@ -82,11 +83,123 @@ const MovieDetailsPage = () => {
     }
 
     // Film detaylarını parçalama yöntemiyle al
-    const { title, poster_path, backdrop_path, release_date, overview, vote_average, credits, videos, genres, runtime, tagline } = movie;
+    const { 
+        title, 
+        poster_path, 
+        backdrop_path, 
+        release_date, 
+        overview, 
+        vote_average, 
+        credits, 
+        videos, 
+        genres, 
+        runtime, 
+        tagline,
+        production_countries,
+        original_language,
+        original_title,
+        similar,
+        recommendations,
+        'watch/providers': watchProviders
+    } = movie;
 
     const director = credits?.crew?.find(member => member.job === 'Director'); // Yönetmeni bul
     const cast = credits?.cast?.slice(0, 8) || []; // İlk 8 oyuncuyu al
     const trailer = videos?.results?.find(video => video.type === 'Trailer'); // İlk fragmanı al
+    
+    // Watch providers'ı işle (Türkiye ve ABD'den verileri al)
+    const getWatchProviders = () => {
+        if (!watchProviders?.results) return null;
+        
+        // Öncelik sırası: TR (Türkiye), sonra US (ABD)
+        const turkeyProviders = watchProviders.results.TR;
+        const usProviders = watchProviders.results.US;
+        
+        const providers = turkeyProviders || usProviders;
+        
+        if (!providers) return null;
+        
+        return {
+            flatrate: providers.flatrate || [], // Abonelik (Netflix, Disney+ vs.)
+            rent: providers.rent || [],         // Kiralama
+            buy: providers.buy || [],           // Satın alma
+            country: turkeyProviders ? 'TR' : 'US'
+        };
+    };
+    
+    const watchProvidersData = getWatchProviders();
+    
+    // Platform linklerini oluşturan fonksiyon
+    const getPlatformLink = (provider, movieTitle, releaseYear) => {
+        const year = releaseYear ? new Date(releaseYear).getFullYear() : '';
+        const searchTitle = encodeURIComponent(movieTitle);
+        
+        // Platform bazlı URL'ler
+        const platformUrls = {
+            8: `https://www.netflix.com/search?q=${searchTitle}`, // Netflix
+            337: `https://www.disneyplus.com/search?q=${searchTitle}`, // Disney+
+            119: `https://www.primevideo.com/search/ref=atv_nb_sr?phrase=${searchTitle}`, // Amazon Prime
+            350: `https://tv.apple.com/search?term=${searchTitle}`, // Apple TV+
+            384: `https://play.hbomax.com/search?q=${searchTitle}`, // HBO Max
+            15: `https://www.hulu.com/search?q=${searchTitle}`, // Hulu
+            531: `https://www.paramountplus.com/search/?query=${searchTitle}`, // Paramount+
+            520: `https://www.discoveryplus.com/search?query=${searchTitle}`, // Discovery+
+            283: `https://www.crunchyroll.com/search?q=${searchTitle}`, // Crunchyroll
+        };
+        
+        return platformUrls[provider.provider_id] || `https://www.google.com/search?q=${searchTitle}+${year}+watch+online+${encodeURIComponent(provider.provider_name)}`;
+    };
+    
+    // Platform logosuna tıklama fonksiyonu
+    const handlePlatformClick = (provider) => {
+        const link = getPlatformLink(provider, title, release_date);
+        window.open(link, '_blank', 'noopener,noreferrer');
+    };
+    
+    // Akıllı benzer film filtreleme
+    const getRelevantMovies = () => {
+        // Mevcut filmin türlerini al
+        const currentGenres = genres?.map(g => g.id) || [];
+        
+        // Similar ve recommendations'ı birleştir
+        const allSuggestions = [
+            ...(similar?.results || []),
+            ...(recommendations?.results || [])
+        ];
+        
+        // Benzersiz filmler (duplicated'ları kaldır)
+        const uniqueMovies = allSuggestions.filter((movie, index, self) => 
+            index === self.findIndex(m => m.id === movie.id)
+        );
+        
+        // Akıllı filtreleme yap
+        const filteredMovies = uniqueMovies.filter(movie => {
+            // Temel kalite filtreleri
+            if (!movie.poster_path || 
+                !movie.vote_average || 
+                movie.vote_average < 5.5 ||
+                !movie.overview ||
+                movie.overview.length < 50) {
+                return false;
+            }
+            
+            // Mevcut filmin türleriyle en az 1 tür eşleşmesi olsun
+            const hasCommonGenre = movie.genre_ids?.some(genreId => 
+                currentGenres.includes(genreId)
+            );
+            
+            // Eğer tür eşleşmesi varsa kabul et
+            // Yoksa sadece yüksek puanlı filmleri kabul et (7+)
+            return hasCommonGenre || movie.vote_average >= 7.0;
+        });
+        
+        // Puanlara göre sırala ve en iyi 8'ini al
+        return filteredMovies
+            .sort((a, b) => b.vote_average - a.vote_average)
+            .slice(0, 8);
+    };
+    
+    const relevantMovies = getRelevantMovies();
 
     // Responsive background images
     const getResponsiveBackgroundImage = () => {
@@ -207,13 +320,51 @@ const MovieDetailsPage = () => {
                         </div>
                     </div>
                     <div className="movie-part">
-                        <p><strong>Rating:</strong> {vote_average}/10</p>
-                        {director && (
-                            <p><strong>Director:</strong> {director.name}</p>
+                        <div className="movie-info-grid">
+                            <div className="movie-info-column">
+                                <p><strong>Rating:</strong> {vote_average}/10</p>
+                                {director && (
+                                    <p><strong>Director:</strong> {director.name}</p>
+                                )}
+                                <p><strong>Runtime:</strong> {runtime ? `${runtime} minutes` : 'N/A'}</p>
+                            </div>
+                            <div className="movie-info-column">
+                                <p><strong>Release Date:</strong> {release_date || 'N/A'}</p>
+                                {production_countries && production_countries.length > 0 && (
+                                    <p><strong>Country:</strong> {production_countries.map(country => country.name).join(', ')}</p>
+                                )}
+                                {original_language && (
+                                    <p><strong>Language:</strong> {original_language.toUpperCase()}</p>
+                                )}
+                            </div>
+                        </div>
+                        
+                        {/* Original Title ayrı bir satırda kalabilir çünkü uzun olabilir */}
+                        {original_title && original_title !== title && (
+                            <p><strong>Original Title:</strong> {original_title}</p>
                         )}
-                        <p><strong>Runtime:</strong> {runtime ? `${runtime} minutes` : 'N/A'}</p>
-                        <p><strong>Release Date:</strong> {release_date || 'N/A'}</p>
+                        
                         <p><strong>Overview:</strong> {overview || 'No overview available.'}</p>
+                        
+                        {/* Watch Providers */}
+                        {watchProvidersData && watchProvidersData.flatrate.length > 0 && (
+                            <div className="watch-providers-simple">
+                                <p><strong>Available On:</strong> 
+                                    {watchProvidersData.flatrate.slice(0, 8).map((provider, index) => (
+                                        <span key={provider.provider_id}>
+                                            <img 
+                                                src={`https://image.tmdb.org/t/p/w45${provider.logo_path}`}
+                                                alt={provider.provider_name}
+                                                title={`Watch on ${provider.provider_name}`}
+                                                className="provider-logo-inline"
+                                                onClick={() => handlePlatformClick(provider)}
+                                            />
+                                            {index < watchProvidersData.flatrate.slice(0, 8).length - 1 ? ' ' : ''}
+                                        </span>
+                                    ))}
+                                </p>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>
@@ -221,7 +372,13 @@ const MovieDetailsPage = () => {
             {/* Oyuncular bölümü */}
             {cast.length > 0 && (
                 <div className="container-fluid movie-cast">
-                    <h3 className="text-center mb-4">Cast:</h3>
+                    <h3 className="text-center mb-4" style={{
+                        color: '#ffd700',
+                        textShadow: '0 0 8px rgba(255, 215, 0, 0.8)',
+                        fontWeight: 'bold',
+                        textTransform: 'uppercase',
+                        letterSpacing: '1px'
+                    }}>Cast:</h3>
                     <div className="cast-list">
                         {cast.map(actor => (
                             <div key={actor.id} className="cast-item">
@@ -234,6 +391,20 @@ const MovieDetailsPage = () => {
                             </div>
                         ))}
                     </div>
+                </div>
+            )}
+            
+            {/* Benzer Filmler bölümü */}
+            {relevantMovies.length > 0 && (
+                <div className="container-fluid movie-cast">
+                    <h3 className="text-center mb-4" style={{
+                        color: '#ffd700',
+                        textShadow: '0 0 8px rgba(255, 215, 0, 0.8)',
+                        fontWeight: 'bold',
+                        textTransform: 'uppercase',
+                        letterSpacing: '1px'
+                    }}>You Might Also Like</h3>
+                    <MovieList movies={relevantMovies} />
                 </div>
             )}
         </div>
