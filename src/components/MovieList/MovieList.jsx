@@ -41,7 +41,7 @@ const MovieList = ({ movies, onRemove, watchedMovieIds: watchedMovieIdsProp, fav
                             </a>
                             <FavoriteButton
                                 movie={movie}
-                                isFavorite={favoriteMovieIds.some(id => String(id) === String(movie.id || movie.movie_id))}
+                                isFavorite={favoriteMovieIdsProp && favoriteMovieIdsProp.some(id => String(id) === String(movie.id || movie.movie_id))}
                                 onFavoritesChange={onFavoritesChange}
                                 position="default"
                             />
