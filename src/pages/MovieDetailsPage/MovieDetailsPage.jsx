@@ -51,7 +51,7 @@ const MovieDetailsPage = () => {
         const fetchWatchedStatus = async () => {
             try {
                 const token = localStorage.getItem('token'); // Token kontrolü
-                const response = await fetch('http://localhost:5001/api/watched', {
+                const response = await fetch('http:///apiwatched', {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 const data = await response.json();

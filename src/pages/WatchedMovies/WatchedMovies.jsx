@@ -31,7 +31,7 @@ const WatchedMovies = () => {
         }
 
         try {
-            const response = await fetch('http://localhost:5001/api/watched', {
+            const response = await fetch('/api/watched', {
                 method: 'GET',
                 headers: {
                     Authorization: `Bearer ${token}`,

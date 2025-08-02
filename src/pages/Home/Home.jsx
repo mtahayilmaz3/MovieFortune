@@ -47,7 +47,7 @@ const Home = () => {
         if (!token) return []; // Giriş yapmamışsa boş array döner
 
         try {
-            const response = await fetch('http://localhost:5001/api/watched', {
+            const response = await fetch('http:///apiwatched', {
                 method: 'GET',
                 headers: {
                     Authorization: `Bearer ${token}`,

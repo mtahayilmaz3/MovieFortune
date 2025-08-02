@@ -11,7 +11,7 @@ const MovieList = ({ movies, onRemove }) => {
         const fetchFavoriteIds = async () => {
             try {
                 const token = localStorage.getItem('token');
-                const response = await fetch('http://localhost:5001/api/favorites/ids', {
+                const response = await fetch('http:///apifavorites/ids', {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 const data = await response.json();
@@ -24,7 +24,7 @@ const MovieList = ({ movies, onRemove }) => {
         const fetchWatchedIds = async () => {
             try {
                 const token = localStorage.getItem('token');
-                const response = await fetch('http://localhost:5001/api/watched', {
+                const response = await fetch('http:///apiwatched', {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 const data = await response.json();

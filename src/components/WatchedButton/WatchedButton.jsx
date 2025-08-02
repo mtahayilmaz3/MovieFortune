@@ -3,7 +3,7 @@ import './WatchedButton.css';
 
 const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-left' }) => {
     const handleToggleWatched = async () => {
-        const url = `http://localhost:5001/api/watched${isWatched ? '/remove' : ''}`;
+        const url = `/api/watched${isWatched ? '/remove' : ''}`;
         const method = isWatched ? 'DELETE' : 'POST';
 
         try {

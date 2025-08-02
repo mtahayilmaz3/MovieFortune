@@ -8,14 +8,10 @@ import usePagination from '../../hooks/usePagination';
 import './Favorites.css';
 
 const Favorites = () => {
-    // Favori filmleri tutan state
     const [favorites, setFavorites] = useState([]);
-    // Yüklenme durumunu tutan state
     const [isLoading, setIsLoading] = useState(false);
-    // Sayfa başına gösterilecek film sayısı
     const itemsPerPage = 20;
 
-    // Pagination hook'unu kullan
     const {
         currentPage,
         visibleRange,
@@ -26,8 +22,8 @@ const Favorites = () => {
 
     // Favori filmleri API'den çeken fonksiyon
     const fetchFavorites = async () => {
-        setIsLoading(true); // Yükleme başlatılır
-        const token = localStorage.getItem('token'); // Token alınır
+        setIsLoading(true);
+        const token = localStorage.getItem('token');
         if (!token) {
             alert('Please log in first.');
             setIsLoading(false);
@@ -35,16 +31,17 @@ const Favorites = () => {
         }
 
         try {
-            const response = await fetch('http://localhost:5001/api/favorites', {
+            const response = await fetch('/api/favorites', {
                 method: 'GET',
                 headers: {
-                    Authorization: `Bearer ${token}`,
-                },
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
             });
 
             const data = await response.json();
             if (response.ok) {
-                setFavorites(data.favorites || []); // Favoriler state'e aktarılır
+                setFavorites(data); // backend direkt movieId arrayi döndüğü için
             } else {
                 alert(data.error || 'Failed to fetch favorites.');
             }
@@ -52,32 +49,31 @@ const Favorites = () => {
             console.error('Error fetching favorites:', error);
             alert('An error occurred. Please try again.');
         } finally {
-            setIsLoading(false); // Yükleme durumu kapatılır
+            setIsLoading(false);
         }
     };
 
-    // Bir filmi favorilerden silen fonksiyon
+    // Favoriden silme işlemi
     const handleRemoveFromFavorites = async (movieId) => {
-        const token = localStorage.getItem('token'); // Token alınır
+        const token = localStorage.getItem('token');
         if (!token) {
             alert('Please log in first.');
             return;
         }
 
         try {
-            const response = await fetch('http://localhost:5001/api/favorites', {
+            const response = await fetch('/api/favorites', {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
-                    Authorization: `Bearer ${token}`,
+                    'Authorization': `Bearer ${token}`,
                 },
-                body: JSON.stringify({ movie_id: movieId }),
+                body: JSON.stringify({ movieId: movieId }),
             });
 
             if (response.ok) {
-                // Favoriler listesini günceller
                 setFavorites((prevFavorites) =>
-                    prevFavorites.filter((movie) => movie.movie_id !== movieId)
+                    prevFavorites.filter((id) => id !== movieId)
                 );
             } else {
                 const data = await response.json();
@@ -89,15 +85,12 @@ const Favorites = () => {
         }
     };
 
-    // Sayfa yüklendiğinde favorileri çeken useEffect
     useEffect(() => {
         fetchFavorites();
     }, []);
 
-    // Toplam sayfa sayısını hesapla
     const totalPages = Math.ceil(favorites.length / itemsPerPage);
 
-    // Şu anki sayfada gösterilecek filmleri hesaplar
     const paginatedFavorites = favorites.slice(
         (currentPage - 1) * itemsPerPage,
         currentPage * itemsPerPage

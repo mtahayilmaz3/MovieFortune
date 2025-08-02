@@ -12,7 +12,7 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
             const fetchFavoriteStatus = async () => {
                 try {
                     const token = localStorage.getItem('token');
-                    const response = await fetch('http://localhost:5001/api/favorites/ids', {
+                    const response = await fetch('/api/favorites/ids', {
                         headers: { Authorization: `Bearer ${token}` },
                     });
                     const data = await response.json();
@@ -28,7 +28,7 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
 
     const handleAddToFavorites = async () => {
         try {
-            const response = await fetch('http://localhost:5001/api/favorites', {
+            const response = await fetch('/api/favorites', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -60,7 +60,7 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
         if (!confirmRemoval) return;
 
         try {
-            const response = await fetch('http://localhost:5001/api/favorites', {
+            const response = await fetch('/api/favorites', {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
