@@ -12,7 +12,34 @@ const PopularMovies = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [totalPages, setTotalPages] = useState(1);
     const [genres, setGenres] = useState([]);
+    const [favoriteIds, setFavoriteIds] = useState([]);
     const navigate = useNavigate();
+    // Favori id'lerini backend'den çek
+    const fetchFavorites = async () => {
+        const token = localStorage.getItem('token');
+        if (!token) return;
+        try {
+            const response = await fetch('/api/favorites', {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            const data = await response.json();
+            if (response.ok) setFavoriteIds(data);
+        } catch (error) {
+            console.error('Error fetching favorites:', error);
+        }
+    };
+
+    // Favori ekleme/çıkarma sonrası id listesini güncelleyen fonksiyon
+    const handleFavoritesChange = async (movieId, newIsFavorite) => {
+        setFavoriteIds((prev) => {
+            if (newIsFavorite) {
+                return [...prev, movieId];
+            } else {
+                return prev.filter((id) => id !== movieId);
+            }
+        });
+        await fetchFavorites();
+    };
 
     // Pagination hook'unu kullan
     const {
@@ -35,8 +62,8 @@ const PopularMovies = () => {
                 console.error('Error fetching genres:', error);
             }
         };
-
         fetchGenres();
+        fetchFavorites();
     }, []);
 
     const fetchPopularMovies = useCallback(async () => {
@@ -143,7 +170,11 @@ const PopularMovies = () => {
                         <LoadingSpinner />
                     ) : (
                         <>
-                            <MovieList movies={movies} />
+                            <MovieList
+                                movies={movies}
+                                favoriteMovieIds={favoriteIds}
+                                onFavoritesChange={handleFavoritesChange}
+                            />
                             <Pagination
                                 currentPage={currentPage}
                                 totalPages={totalPages}
