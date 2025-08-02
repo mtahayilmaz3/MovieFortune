@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { register } from '../../services/api';
 import './Register.css'; // Stil dosyası
 import BackButton from '../../components/BackButton/BackButton';
-import { useNavigate } from "react-router-dom";
 import { FaCheckCircle, FaTimesCircle, FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const Register = () => {
