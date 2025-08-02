@@ -27,6 +27,7 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
     }, [isLoggedIn, movie.id, movie.movie_id]);
 
     const handleAddToFavorites = async () => {
+        if (isFavorite) return; // Zaten favorideyse tekrar ekleme
         try {
             const response = await fetch('/api/favorites', {
                 method: 'POST',
@@ -96,7 +97,7 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
         <div className={`heart-container ${position} user-select-none`}>
             <input
                 id={`favorite-checkbox-${movie.id}`}
-                className="checkbox"
+                className={`checkbox${isFavorite ? ' added' : ''}`}
                 type="checkbox"
                 checked={isFavorite}
                 onChange={() => {}}

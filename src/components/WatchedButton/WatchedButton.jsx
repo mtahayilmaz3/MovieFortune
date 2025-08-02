@@ -3,7 +3,7 @@ import './WatchedButton.css';
 
 const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-left' }) => {
     const handleToggleWatched = async () => {
-        const url = `/api/watched${isWatched ? '/remove' : ''}`;
+        const url = `/api/watched`;
         const method = isWatched ? 'DELETE' : 'POST';
 
         try {
@@ -36,7 +36,7 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
             <input
                 type="checkbox"
                 id={`watched-checkbox-${movie.id}`}
-                className="tgl tgl-flip"
+                className={`tgl tgl-flip${isWatched ? ' added' : ''}`}
                 checked={isWatched}
                 onChange={handleToggleWatched}
             />
