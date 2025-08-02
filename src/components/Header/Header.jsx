@@ -10,7 +10,6 @@ const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [message, setMessage] = useState('');
-    const [isMobile, setIsMobile] = useState(false);
     const [headerHeight, setHeaderHeight] = useState(80);
     const suggestionsRef = useRef(null);
     const profileRef = useRef(null);

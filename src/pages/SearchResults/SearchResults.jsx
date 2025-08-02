@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import './SearchResults.css';
 import MovieList from '../../components/MovieList/MovieList';
@@ -24,7 +24,7 @@ const SearchResults = () => {
     } = usePagination(1, { start: 1, end: 5 });
 
     // API'den filmleri almak için bir fonksiyon
-    const fetchMovies = async () => {
+    const fetchMovies = useCallback(async () => {
         setIsLoading(true); // Yükleme durumu başlasın
         try {
             const response = await fetch(
@@ -40,7 +40,7 @@ const SearchResults = () => {
         } finally {
             setIsLoading(false); // Yükleme durumu bitsin
         }
-    };
+    }, [query, currentPage]);
 
     // `query` değiştiğinde pagination ve sayfa ayarlarını sıfırla
     useEffect(() => {
@@ -50,7 +50,7 @@ const SearchResults = () => {
     // `query` veya `currentPage` değiştiğinde filmleri getir
     useEffect(() => {
         fetchMovies();
-    }, [query, currentPage]);
+    }, [fetchMovies]);
 
     return (
         <div className="search-results">

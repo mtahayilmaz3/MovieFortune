@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import MovieList from '../../components/MovieList/MovieList';
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
@@ -39,7 +39,7 @@ const PopularMovies = () => {
         fetchGenres();
     }, []);
 
-    const fetchPopularMovies = async () => {
+    const fetchPopularMovies = useCallback(async () => {
         setIsLoading(true);
         try {
             const response = await fetch(
@@ -53,11 +53,11 @@ const PopularMovies = () => {
         } finally {
             setIsLoading(false);
         }
-    };
+    }, [currentPage]);
 
     useEffect(() => {
         fetchPopularMovies();
-    }, [currentPage]);
+    }, [fetchPopularMovies]);
 
     const handleGenreChange = (e) => {
         const genreId = e.target.value;
