@@ -129,7 +129,7 @@ const Favorites = () => {
                             <MovieList
                                 movies={paginatedFavorites}
                                 onRemove={handleRemoveFromFavorites}
-                                favorites={favoriteIds}
+                                favoriteMovieIds={favoriteIds}
                             />
                             <Pagination
                                 currentPage={currentPage}

@@ -8,6 +8,7 @@ import './WatchedMovies.css';
 
 const WatchedMovies = () => {
     const [watchedMovies, setWatchedMovies] = useState([]); // Film detayları
+    const [watchedMovieIds, setWatchedMovieIds] = useState([]); // İzlenen film id'leri
     const [isLoading, setIsLoading] = useState(false);
     const itemsPerPage = 20; // Sayfa başına gösterilecek film sayısı
 
@@ -42,6 +43,7 @@ const WatchedMovies = () => {
             if (response.ok) {
                 // API sadece id dizisi döndürüyor, bu yüzden doğrudan map'leyeceğiz
                 const movieIds = Array.isArray(data) ? data : (data.watchedIds || []);
+                setWatchedMovieIds(movieIds);
                 const movieDetailsPromises = movieIds.map((movieId) =>
                     fetch(
                         `https://api.themoviedb.org/3/movie/${movieId}?api_key=d5b9d9c2863ac60e28150549e4ef3a13`
@@ -92,7 +94,10 @@ const WatchedMovies = () => {
                         <LoadingSpinner />
                     ) : (
                         <>
-                            <MovieList movies={paginatedWatchedMovies} />
+                            <MovieList
+                                movies={paginatedWatchedMovies}
+                                watchedMovieIds={watchedMovieIds}
+                            />
                             <Pagination
                                 currentPage={currentPage}
                                 totalPages={totalPages}

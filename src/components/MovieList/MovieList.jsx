@@ -3,40 +3,36 @@ import './MovieList.css';
 import WatchedButton from '.././WatchedButton/WatchedButton'; // WatchedButton komponenti içe aktarıldı
 import FavoriteButton from '.././FavoriteButton/FavoriteButton'; // FavoriteButton komponenti içe aktarıldı
 
-const MovieList = ({ movies, onRemove }) => {
+const MovieList = ({ movies, onRemove, watchedMovieIds: watchedMovieIdsProp, favoriteMovieIds: favoriteMovieIdsProp }) => {
     const [favoriteMovieIds, setFavoriteMovieIds] = useState([]);
     const [watchedMovieIds, setWatchedMovieIds] = useState([]);
 
     useEffect(() => {
-        const fetchFavoriteIds = async () => {
-            try {
-                const token = localStorage.getItem('token');
-                const response = await fetch('http:///apifavorites/ids', {
-                    headers: { Authorization: `Bearer ${token}` },
-                });
-                const data = await response.json();
-                setFavoriteMovieIds(data.favoriteIds || []);
-            } catch (error) {
-                console.error('Error fetching favorite IDs:', error);
-            }
-        };
+        if (favoriteMovieIdsProp) {
+            setFavoriteMovieIds(favoriteMovieIdsProp);
+        } else {
+            const fetchFavoriteIds = async () => {
+                try {
+                    const token = localStorage.getItem('token');
+                    const response = await fetch('/api/favorites', {
+                        headers: { Authorization: `Bearer ${token}` },
+                    });
+                    const data = await response.json();
+                    setFavoriteMovieIds(Array.isArray(data) ? data : []);
+                } catch (error) {
+                    console.error('Error fetching favorite IDs:', error);
+                }
+            };
+            fetchFavoriteIds();
+        }
+    }, [favoriteMovieIdsProp]);
 
-        const fetchWatchedIds = async () => {
-            try {
-                const token = localStorage.getItem('token');
-                const response = await fetch('http:///apiwatched', {
-                    headers: { Authorization: `Bearer ${token}` },
-                });
-                const data = await response.json();
-                setWatchedMovieIds(data.watchedIds || []);
-            } catch (error) {
-                console.error('Error fetching watched IDs:', error);
-            }
-        };
-
-        fetchFavoriteIds();
-        fetchWatchedIds();
-    }, []);
+    // watchedMovieIds prop'u varsa onu kullan
+    useEffect(() => {
+        if (watchedMovieIdsProp) {
+            setWatchedMovieIds(watchedMovieIdsProp);
+        }
+    }, [watchedMovieIdsProp]);
 
     const listClass = movies.length < 4 ? 'few-results' : '';
 
