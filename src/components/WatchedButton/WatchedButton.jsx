@@ -6,7 +6,22 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
     const navigate = useNavigate();
     const isLoggedIn = !!localStorage.getItem('token');
 
-    const handleAddToWatched = async () => {
+    const handleChange = (e) => {
+        if (!isLoggedIn) {
+            navigate('/login');
+            return;
+        }
+
+        const shouldBeWatched = e.target.checked;
+
+        if (shouldBeWatched) {
+            addToWatched();
+        } else {
+            removeFromWatched();
+        }
+    };
+
+    const addToWatched = async () => {
         try {
             const response = await fetch('/api/watched', {
                 method: 'POST',
@@ -21,15 +36,16 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
                     rating_average: movie.vote_average || null,
                 }),
             });
+
             if (response.ok && onToggleWatched) {
-                onToggleWatched(movie.id || movie.movie_id, true);
+                onToggleWatched(String(movie.id || movie.movie_id), true);
             }
         } catch (error) {
             console.error('Error adding to watched:', error);
         }
     };
 
-    const handleRemoveFromWatched = async () => {
+    const removeFromWatched = async () => {
         const confirmRemoval = window.confirm('Are you sure you want to remove this movie from your watched list?');
         if (!confirmRemoval) return;
 
@@ -42,21 +58,12 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
                 },
                 body: JSON.stringify({ movieId: movie.id || movie.movie_id }),
             });
+
             if (response.ok && onToggleWatched) {
-                onToggleWatched(movie.id || movie.movie_id, false);
+                onToggleWatched(String(movie.id || movie.movie_id), false);
             }
         } catch (error) {
             console.error('Error removing from watched:', error);
-        }
-    };
-
-    const handleClick = () => {
-        if (!isLoggedIn) {
-            navigate('/login');
-        } else if (isWatched) {
-            handleRemoveFromWatched();
-        } else {
-            handleAddToWatched();
         }
     };
 
@@ -67,7 +74,7 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
                 id={`watched-checkbox-${movie.id || movie.movie_id}`}
                 className={`tgl tgl-flip${isWatched ? ' added' : ''}`}
                 checked={isWatched}
-                onClick={handleClick}
+                onChange={handleChange}
             />
             <label
                 htmlFor={`watched-checkbox-${movie.id || movie.movie_id}`}
