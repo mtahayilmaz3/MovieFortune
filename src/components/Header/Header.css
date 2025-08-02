@@ -200,8 +200,9 @@
     border-radius: 2px;
 }
 
-/* Welcome Box */
+/* Welcome Box - Login/Register stiliyle aynı */
 .welcome-box {
+    position: fixed !important;
     top: 80px !important;
     right: 10px !important;
     background-color: #222 !important;
@@ -209,11 +210,11 @@
     padding: 10px 20px !important;
     border-radius: 8px !important;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
-    font-size: 1rem;
-    font-weight: bold;
-    animation: fadeInOut 3s ease;
-    z-index: 1000;
+    font-size: 1rem !important;
+    font-weight: bold !important;
+    z-index: 1000 !important;
     border: 1px solid #ffd700 !important;
+    animation: fadeInOut 3s ease !important;
 }
 
 /* Custom mobile collapse - Bootstrap'tan bağımsız */
@@ -451,11 +452,6 @@
     }
     
     .welcome-box {
-        position: fixed !important;
-        top: 1rem !important;
-        right: 1rem !important;
-        left: 1rem !important;
-        text-align: center;
         font-size: 0.85rem !important;
         padding: 0.6rem 0.8rem !important;
     }
@@ -493,5 +489,87 @@
     .dropdown-item {
         padding: 8px 10px !important;
         font-size: 0.8rem !important;
+    }
+}
+
+/* Mobile menü butonlarını tüm header genişliğine ortalama */
+@media (max-width: 991.98px) {
+    /* Mobile menü container'ını tam ortalama */
+    .mobile-only-collapse {
+        position: relative !important;
+        width: 100vw !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .mobile-only-collapse .container-fluid {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+    }
+    
+    .mobile-only-collapse .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    
+    .mobile-only-collapse .col-6 {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        max-width: 45% !important;
+        flex: 0 0 45% !important;
+    }
+    
+    /* 4 buton yan yana için col-3 styling */
+    .mobile-only-collapse .col-3 {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+        max-width: 25% !important;
+        flex: 0 0 25% !important;
+    }
+    
+    /* Mobile menü butonlarını küçültme */
+    .mobile-only-collapse .icon-button {
+        font-size: 0.75rem !important;
+        padding: 0.5rem 0.25rem !important;
+        min-height: 60px !important;
+        border-radius: 8px !important;
+    }
+    
+    .mobile-only-collapse .icon-button svg {
+        width: 16px !important;
+        height: 16px !important;
+        margin-bottom: 0.25rem !important;
+    }
+    
+    .mobile-only-collapse .icon-button small {
+        font-size: 0.65rem !important;
+        line-height: 1.1 !important;
+    }
+    
+    /* Mobile menü arama çubuğunu ortalama */
+    .mobile-only-collapse .mb-3 {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-bottom: 1.5rem !important;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+    
+    /* Arama input'unu ortalama */
+    .mobile-only-collapse .search-input {
+        max-width: calc(100% - 40px) !important;
+        width: calc(100% - 40px) !important;
+        margin: 0 auto !important;
+        display: block !important;
     }
 }

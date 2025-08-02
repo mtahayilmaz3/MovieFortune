@@ -55,7 +55,7 @@ const SearchResults = () => {
     return (
         <div className="search-results">
             <BackButton />
-            <h2>Search Results for "{query}"</h2>
+            <h3 className="section-title">Search Results for "{query}"</h3>
             {isLoading ? (
                 <LoadingSpinner />
             ) : (

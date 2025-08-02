@@ -104,34 +104,42 @@ const Favorites = () => {
     );
 
     return (
-        <div className="favorites-container">
-            <BackButton /> {/* Geri butonu */}
+        <div className="favorites-container container-fluid">
+            <div className="row justify-content-center">
+                <div className="col-12 text-center">
+                    <h2 className="section-title display-3 display-md-2 display-lg-1 fw-bold text-warning mb-4">
+                        My Favorites
+                    </h2>
+                </div>
+            </div>
 
-            <h2 className="section-title">My Favorites</h2>
-            {isLoading ? (
-                // Yükleme durumu
-                <LoadingSpinner />
-            ) : (
-                <>
-                    {/* Film listesi */}
-                    <MovieList
-                        movies={paginatedFavorites}
-                        onRemove={handleRemoveFromFavorites}
-                        favorites={favorites}
-                    />
-                    {/* Sayfalama kontrolü */}
-                    <Pagination
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        visibleRange={visibleRange}
-                        onPageChange={handlePageChange}
-                        onNextGroup={() => handleNextGroup(totalPages)}
-                        onPrevGroup={handlePrevGroup}
-                        itemsPerPage={itemsPerPage}
-                        totalItems={favorites.length}
-                    />
-                </>
-            )}
+            <BackButton />
+
+            <div className="row">
+                <div className="col-12">
+                    {isLoading ? (
+                        <LoadingSpinner />
+                    ) : (
+                        <>
+                            <MovieList
+                                movies={paginatedFavorites}
+                                onRemove={handleRemoveFromFavorites}
+                                favorites={favorites}
+                            />
+                            <Pagination
+                                currentPage={currentPage}
+                                totalPages={totalPages}
+                                visibleRange={visibleRange}
+                                onPageChange={handlePageChange}
+                                onNextGroup={() => handleNextGroup(totalPages)}
+                                onPrevGroup={handlePrevGroup}
+                                itemsPerPage={itemsPerPage}
+                                totalItems={favorites.length}
+                            />
+                        </>
+                    )}
+                </div>
+            </div>
         </div>
     );
 };

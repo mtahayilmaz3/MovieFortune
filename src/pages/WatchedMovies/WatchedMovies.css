@@ -1,7 +1,58 @@
 .watched-container {
-    max-width: 1200px;
-    margin: 0 auto;
     padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+/* Section title styling - aynı popular movies'deki gibi */
+.watched-container .section-title {
+    font-family: "Copperplate", Times, serif !important;
+    color: #ffe0a6 !important;
+    background: linear-gradient(90deg, #ffe0a6, #ffc700) !important;
+    text-shadow: 0 4px 4px rgba(0, 0, 0, 0.7) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    font-size: 3rem !important;
+    font-weight: bold !important;
+    margin-bottom: 2rem !important;
+}
+
+/* BackButton override for WatchedMovies */
+.watched-container .back-button {
+    top: 80px !important;
+    left: 15px !important;
+    position: fixed !important;
+    z-index: 1100 !important;
+}
+
+@media (max-width: 575.98px) {
+    .watched-container .back-button {
+        top: 75px !important;
+        left: 10px !important;
+    }
+    
+    .watched-container .section-title {
+        font-size: 2.5rem !important;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .watched-container .section-title {
+        font-size: 3.5rem !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .watched-container .section-title {
+        font-size: 4rem !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .watched-container .section-title {
+        font-size: 5rem !important;
+    }
 }
 
 .pagination-container {
