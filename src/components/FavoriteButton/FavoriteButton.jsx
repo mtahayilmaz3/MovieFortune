@@ -2,13 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './FavoriteButton.css';
 
-const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
-    const [isFavorite, setIsFavorite] = useState(false);
+const FavoriteButton = ({ movie, onFavoritesChange, position = 'default', isFavorite: isFavoriteProp }) => {
+    const [isFavorite, setIsFavorite] = useState(!!isFavoriteProp);
     const navigate = useNavigate();
     const isLoggedIn = !!localStorage.getItem('token'); // Kullanıcının giriş durumu
 
     useEffect(() => {
-        if (isLoggedIn) {
+        if (typeof isFavoriteProp === 'boolean') {
+            setIsFavorite(isFavoriteProp);
+        } else if (isLoggedIn) {
             const fetchFavoriteStatus = async () => {
                 try {
                     const token = localStorage.getItem('token');
@@ -16,7 +18,6 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
                         headers: { Authorization: `Bearer ${token}` },
                     });
                     const data = await response.json();
-                    // API doğrudan id dizisi döndürüyor
                     setIsFavorite(Array.isArray(data) && data.includes(movie.id || movie.movie_id));
                 } catch (error) {
                     console.error('Error fetching favorite status:', error);
@@ -24,7 +25,7 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
             };
             fetchFavoriteStatus();
         }
-    }, [isLoggedIn, movie.id, movie.movie_id]);
+    }, [isFavoriteProp, isLoggedIn, movie.id, movie.movie_id]);
 
     const handleAddToFavorites = async () => {
         if (isFavorite) return; // Zaten favorideyse tekrar ekleme
