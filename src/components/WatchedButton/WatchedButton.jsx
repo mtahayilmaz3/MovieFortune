@@ -21,12 +21,8 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
                     rating_average: movie.vote_average || null,
                 }),
             });
-            if (response.ok) {
-                if (onToggleWatched) {
-                    onToggleWatched(movie.id || movie.movie_id, true);
-                }
-            } else {
-                console.error('Failed to add to watched.');
+            if (response.ok && onToggleWatched) {
+                onToggleWatched(movie.id || movie.movie_id, true);
             }
         } catch (error) {
             console.error('Error adding to watched:', error);
@@ -36,6 +32,7 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
     const handleRemoveFromWatched = async () => {
         const confirmRemoval = window.confirm('Are you sure you want to remove this movie from your watched list?');
         if (!confirmRemoval) return;
+
         try {
             const response = await fetch('/api/watched', {
                 method: 'DELETE',
@@ -45,12 +42,8 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
                 },
                 body: JSON.stringify({ movieId: movie.id || movie.movie_id }),
             });
-            if (response.ok) {
-                if (onToggleWatched) {
-                    onToggleWatched(movie.id || movie.movie_id, false);
-                }
-            } else {
-                console.error('Failed to remove from watched.');
+            if (response.ok && onToggleWatched) {
+                onToggleWatched(movie.id || movie.movie_id, false);
             }
         } catch (error) {
             console.error('Error removing from watched:', error);
@@ -74,7 +67,6 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
                 id={`watched-checkbox-${movie.id || movie.movie_id}`}
                 className={`tgl tgl-flip${isWatched ? ' added' : ''}`}
                 checked={isWatched}
-                onChange={() => {}}
                 onClick={handleClick}
             />
             <label
