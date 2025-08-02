@@ -3,7 +3,7 @@ import './MovieList.css';
 import WatchedButton from '.././WatchedButton/WatchedButton'; // WatchedButton komponenti içe aktarıldı
 import FavoriteButton from '.././FavoriteButton/FavoriteButton'; // FavoriteButton komponenti içe aktarıldı
 
-const MovieList = ({ movies, onRemove, watchedMovieIds: watchedMovieIdsProp, favoriteMovieIds: favoriteMovieIdsProp }) => {
+const MovieList = ({ movies, onRemove, watchedMovieIds: watchedMovieIdsProp, favoriteMovieIds: favoriteMovieIdsProp, onFavoritesChange }) => {
     const [favoriteMovieIds, setFavoriteMovieIds] = useState([]);
     const [watchedMovieIds, setWatchedMovieIds] = useState([]);
 
@@ -59,14 +59,8 @@ const MovieList = ({ movies, onRemove, watchedMovieIds: watchedMovieIdsProp, fav
                             </a>
                             <FavoriteButton
                                 movie={movie}
-                                isFavorite={favoriteMovieIds.includes(movie.id || movie.movie_id)}
-                                onFavoritesChange={(movieId, newIsFavorite) => {
-                                    setFavoriteMovieIds((prevIds) =>
-                                        newIsFavorite
-                                            ? [...prevIds, movieId]
-                                            : prevIds.filter((id) => id !== movieId)
-                                    );
-                                }}
+                                isFavorite={favoriteMovieIds.some(id => String(id) === String(movie.id || movie.movie_id))}
+                                onFavoritesChange={onFavoritesChange}
                                 position="default"
                             />
                             <WatchedButton

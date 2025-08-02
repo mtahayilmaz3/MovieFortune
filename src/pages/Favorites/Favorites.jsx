@@ -97,6 +97,17 @@ const Favorites = () => {
         }
     };
 
+    // Favori ekleme/çıkarma sonrası id listesini güncelleyen fonksiyon
+    const handleFavoritesChange = (movieId, newIsFavorite) => {
+        setFavoriteIds((prev) => {
+            if (newIsFavorite) {
+                return [...prev, movieId];
+            } else {
+                return prev.filter((id) => id !== movieId);
+            }
+        });
+    };
+
     useEffect(() => {
         fetchFavorites();
     }, []);
@@ -130,6 +141,7 @@ const Favorites = () => {
                                 movies={paginatedFavorites}
                                 onRemove={handleRemoveFromFavorites}
                                 favoriteMovieIds={favoriteIds}
+                                onFavoritesChange={handleFavoritesChange}
                             />
                             <Pagination
                                 currentPage={currentPage}
