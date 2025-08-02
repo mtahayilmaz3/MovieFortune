@@ -23,7 +23,7 @@ export const fetchMovieDetails = async (movieId) => {
 };
 
 const BACKEND_URL = process.env.NODE_ENV === 'production' 
-    ? process.env.REACT_APP_BACKEND_URL || ''
+    ? ''  // Vercel'de API routes aynı domain'de
     : 'http://localhost:5001';
 
 export const login = async (email, password) => {
