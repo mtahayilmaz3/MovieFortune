@@ -14,6 +14,8 @@ const MovieDetailsPage = () => {
   const [error, setError] = useState(null);
   const [isWatched, setIsWatched] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
+  const [isFavoriteLoaded, setIsFavoriteLoaded] = useState(false);
+  const [isWatchedLoaded, setIsWatchedLoaded] = useState(false);
 
   useEffect(() => {
     const fetchMovieDetails = async () => {
@@ -55,6 +57,8 @@ const MovieDetailsPage = () => {
         setIsFavorite(data.includes(Number(id)));
       } catch (error) {
         console.error("Error fetching favorite status:", error);
+      } finally {
+        setIsFavoriteLoaded(true); // ✅ Yükleme tamamlandı
       }
     };
 
@@ -68,6 +72,8 @@ const MovieDetailsPage = () => {
         setIsWatched(data.watchedIds?.includes(parseInt(id)));
       } catch (error) {
         console.error("Error fetching watched status:", error);
+      } finally {
+        setIsWatchedLoaded(true); // ✅ Yükleme tamamlandı
       }
     };
 
