@@ -74,27 +74,38 @@ const WatchedMovies = () => {
     );
 
     return (
-        <div className="watched-container">
-            <BackButton /> {/* BackButton çağrıldı */}
+        <div className="watched-container container-fluid">
+            <div className="row justify-content-center">
+                <div className="col-12 text-center">
+                    <h2 className="section-title display-3 display-md-2 display-lg-1 fw-bold text-warning mb-4">
+                        My Watched Movies
+                    </h2>
+                </div>
+            </div>
 
-            <h2 className="section-title">My Watched Movies</h2>
-            {isLoading ? (
-                <LoadingSpinner />
-            ) : (
-                <>
-                    <MovieList movies={paginatedWatchedMovies} />
-                    <Pagination
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        visibleRange={visibleRange}
-                        onPageChange={handlePageChange}
-                        onNextGroup={() => handleNextGroup(totalPages)}
-                        onPrevGroup={handlePrevGroup}
-                        itemsPerPage={itemsPerPage}
-                        totalItems={watchedMovies.length}
-                    />
-                </>
-            )}
+            <BackButton />
+
+            <div className="row">
+                <div className="col-12">
+                    {isLoading ? (
+                        <LoadingSpinner />
+                    ) : (
+                        <>
+                            <MovieList movies={paginatedWatchedMovies} />
+                            <Pagination
+                                currentPage={currentPage}
+                                totalPages={totalPages}
+                                visibleRange={visibleRange}
+                                onPageChange={handlePageChange}
+                                onNextGroup={() => handleNextGroup(totalPages)}
+                                onPrevGroup={handlePrevGroup}
+                                itemsPerPage={itemsPerPage}
+                                totalItems={watchedMovies.length}
+                            />
+                        </>
+                    )}
+                </div>
+            </div>
         </div>
     );
 };

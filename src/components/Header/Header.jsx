@@ -11,7 +11,13 @@ const Header = () => {
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [message, setMessage] = useState('');
     const [isMobile, setIsMobile] = useState(false);
+    const [headerHeight, setHeaderHeight] = useState(80);
     const suggestionsRef = useRef(null);
+    const profileRef = useRef(null);
+    const mobileProfileRef = useRef(null);
+    const mobileMenuRef = useRef(null);
+    const hamburgerRef = useRef(null);
+    const headerRef = useRef(null);
     const navigate = useNavigate();
 
     // Mobil kontrol hook'u
@@ -32,6 +38,37 @@ const Header = () => {
         return () => window.removeEventListener('resize', checkIsMobile);
     }, []);
 
+    // Header yüksekliğini izle
+    useEffect(() => {
+        const updateHeaderHeight = () => {
+            if (headerRef.current) {
+                const height = headerRef.current.offsetHeight;
+                setHeaderHeight(height + 10); // 10px margin ekle
+            }
+        };
+
+        updateHeaderHeight();
+        
+        // Menü açılıp kapandığında yüksekliği güncelle
+        const timer = setTimeout(updateHeaderHeight, 100);
+        
+        return () => clearTimeout(timer);
+    }, [isMenuOpen]); // isMenuOpen değiştiğinde yeniden hesapla
+
+    // Mobile menü açıkken back button'ı gizle
+    useEffect(() => {
+        if (isMenuOpen) {
+            document.body.classList.add('mobile-menu-open');
+        } else {
+            document.body.classList.remove('mobile-menu-open');
+        }
+        
+        // Cleanup function
+        return () => {
+            document.body.classList.remove('mobile-menu-open');
+        };
+    }, [isMenuOpen]);
+
     const fetchSuggestions = async (query) => {
         if (query.trim().length === 0) {
             setSuggestions([]);
@@ -50,23 +87,16 @@ const Header = () => {
 
     const handleSearch = () => {
         if (searchQuery.trim()) {
+            setIsMenuOpen(false); // Mobile menüyü kapat
             navigate(`/search/${searchQuery}`);
             setSuggestions([]);
         }
     };
 
-    const handleLogout = () => {
-        const confirmLogout = window.confirm('Are you sure you want to log out?');
-        if (confirmLogout) {
-            localStorage.removeItem('token');
-            setIsLoggedIn(false);
-            setMessage('Logged out successfully');
-            setTimeout(() => setMessage(''), 3000);
-            navigate('/');
-        }
-    };
-
     const navigateProtected = (path) => {
+        // Mobile menüyü kapat
+        setIsMenuOpen(false);
+        
         if (!isLoggedIn) {
             setMessage('Please log in to access this page');
             navigate('/login');
@@ -78,6 +108,11 @@ const Header = () => {
         }
     };
 
+    const navigateAndCloseMenu = (path) => {
+        setIsMenuOpen(false);
+        navigate(path);
+    };
+
     const toggleMenu = () => {
         setIsMenuOpen((prev) => !prev);
     };
@@ -87,29 +122,62 @@ const Header = () => {
     };
 
     const handleSuggestionClick = (suggestion) => {
+        setIsMenuOpen(false); // Mobile menüyü kapat
         navigate(`/movie/${suggestion.id}`);
         setSearchQuery('');
         setSuggestions([]);
     };
 
     useEffect(() => {
-        const token = localStorage.getItem('token');
-        setIsLoggedIn(!!token);
+        const checkLoginStatus = () => {
+            const token = localStorage.getItem('token');
+            setIsLoggedIn(!!token);
+        };
+
+        // Initial check
+        checkLoginStatus();
+
+        // Listen for storage changes (when logout happens in another tab)
+        window.addEventListener('storage', checkLoginStatus);
 
         const handleClickOutside = (event) => {
-            if (
-                suggestionsRef.current &&
-                !suggestionsRef.current.contains(event.target)
-            ) {
-                setSuggestions([]);
+            // Suggestions için click outside - delayed check
+            setTimeout(() => {
+                if (
+                    suggestionsRef.current &&
+                    !suggestionsRef.current.contains(event.target)
+                ) {
+                    setSuggestions([]);
+                }
+            }, 100); // 100ms gecikme ile suggestion click'inin işlenmesini bekle
+            
+            // Mobile menü için click outside
+            if (isMenuOpen && mobileMenuRef.current && !mobileMenuRef.current.contains(event.target)) {
+                // Hamburger butonuna tıklanmadığından emin ol
+                if (hamburgerRef.current && !hamburgerRef.current.contains(event.target)) {
+                    setIsMenuOpen(false);
+                }
+            }
+            
+            // Profile dropdown için click outside - sadece dropdown container dışında tıklanırsa kapat
+            if (isProfileOpen) {
+                const isDesktopProfile = profileRef.current && profileRef.current.contains(event.target);
+                const isMobileProfile = mobileProfileRef.current && mobileProfileRef.current.contains(event.target);
+                
+                // Eğer dropdown container'ın dışında tıklanırsa kapat
+                if (!isDesktopProfile && !isMobileProfile) {
+                    setIsProfileOpen(false);
+                }
             }
         };
 
         document.addEventListener('mousedown', handleClickOutside);
+        
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
+            window.removeEventListener('storage', checkLoginStatus);
         };
-    }, []);
+    }, [isProfileOpen, isMenuOpen]); // isMenuOpen'ı da dependency olarak ekledik
 
     useEffect(() => {
         const showWelcome = localStorage.getItem('showWelcomeMessage');
@@ -123,11 +191,11 @@ const Header = () => {
     }, []);
 
     return (
-        <header className="header bg-dark">
+        <header className="header bg-dark" ref={headerRef}>
             <nav className="navbar navbar-expand-lg navbar-dark w-100 p-0">
                 <div className="container-fluid px-3 py-2">
                     {/* Sol: Logo ve Title */}
-                    <div className="navbar-brand d-flex align-items-center me-3" onClick={() => navigate('/')}>
+                    <div className="navbar-brand d-flex align-items-center me-3" onClick={() => navigateAndCloseMenu('/')}>
                         <img src="/images/logo.png" alt="Logo" className="logo me-2" />
                         <span className="header-title text-white fw-bold d-none d-lg-inline">Movie Fortune</span>
                         <span className="header-title text-white fw-bold d-lg-none">MF</span>
@@ -153,7 +221,10 @@ const Header = () => {
                                         <li
                                             key={suggestion.id}
                                             className="suggestion-item"
-                                            onClick={() => handleSuggestionClick(suggestion)}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleSuggestionClick(suggestion);
+                                            }}
                                         >
                                             {suggestion.title}
                                         </li>
@@ -166,10 +237,10 @@ const Header = () => {
                     {/* Sağ: Desktop Navigasyon */}
                     <div className="d-none d-lg-flex align-items-center gap-2">
                         <div className="divider"></div>
-                        <button className="btn icon-button d-flex align-items-center" onClick={() => navigate('/')}>
+                        <button className="btn icon-button d-flex align-items-center" onClick={() => navigateAndCloseMenu('/')}>
                             <FaHome className="me-1" /> Home
                         </button>
-                        <button className="btn icon-button d-flex align-items-center" onClick={() => navigate('/popular')}>
+                        <button className="btn icon-button d-flex align-items-center" onClick={() => navigateAndCloseMenu('/popular')}>
                             <FaStar className="me-1" /> Popular
                         </button>
                         <div className="divider"></div>
@@ -188,7 +259,7 @@ const Header = () => {
                         <div className="divider"></div>
                         
                         {/* Desktop Profile */}
-                        <div className="profile-container position-relative">
+                        <div className="profile-container position-relative" ref={profileRef}>
                             <img
                                 src="/images/profilePicture.png"
                                 alt="Profile"
@@ -197,24 +268,30 @@ const Header = () => {
                             />
                             {isProfileOpen && (
                                 <div className="dropdown-menu show position-absolute">
-                                    <button className="dropdown-item" onClick={() => navigateProtected('/profile')}>
+                                    <button 
+                                        className="dropdown-item" 
+                                        onClick={() => {
+                                            console.log('My Profile clicked');
+                                            navigateProtected('/profile');
+                                            setIsProfileOpen(false);
+                                        }}
+                                    >
                                         <FaUser className="me-2" /> My Profile
                                     </button>
-                                    {isLoggedIn ? (
-                                        <button className="dropdown-item" onClick={handleLogout}>
-                                            <FaSignInAlt className="me-2" /> Log Out
-                                        </button>
-                                    ) : (
-                                        <button
-                                            className="dropdown-item"
-                                            onClick={() => {
-                                                localStorage.setItem('showWelcomeMessage', 'true');
-                                                navigate('/login');
-                                            }}
-                                        >
-                                            <FaSignInAlt className="me-2" /> Log In
-                                        </button>
-                                    )}
+                                    <button 
+                                        className="dropdown-item text-danger" 
+                                        onClick={() => {
+                                            console.log(isLoggedIn ? 'Logout clicked' : 'Login clicked');
+                                            if (isLoggedIn) {
+                                                localStorage.removeItem('token');
+                                                setIsLoggedIn(false);
+                                            }
+                                            navigate('/login');
+                                            setIsProfileOpen(false);
+                                        }}
+                                    >
+                                        <FaSignInAlt className="me-2" /> {isLoggedIn ? 'Log Out' : 'Log In'}
+                                    </button>
                                 </div>
                             )}
                         </div>
@@ -223,7 +300,7 @@ const Header = () => {
                     {/* Mobile: Profile ve Hamburger */}
                     <div className="d-lg-none d-flex align-items-center gap-2">
                         {/* Mobile Profile */}
-                        <div className="profile-container position-relative">
+                        <div className="profile-container position-relative" ref={mobileProfileRef}>
                             <img
                                 src="/images/profilePicture.png"
                                 alt="Profile"
@@ -232,24 +309,30 @@ const Header = () => {
                             />
                             {isProfileOpen && (
                                 <div className="dropdown-menu show position-absolute">
-                                    <button className="dropdown-item" onClick={() => navigateProtected('/profile')}>
+                                    <button 
+                                        className="dropdown-item" 
+                                        onClick={() => {
+                                            console.log('Mobile Profile clicked');
+                                            navigateProtected('/profile');
+                                            setIsProfileOpen(false);
+                                        }}
+                                    >
                                         <FaUser className="me-2" /> My Profile
                                     </button>
-                                    {isLoggedIn ? (
-                                        <button className="dropdown-item" onClick={handleLogout}>
-                                            <FaSignInAlt className="me-2" /> Log Out
-                                        </button>
-                                    ) : (
-                                        <button
-                                            className="dropdown-item"
-                                            onClick={() => {
-                                                localStorage.setItem('showWelcomeMessage', 'true');
-                                                navigate('/login');
-                                            }}
-                                        >
-                                            <FaSignInAlt className="me-2" /> Log In
-                                        </button>
-                                    )}
+                                    <button 
+                                        className="dropdown-item text-danger" 
+                                        onClick={() => {
+                                            console.log(isLoggedIn ? 'Mobile Logout clicked' : 'Mobile Login clicked');
+                                            if (isLoggedIn) {
+                                                localStorage.removeItem('token');
+                                                setIsLoggedIn(false);
+                                            }
+                                            navigate('/login');
+                                            setIsProfileOpen(false);
+                                        }}
+                                    >
+                                        <FaSignInAlt className="me-2" /> {isLoggedIn ? 'Log Out' : 'Log In'}
+                                    </button>
                                 </div>
                             )}
                         </div>
@@ -259,6 +342,7 @@ const Header = () => {
                             className="navbar-toggler border-0" 
                             type="button" 
                             onClick={toggleMenu}
+                            ref={hamburgerRef}
                             aria-label="Toggle navigation"
                         >
                             <span className="navbar-toggler-icon"></span>
@@ -267,7 +351,7 @@ const Header = () => {
                 </div>
 
                 {/* Mobile Collapsible Menu - Sadece Mobile */}
-                <div className={`mobile-only-collapse d-lg-none ${isMenuOpen ? 'mobile-show' : 'mobile-hide'}`}>
+                <div className={`mobile-only-collapse d-lg-none ${isMenuOpen ? 'mobile-show' : 'mobile-hide'}`} ref={mobileMenuRef}>
                     <div className="container-fluid px-3 py-2">
                         {/* Mobile Arama */}
                         <div className="mb-3" ref={suggestionsRef}>
@@ -288,7 +372,10 @@ const Header = () => {
                                         <li
                                             key={suggestion.id}
                                             className="suggestion-item"
-                                            onClick={() => handleSuggestionClick(suggestion)}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleSuggestionClick(suggestion);
+                                            }}
                                         >
                                             {suggestion.title}
                                         </li>
@@ -298,31 +385,31 @@ const Header = () => {
                         </div>
 
                         {/* Mobile Navigation Grid */}
-                        <div className="row g-2">
-                            <div className="col-6">
-                                <button className="btn icon-button w-100 d-flex flex-column align-items-center py-3" onClick={() => navigate('/')}>
+                        <div className="row g-1">
+                            <div className="col-3">
+                                <button className="btn icon-button w-100 d-flex flex-column align-items-center py-2" onClick={() => navigateAndCloseMenu('/')}>
                                     <FaHome className="mb-1" />
                                     <small>Home</small>
                                 </button>
                             </div>
-                            <div className="col-6">
-                                <button className="btn icon-button w-100 d-flex flex-column align-items-center py-3" onClick={() => navigate('/popular')}>
+                            <div className="col-3">
+                                <button className="btn icon-button w-100 d-flex flex-column align-items-center py-2" onClick={() => navigateAndCloseMenu('/popular')}>
                                     <FaStar className="mb-1" />
                                     <small>Popular</small>
                                 </button>
                             </div>
-                            <div className="col-6">
+                            <div className="col-3">
                                 <button
-                                    className="btn icon-button w-100 d-flex flex-column align-items-center py-3"
+                                    className="btn icon-button w-100 d-flex flex-column align-items-center py-2"
                                     onClick={() => navigateProtected('/favorites')}
                                 >
                                     <FaHeart className="mb-1" />
                                     <small>Favorites</small>
                                 </button>
                             </div>
-                            <div className="col-6">
+                            <div className="col-3">
                                 <button
-                                    className="btn icon-button w-100 d-flex flex-column align-items-center py-3"
+                                    className="btn icon-button w-100 d-flex flex-column align-items-center py-2"
                                     onClick={() => navigateProtected('/watchedmovies')}
                                 >
                                     <FaBookmark className="mb-1" />
@@ -334,7 +421,18 @@ const Header = () => {
                 </div>
             </nav>
 
-            {message && <div className="welcome-box alert alert-warning position-fixed">{message}</div>}
+            {message && (
+                <div 
+                    className="welcome-box alert alert-warning position-fixed"
+                    style={{
+                        top: `${headerHeight}px`,
+                        right: '10px',
+                        zIndex: 1000
+                    }}
+                >
+                    {message}
+                </div>
+            )}
         </header>
     );
 };

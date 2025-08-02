@@ -3,6 +3,14 @@
     padding: 20px;
 }
 
+/* Section Title */
+.section-title {
+    margin-top: 60px; /* Üstten boşluk */
+    font-size: 2rem; /* Başlık boyutu */
+    text-align: center; /* Ortalanmış metin */
+    color: #ffd700; /* Altın sarısı yazı */
+}
+
 .movie-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
