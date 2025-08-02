@@ -126,6 +126,11 @@
     align-items: center;
     width: 100%;
     margin-bottom: 20px;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
 }
 
 /* Mobile responsive */
@@ -150,6 +155,11 @@
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
 }
 
 .movie-poster img {
@@ -159,6 +169,12 @@
     height: auto;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     transition: transform 0.3s ease;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    pointer-events: auto;
 }
 
 /* Mobile responsive */
@@ -350,6 +366,79 @@
     }
 }
 
+/* Movie Info Grid Layout */
+.movie-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.movie-info-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.movie-info-column p {
+    margin: 5px 0;
+}
+
+/* Mobile responsive - tek sütun */
+@media (max-width: 768px) {
+    .movie-info-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-bottom: 10px;
+    }
+    
+    .movie-info-column p {
+        margin: 8px 0;
+    }
+    
+    .movie-cast h3 {
+        color: #ffd700;
+        text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    /* similar-movies-title artık inline style kullanıyor */
+}
+
+/* Tablet responsive - grid korunur ama gap azalır */
+@media (min-width: 769px) and (max-width: 991px) {
+    .movie-info-grid {
+        gap: 15px;
+    }
+}
+
+/* Watch Providers Simple Inline Style */
+.provider-logo-inline {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin: 0 10px 0 15px;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.provider-logo-inline:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+/* Mobile responsive */
+@media (max-width: 576px) {
+    .provider-logo-inline {
+        width: 36px;
+        height: 36px;
+        margin: 0 8px 0 12px;
+    }
+}
+
 .genres-buttons {
     display: flex;
     justify-content: center;
@@ -415,6 +504,11 @@
     width: 100%;
     position: relative;
     z-index: 1;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
 }
 
 /* Mobile responsive */
@@ -424,24 +518,7 @@
     }
 }
 
-.movie-cast h3 {
-    color: #ffd700;
-    margin-bottom: 20px;
-    font-size: 1.5rem;
-    text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-/* Mobile responsive */
-@media (max-width: 576px) {
-    .movie-cast h3 {
-        font-size: 1.3rem;
-        margin-bottom: 15px;
-    }
-}
-
+/* Cast list styles */
 .cast-list {
     display: flex;
     justify-content: center;
@@ -451,6 +528,11 @@
     padding: 10px 0;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 215, 0, 0.5) transparent;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
 }
 
 .cast-list::-webkit-scrollbar {
@@ -476,9 +558,9 @@
     .cast-list {
         gap: 8px;
         padding: 8px 0;
-        flex-wrap: wrap;
-        overflow-x: visible;
-        justify-content: center;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        justify-items: center;
         max-height: none;
     }
     
@@ -494,6 +576,18 @@
         overflow-x: visible;
         justify-content: center;
     }
+    
+    .movie-cast h3 {
+        color: #ffd700;
+        text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 1.4rem;
+        margin-bottom: 18px;
+    }
+    
+    /* similar-movies-title artık inline style kullanıyor */
 }
 
 .cast-item {
@@ -509,6 +603,11 @@
     border-radius: 8px;
     padding: 8px;
     border: 1px solid rgba(255, 215, 0, 0.2);
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
 }
 
 .cast-item:hover {
@@ -524,8 +623,13 @@
         margin-bottom: 10px;
         min-width: 65px;
         max-width: 80px;
+        width: 100%;
         padding: 5px;
-        margin: 5px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
     }
 }
 
@@ -634,3 +738,7 @@
     color: #ccc;
     font-family: 'Raleway', sans-serif;
 }
+
+/* Similar Movies artık movie-cast class'ını kullanıyor - ayrı CSS gerekli değil */
+
+/* Tüm CSS temizlendi - artık Bootstrap + inline styles kullanıyoruz */

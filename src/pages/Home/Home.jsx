@@ -41,37 +41,96 @@ const Home = () => {
         navigate('/popular'); // '/popular' rotasına yönlendir
     };
 
+    // Kullanıcının izlediği film ID'lerini getiren fonksiyon
+    const getWatchedMovieIds = async () => {
+        const token = localStorage.getItem('token');
+        if (!token) return []; // Giriş yapmamışsa boş array döner
+
+        try {
+            const response = await fetch('http://localhost:5001/api/watched', {
+                method: 'GET',
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                return data.watchedIds || []; // İzlenen film ID'lerini döner
+            }
+        } catch (error) {
+            console.error('Error fetching watched movies:', error);
+        }
+        return []; // Hata durumunda boş array
+    };
+
     // Rastgele bir film seçip o filme yönlendiren fonksiyon
     const handleRandomMovie = async () => {
         try {
-            // 1 ile 500 arasında rastgele bir sayfa numarası seç
-            const randomPage = Math.floor(Math.random() * 500) + 1;
+            const maxRetries = 3; // Boş sonuç gelirse kaç kez deneyeceği
+            
+            // Kullanıcının izlediği film ID'lerini al
+            const watchedMovieIds = await getWatchedMovieIds();
+            
+            // Hariç tutulacak türler (genişletilmiş liste)
+            const excludedGenres = [
+                16,    // Animation (Animasyon)
+                10402, // Music (Müzik)
+                99,    // Documentary (Belgesel)
+                10770, // TV Movie (TV Filmi)
+                10751  // Family (Çocuk/Aile)
+            ];
+            
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                // 1 ile 50 arasında rastgele bir sayfa numarası seç (daha kaliteli filmler için)
+                const randomPage = Math.floor(Math.random() * 50) + 1;
 
-            // TMDb API'sinden rastgele bir sayfadaki filmleri getir
-            const response = await fetch(
-                `https://api.themoviedb.org/3/discover/movie?api_key=d5b9d9c2863ac60e28150549e4ef3a13&sort_by=popularity.desc&vote_average.gte=7&primary_release_date.gte=1990-01-01&vote_count.gte=100&page=${randomPage}`
-            );
-            const data = await response.json();
+                // TMDb API'sinden geliştirilmiş filtrelerle filmleri getir
+                const response = await fetch(
+                    `https://api.themoviedb.org/3/discover/movie?api_key=d5b9d9c2863ac60e28150549e4ef3a13` +
+                    `&sort_by=popularity.desc` +
+                    `&vote_average.gte=6.5&vote_average.lte=9.0` + // Daha esnek puan aralığı
+                    `&vote_count.gte=1000` + // Daha yüksek oy sayısı
+                    `&primary_release_date.gte=1985-01-01&primary_release_date.lte=2024-12-31` +
+                    `&with_runtime.gte=80&with_runtime.lte=180` + // Süre filtresi (80-180 dk)
+                    `&without_genres=${excludedGenres.join(',')}` + // Hariç tutulan türler
+                    `&page=${randomPage}`
+                );
+                const data = await response.json();
 
-            // Belirtilen kriterlere göre filmleri filtrele
-            const filteredMovies = data.results.filter(
-                movie =>
-                    movie.vote_average >= 7 && // IMDb puanı en az 7
-                    new Date(movie.release_date).getFullYear() >= 1990 && // 1990'dan sonra çıkmış
-                    movie.vote_count >= 100 && // En az 100 oy almış
-                    !movie.genre_ids.some(genre => [16, 10402].includes(genre)) // Animasyon ve Müzik türleri hariç
-            );
+                // Belirtilen kriterlere göre filmleri daha detaylı filtrele
+                const filteredMovies = data.results.filter(movie => {
+                    const releaseYear = new Date(movie.release_date).getFullYear();
+                    return (
+                        movie.vote_average >= 6.5 && // Esnek puan
+                        movie.vote_average <= 9.0 &&
+                        movie.vote_count >= 1000 && // Yüksek oy sayısı
+                        releaseYear >= 1985 &&
+                        releaseYear <= 2024 &&
+                        movie.overview && movie.overview.length > 50 && // Açıklaması olan filmler
+                        movie.poster_path && // Posteri olan filmler
+                        movie.release_date && !isNaN(Date.parse(movie.release_date)) && // Geçerli tarih
+                        !movie.genre_ids.some(genre => excludedGenres.includes(genre)) && // Hariç tutulan türler
+                        !watchedMovieIds.includes(movie.id) // İzlenen filmler hariç
+                    );
+                });
 
-            // Filtrelenen filmlerden rastgele birini seç
-            const randomMovie = filteredMovies[Math.floor(Math.random() * filteredMovies.length)];
-
-            if (randomMovie) {
-                navigate(`/movie/${randomMovie.id}`); // Seçilen filme yönlendir
-            } else {
-                console.error('No movies found matching the criteria.'); // Uygun film bulunamazsa hata
+                // Uygun film bulunduğunda döngüden çık
+                if (filteredMovies.length > 0) {
+                    const randomMovie = filteredMovies[Math.floor(Math.random() * filteredMovies.length)];
+                    navigate(`/movie/${randomMovie.id}`);
+                    return;
+                }
             }
+            
+            // Hiçbir denemede uygun film bulunamazsa popüler filmlere yönlendir
+            console.warn('Uygun rastgele film bulunamadı (izlenmemiş), popüler filmlere yönlendiriliyor');
+            navigate('/popular');
+            
         } catch (error) {
-            console.error('Error fetching random movie:', error); // API çağrısı sırasında hata
+            console.error('Error fetching random movie:', error);
+            // Hata durumunda popüler filmlere yönlendir
+            navigate('/popular');
         }
     };
 
