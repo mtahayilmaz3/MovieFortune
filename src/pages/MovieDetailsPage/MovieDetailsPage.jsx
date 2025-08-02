@@ -8,15 +8,14 @@ import WatchedButton from "../../components/WatchedButton/WatchedButton"; // İz
 import MovieList from "../../components/MovieList/MovieList"; // Film listesi bileşeni
 
 const MovieDetailsPage = () => {
-  const { id } = useParams(); // URL'den film ID'sini alır
-  const navigate = useNavigate(); // Sayfa yönlendirme için hook
-  const [movie, setMovie] = useState(null); // Film detaylarını saklamak için state
-  const [error, setError] = useState(null); // Hata mesajını saklamak için state
-  const [isWatched, setIsWatched] = useState(false); // İzlenme durumunu saklamak için state
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [movie, setMovie] = useState(null);
+  const [error, setError] = useState(null);
+  const [isWatched, setIsWatched] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
 
   useEffect(() => {
-    // Film detaylarını ve izlenme durumunu getiren fonksiyon
     const fetchMovieDetails = async () => {
       try {
         const response = await fetch(
@@ -26,9 +25,8 @@ const MovieDetailsPage = () => {
           throw new Error(`Error fetching movie details: ${response.status}`);
         }
         const data = await response.json();
-        setMovie(data); // Film detaylarını state'e aktar
+        setMovie(data);
 
-        // Preload background images for better performance
         if (data.backdrop_path) {
           const baseUrl = "https://image.tmdb.org/t/p/";
           const imagesToPreload = [
@@ -36,7 +34,6 @@ const MovieDetailsPage = () => {
             `${baseUrl}w1280${data.backdrop_path}`,
             `${baseUrl}original${data.backdrop_path}`,
           ];
-
           imagesToPreload.forEach((imageUrl) => {
             const img = new Image();
             img.src = imageUrl;
@@ -48,7 +45,6 @@ const MovieDetailsPage = () => {
       }
     };
 
-    // favori durumunu backend'den getiren fonksiyon
     const fetchFavoriteStatus = async () => {
       try {
         const token = localStorage.getItem("token");
@@ -56,38 +52,30 @@ const MovieDetailsPage = () => {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await response.json();
-
-        setIsFavorite(data.includes(Number(id))); // id numaraysa
+        setIsFavorite(data.includes(Number(id)));
       } catch (error) {
         console.error("Error fetching favorite status:", error);
       }
     };
 
-    useEffect(() => {
-      fetchMovieDetails();
-      fetchWatchedStatus();
-      fetchFavoriteStatus(); // ✅ favori durumu da yüklensin
-    }, [id]);
-
-    // İzlenme durumunu backend'den getiren fonksiyon
     const fetchWatchedStatus = async () => {
       try {
-        const token = localStorage.getItem("token"); // Token kontrolü
-        const response = await fetch("http:///apiwatched", {
+        const token = localStorage.getItem("token");
+        const response = await fetch("/api/watched", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await response.json();
-
-        // Film izlenmiş mi kontrol et
         setIsWatched(data.watchedIds?.includes(parseInt(id)));
       } catch (error) {
         console.error("Error fetching watched status:", error);
       }
     };
 
-    fetchMovieDetails(); // Film detaylarını getir
-    fetchWatchedStatus(); // İzlenme durumunu getir
-  }, [id]); // ID değiştiğinde yeniden çalışır
+    // 🔥 DOĞRU YER: Burada çağır hepsini
+    fetchMovieDetails();
+    fetchFavoriteStatus();
+    fetchWatchedStatus();
+  }, [id]);
 
   // Hata durumu varsa hata mesajını göster
   if (error) {
