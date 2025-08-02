@@ -14,7 +14,7 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
                 },
                 body: JSON.stringify({
-                    movie_id: movie.id,
+                    movieId: movie.id,
                     title: movie.title,
                     release_year: movie.release_date ? movie.release_date.split('-')[0] : null,
                     rating_average: movie.vote_average || null,

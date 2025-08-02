@@ -40,8 +40,9 @@ const WatchedMovies = () => {
 
             const data = await response.json();
             if (response.ok) {
-                // Her `movie_id` için TMDb API'den detayları çekiyoruz
-                const movieDetailsPromises = data.watchedIds.map((movieId) =>
+                // API sadece id dizisi döndürüyor, bu yüzden doğrudan map'leyeceğiz
+                const movieIds = Array.isArray(data) ? data : (data.watchedIds || []);
+                const movieDetailsPromises = movieIds.map((movieId) =>
                     fetch(
                         `https://api.themoviedb.org/3/movie/${movieId}?api_key=d5b9d9c2863ac60e28150549e4ef3a13`
                     ).then((res) => res.json())

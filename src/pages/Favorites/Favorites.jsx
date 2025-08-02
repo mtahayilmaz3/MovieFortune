@@ -8,7 +8,8 @@ import usePagination from '../../hooks/usePagination';
 import './Favorites.css';
 
 const Favorites = () => {
-    const [favorites, setFavorites] = useState([]);
+    const [favoriteIds, setFavoriteIds] = useState([]);
+    const [favoriteMovies, setFavoriteMovies] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const itemsPerPage = 20;
 
@@ -20,7 +21,7 @@ const Favorites = () => {
         handlePrevGroup
     } = usePagination(1, { start: 1, end: 5 });
 
-    // Favori filmleri API'den çeken fonksiyon
+    // Favori film id'lerini ve detaylarını çeken fonksiyon
     const fetchFavorites = async () => {
         setIsLoading(true);
         const token = localStorage.getItem('token');
@@ -41,7 +42,19 @@ const Favorites = () => {
 
             const data = await response.json();
             if (response.ok) {
-                setFavorites(data); // backend direkt movieId arrayi döndüğü için
+                setFavoriteIds(data);
+                // Her id için TMDB'den film detaylarını çek
+                const apiKey = 'd5b9d9c2863ac60e28150549e4ef3a13';
+                const moviePromises = data.map(async (id) => {
+                    const res = await fetch(`https://api.themoviedb.org/3/movie/${id}?api_key=${apiKey}&language=en-US`);
+                    if (res.ok) {
+                        return await res.json();
+                    } else {
+                        return null;
+                    }
+                });
+                const movies = await Promise.all(moviePromises);
+                setFavoriteMovies(movies.filter(Boolean));
             } else {
                 alert(data.error || 'Failed to fetch favorites.');
             }
@@ -72,9 +85,8 @@ const Favorites = () => {
             });
 
             if (response.ok) {
-                setFavorites((prevFavorites) =>
-                    prevFavorites.filter((id) => id !== movieId)
-                );
+                setFavoriteIds((prevFavorites) => prevFavorites.filter((id) => id !== movieId));
+                setFavoriteMovies((prevMovies) => prevMovies.filter((movie) => movie.id !== movieId));
             } else {
                 const data = await response.json();
                 alert(data.error || 'Failed to remove from favorites.');
@@ -89,9 +101,9 @@ const Favorites = () => {
         fetchFavorites();
     }, []);
 
-    const totalPages = Math.ceil(favorites.length / itemsPerPage);
+    const totalPages = Math.ceil(favoriteMovies.length / itemsPerPage);
 
-    const paginatedFavorites = favorites.slice(
+    const paginatedFavorites = favoriteMovies.slice(
         (currentPage - 1) * itemsPerPage,
         currentPage * itemsPerPage
     );
@@ -117,7 +129,7 @@ const Favorites = () => {
                             <MovieList
                                 movies={paginatedFavorites}
                                 onRemove={handleRemoveFromFavorites}
-                                favorites={favorites}
+                                favorites={favoriteIds}
                             />
                             <Pagination
                                 currentPage={currentPage}
@@ -127,7 +139,7 @@ const Favorites = () => {
                                 onNextGroup={() => handleNextGroup(totalPages)}
                                 onPrevGroup={handlePrevGroup}
                                 itemsPerPage={itemsPerPage}
-                                totalItems={favorites.length}
+                                totalItems={favoriteMovies.length}
                             />
                         </>
                     )}
