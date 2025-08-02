@@ -12,16 +12,16 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
             const fetchFavoriteStatus = async () => {
                 try {
                     const token = localStorage.getItem('token');
-                    const response = await fetch('/api/favorites/ids', {
+                    const response = await fetch('/api/favorites', {
                         headers: { Authorization: `Bearer ${token}` },
                     });
                     const data = await response.json();
-                    setIsFavorite(data.favoriteIds?.includes(movie.id || movie.movie_id));
+                    // API doğrudan id dizisi döndürüyor
+                    setIsFavorite(Array.isArray(data) && data.includes(movie.id || movie.movie_id));
                 } catch (error) {
                     console.error('Error fetching favorite status:', error);
                 }
             };
-
             fetchFavoriteStatus();
         }
     }, [isLoggedIn, movie.id, movie.movie_id]);
