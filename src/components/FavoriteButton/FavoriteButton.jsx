@@ -35,7 +35,7 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
                 },
                 body: JSON.stringify({
-                    movie_id: movie.id,
+                    movieId: movie.id,
                     title: movie.title,
                     release_year: movie.release_date.split('-')[0],
                     rating_average: movie.vote_average,
@@ -66,7 +66,7 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
                 },
-                body: JSON.stringify({ movie_id: movie.id }),
+                body: JSON.stringify({ movieId: movie.id }),
             });
 
             if (response.ok) {
