@@ -23,7 +23,6 @@ const Header = () => {
     useEffect(() => {
         const checkIsMobile = () => {
             const mobile = window.innerWidth <= 991;
-            setIsMobile(mobile);
             // Desktop'a geçildiğinde menüleri kapat
             if (!mobile) {
                 setIsMenuOpen(false);
