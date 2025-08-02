@@ -4,28 +4,10 @@ import WatchedButton from '.././WatchedButton/WatchedButton'; // WatchedButton k
 import FavoriteButton from '.././FavoriteButton/FavoriteButton'; // FavoriteButton komponenti içe aktarıldı
 
 const MovieList = ({ movies, onRemove, watchedMovieIds: watchedMovieIdsProp, favoriteMovieIds: favoriteMovieIdsProp, onFavoritesChange }) => {
-    const [favoriteMovieIds, setFavoriteMovieIds] = useState([]);
+    // Favoriler sadece prop ile kontrol edilecek, local state kaldırıldı
     const [watchedMovieIds, setWatchedMovieIds] = useState([]);
 
-    useEffect(() => {
-        if (favoriteMovieIdsProp) {
-            setFavoriteMovieIds(favoriteMovieIdsProp);
-        } else {
-            const fetchFavoriteIds = async () => {
-                try {
-                    const token = localStorage.getItem('token');
-                    const response = await fetch('/api/favorites', {
-                        headers: { Authorization: `Bearer ${token}` },
-                    });
-                    const data = await response.json();
-                    setFavoriteMovieIds(Array.isArray(data) ? data : []);
-                } catch (error) {
-                    console.error('Error fetching favorite IDs:', error);
-                }
-            };
-            fetchFavoriteIds();
-        }
-    }, [favoriteMovieIdsProp]);
+    // Artık favoriteMovieIds sadece prop ile kontrol ediliyor
 
     // watchedMovieIds prop'u varsa onu kullan
     useEffect(() => {
