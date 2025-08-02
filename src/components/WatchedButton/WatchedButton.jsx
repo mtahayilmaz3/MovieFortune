@@ -22,7 +22,9 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
             });
 
             if (response.ok) {
-                onToggleWatched(movie.id, !isWatched); // Notify parent component
+                if (onToggleWatched) {
+                    onToggleWatched(movie.id, !isWatched);
+                }
             } else {
                 console.error('Failed to update watched status.');
             }

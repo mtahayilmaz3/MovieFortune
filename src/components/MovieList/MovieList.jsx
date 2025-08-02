@@ -3,18 +3,69 @@ import './MovieList.css';
 import WatchedButton from '.././WatchedButton/WatchedButton'; // WatchedButton komponenti içe aktarıldı
 import FavoriteButton from '.././FavoriteButton/FavoriteButton'; // FavoriteButton komponenti içe aktarıldı
 
-const MovieList = ({ movies, onRemove, watchedMovieIds: watchedMovieIdsProp, favoriteMovieIds: favoriteMovieIdsProp, onFavoritesChange }) => {
-    // Favoriler sadece prop ile kontrol edilecek, local state kaldırıldı
+
+const MovieList = ({ movies, onRemove }) => {
+    const [favoriteMovieIds, setFavoriteMovieIds] = useState([]);
     const [watchedMovieIds, setWatchedMovieIds] = useState([]);
 
-    // Artık favoriteMovieIds sadece prop ile kontrol ediliyor
-
-    // watchedMovieIds prop'u varsa onu kullan
-    useEffect(() => {
-        if (watchedMovieIdsProp) {
-            setWatchedMovieIds(watchedMovieIdsProp);
+    // Favori id'lerini backend'den çek
+    const fetchFavorites = async () => {
+        const token = localStorage.getItem('token');
+        if (!token) return;
+        try {
+            const response = await fetch('/api/favorites', {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            const data = await response.json();
+            if (response.ok) setFavoriteMovieIds(data);
+        } catch (error) {
+            console.error('Error fetching favorites:', error);
         }
-    }, [watchedMovieIdsProp]);
+    };
+
+    // İzlenen id'leri backend'den çek
+    const fetchWatched = async () => {
+        const token = localStorage.getItem('token');
+        if (!token) return;
+        try {
+            const response = await fetch('/api/watched', {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            const data = await response.json();
+            if (response.ok) setWatchedMovieIds(data);
+        } catch (error) {
+            console.error('Error fetching watched:', error);
+        }
+    };
+
+    // Favori ekleme/çıkarma sonrası id listesini güncelleyen fonksiyon
+    const handleFavoritesChange = async (movieId, newIsFavorite) => {
+        setFavoriteMovieIds((prev) => {
+            if (newIsFavorite) {
+                return [...prev, movieId];
+            } else {
+                return prev.filter((id) => id !== movieId);
+            }
+        });
+        fetchFavorites();
+    };
+
+    // İzlenen ekleme/çıkarma sonrası id listesini güncelleyen fonksiyon
+    const handleWatchedChange = async (movieId, newIsWatched) => {
+        setWatchedMovieIds((prev) => {
+            if (newIsWatched) {
+                return [...prev, movieId];
+            } else {
+                return prev.filter((id) => id !== movieId);
+            }
+        });
+        fetchWatched();
+    };
+
+    useEffect(() => {
+        fetchFavorites();
+        fetchWatched();
+    }, []);
 
     const listClass = movies.length < 4 ? 'few-results' : '';
 
@@ -41,20 +92,14 @@ const MovieList = ({ movies, onRemove, watchedMovieIds: watchedMovieIdsProp, fav
                             </a>
                             <FavoriteButton
                                 movie={movie}
-                                isFavorite={favoriteMovieIdsProp && favoriteMovieIdsProp.some(id => String(id) === String(movie.id || movie.movie_id))}
-                                onFavoritesChange={onFavoritesChange}
+                                isFavorite={favoriteMovieIds && favoriteMovieIds.some(id => String(id) === String(movie.id || movie.movie_id))}
+                                onFavoritesChange={handleFavoritesChange}
                                 position="default"
                             />
                             <WatchedButton
                                 movie={movie}
-                                isWatched={watchedMovieIds.includes(movie.id || movie.movie_id)}
-                                onToggleWatched={(movieId, newIsWatched) => {
-                                    setWatchedMovieIds((prevIds) =>
-                                        newIsWatched
-                                            ? [...prevIds, movieId]
-                                            : prevIds.filter((id) => id !== movieId)
-                                    );
-                                }}
+                                isWatched={watchedMovieIds && watchedMovieIds.includes(movie.id || movie.movie_id)}
+                                onToggleWatched={handleWatchedChange}
                                 position="bottom-left"
                             />
                         </div>
