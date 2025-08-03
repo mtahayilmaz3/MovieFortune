@@ -2,20 +2,15 @@
 .hero {
     position: relative;
     width: 100%;
-    height: 91.5vh; /* Sayfanın büyük kısmını kaplar */
-    background-image: url('/public/images/background.jpg'); /* Arka plan resmi */
-    background-size: cover; /* Görselin tamamını kaplar */
-    background-position: top; /* Görselin yukarı hizalanması */
-    background-repeat: no-repeat; /* Tekrar etmeyen arka plan */
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    align-items: center; /* Yatay ortalama */
-    justify-content: center; /* Dikey ortalama */
-    color: white; /* Beyaz yazı */
-    text-align: center; /* Ortalanmış metin */
-    overflow: hidden; /* Taşan içerikleri gizler */
-    max-width: 100vw; /* Ekran genişliğini aşmasın */
-    max-height: 100vh; /* Ekran yüksekliğini aşmasın */
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    max-width: 100vw;
 }
 
 /* Bootstrap override - Tüm elementleri şeffaf yap */
@@ -391,7 +386,7 @@
 /* Mobile için temel düzenlemeler */
 @media (max-width: 770px) {
     .hero {
-        height: 100vh;
+        min-height: 100dvh;
         padding: 1rem 0.5rem !important;
         display: flex !important;
         flex-direction: column !important;

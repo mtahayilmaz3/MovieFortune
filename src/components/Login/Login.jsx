@@ -32,7 +32,7 @@ const Login = () => {
     };
 
     return (
-        <div className="hero">
+        <div className="app-bg-common hero" style={{ minHeight: '100dvh' }}>
             <BackButton />
             
             <div className="form-container">

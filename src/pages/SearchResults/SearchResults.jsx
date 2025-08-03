@@ -53,7 +53,7 @@ const SearchResults = () => {
     }, [fetchMovies]);
 
     return (
-        <div className="search-results">
+        <div className="app-bg-common search-results">
             <BackButton />
             <h3 className="section-title">Search Results for "{query}"</h3>
             {isLoading ? (

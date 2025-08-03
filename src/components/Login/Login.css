@@ -2,12 +2,7 @@
 .hero {
     position: relative;
     width: 100%;
-    min-height: 100vh;
-    background-image: url('/public/images/background.jpg'); /* Ana sayfadaki gibi */
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed; /* Scroll yaparken sabit kalması için */
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;

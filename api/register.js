@@ -43,16 +43,17 @@ module.exports = async function handler(req, res) {
   try {
     await connectMongoDB();
 
-    const { username, email, password } = req.body;
 
-    if (!username || !email || !password) {
+    const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
       return res.status(400).json({ error: 'All fields are required' });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const newUser = new User({
-      username,
+      username: name,
       email,
       password: hashedPassword,
     });
