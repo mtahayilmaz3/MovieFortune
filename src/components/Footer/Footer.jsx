@@ -1,10 +1,31 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {FaTwitter, FaInstagram, FaFacebookF} from 'react-icons/fa';
 import './Footer.css';
 
 const Footer = () => {
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            // Footer'ı scroll pozisyonu > 50px olduğunda göster
+            const scrollPosition = window.scrollY;
+            setIsVisible(scrollPosition > 50);
+        };
+
+        // Scroll event listener ekle
+        window.addEventListener('scroll', handleScroll);
+        
+        // İlk yüklemede scroll pozisyonunu kontrol et
+        handleScroll();
+
+        // Cleanup function
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+        };
+    }, []);
+
     return (
-        <footer className="site-footer">
+        <footer className={`site-footer ${isVisible ? 'footer-visible' : 'footer-hidden'}`}>
             <div className="container">
                 <div className="row g-4">
                     <div className="col-lg-4 col-md-6 col-6">

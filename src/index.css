@@ -5,6 +5,18 @@ body {
     font-family: 'Poppins', sans-serif;
     background-color: #111;
     color: #fff;
+    /* Footer için gerekli ayarlar */
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden; /* Yatay kaydırma çubuğunu engelle */
+}
+
+/* App root container */
+#root {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Bağlantılar */
