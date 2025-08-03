@@ -391,7 +391,8 @@
 /* Mobile için temel düzenlemeler */
 @media (max-width: 770px) {
     .hero {
-        height: 100vh;
+        height: 100dvh;
+        background-attachment: scroll;
         padding: 1rem 0.5rem !important;
         display: flex !important;
         flex-direction: column !important;
