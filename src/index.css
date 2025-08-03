@@ -42,7 +42,7 @@ body {
 /* Main content container - should push footer down */
 .main-content {
     flex: 1;
-    min-height: calc(100vh - 200px); /* Viewport height minus estimated footer height */
+    min-height: calc(100vh - 120px); /* Reduced space to normal proportions */
     padding-bottom: 20px; /* Small padding before footer */
 }
 
@@ -153,17 +153,13 @@ select:focus {
 }
 
 /* Global page container styling - ensure footer is reachable by scrolling */
-.page-container,
-main,
-article,
-section {
-    min-height: calc(100vh + 150px); /* Minimum height to ensure footer is accessible */
-}
+/* Removed overly broad selectors that caused sizing issues */
 
-/* Specific page containers that need scrollable height */
-[class*="movies"],
-[class*="page"],
-[class*="container"]:not(.footer-section):not(.split-container) {
-    min-height: calc(100vh + 100px);
-    padding-bottom: 30px;
+/* Only apply specific height to actual page containers that need it */
+.home-page-container,
+.genre-movies-container,
+.movie-details-container,
+.search-results-container {
+    min-height: calc(100vh - 100px); /* Reduced from 150px extra to normal sizing */
+    padding-bottom: 20px; /* Reduced padding */
 }
