@@ -1,15 +1,15 @@
 .hero {
   position: relative;
   width: 100%;
-  min-height: 100vh; /* Full viewport height için 100vh kullan */
-  height: 100vh; /* Sabit yükseklik footer sistemi için */
+  min-height: calc(100vh + 150px); /* Viewport height plus extra so footer appears when scrolling */
+  height: calc(100vh + 150px); /* Same height to ensure footer is reachable */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: white;
   text-align: center;
-  overflow: hidden; /* Footer transition için hidden */
+  overflow: visible; /* Allow scrolling to footer */
   max-width: 100vw;
   z-index: 1; /* İçeriğin görünür olması için pozitif z-index */
 }
@@ -23,36 +23,7 @@
   background: rgba(0, 0, 0, 0.6) !important;
 }
 
-/* HERO ALANI: Karartma efekti */
-.hero::before {
-  content: "";
-  position: fixed; /* Mobile Chrome tab açılıp kapanma sorunu için fixed kullan */
-  top: 0;
-  left: 0;
-  width: 100vw; /* Viewport genişliği kullan */
-  height: 100vh; /* Viewport yüksekliği kullan */
-  background-image: url("/public/images/background.jpg");
-  background-size: cover;
-  background-position: center center; /* Merkez konumlandırma */
-  background-repeat: no-repeat;
-  background-attachment: fixed; /* Desktop için fixed */
-  background-blend-mode: multiply; /* Karartma efektini doğru şekilde uygula */
-  background-color: rgba(0, 0, 0, 0.7); /* Karartma efekti */
-  z-index: -2; /* Her şeyin arkasında kalsın */
-}
-
-/* Mobile için background düzeltmesi */
-@media (max-width: 770px) {
-  .hero::before {
-    position: absolute; /* Mobile'da absolute kullan ama daha stabil şekilde */
-    background-attachment: scroll; /* Mobile'da scroll */
-    background-position: center top; /* Mobile için üst merkez */
-    width: 100%;
-    height: 120vh; /* Biraz daha yüksek yaparak tab değişikliklerinde boşluk oluşmasını engelle */
-    transform: translateZ(0); /* Hardware acceleration */
-    will-change: transform; /* Browser optimizasyonu */
-  }
-}
+/* HERO ALANI: Artık global background kullanıldığı için ::before gerekmez */
 
 /* ANA KAPLAYICI: Bootstrap grid ile uyumlu */
 .split-container {
@@ -62,7 +33,7 @@
   z-index: 1; /* Üst katmanda yer alır */
   max-width: 100vw; /* Ekran genişliğini aşmasın */
   min-height: 100%; /* Full height */
-  overflow: hidden; /* Footer transition için hidden */
+  overflow: visible; /* Allow content to flow naturally */
   background: transparent !important; /* Bootstrap container override */
 }
 
@@ -70,7 +41,7 @@
 .hero .container-fluid {
   background: transparent !important;
   padding: 0 !important;
-  overflow: hidden !important; /* Footer transition için hidden */
+  overflow: visible !important; /* Allow natural flow */
   max-width: 100vw !important;
   height: 100% !important; /* Full height */
 }
@@ -172,14 +143,14 @@
 /* Bootstrap row ve col sınıfları için şeffaflık ve overflow kontrolü */
 .split-container.row {
   background: transparent !important;
-  overflow: hidden !important; /* Footer transition için hidden */
+  overflow: visible !important; /* Allow natural flow */
   margin: 0 !important;
 }
 
 .split-container .col-lg-4,
 .split-container .col-12 {
   background: transparent !important;
-  overflow: hidden !important; /* Footer transition için hidden */
+  overflow: visible !important; /* Allow natural flow */
   padding: 0 !important;
 }
 
@@ -414,8 +385,8 @@
 /* Mobile için temel düzenlemeler */
 @media (max-width: 770px) {
   .hero {
-    min-height: 100vh; /* Mobile'da da full height */
-    height: 100vh; /* Sabit yükseklik */
+    min-height: calc(100vh + 120px); /* Mobile'da da extra height for footer */
+    height: calc(100vh + 120px); /* Adjustable height */
     background-attachment: scroll;
     padding: 1rem 0.5rem !important;
     display: flex !important;
@@ -423,7 +394,7 @@
     justify-content: flex-start !important;
     align-items: stretch !important;
     gap: 1rem !important;
-    overflow: hidden !important; /* Footer transition için hidden */
+    overflow: visible !important; /* Allow scrolling to footer */
   }
 
   /* Container-fluid mobile düzenlemesi */
@@ -435,7 +406,7 @@
     flex-direction: column !important;
     gap: 0 !important;
     flex-grow: 1 !important;
-    overflow: hidden !important; /* Footer transition için hidden */
+    overflow: visible !important; /* Allow natural flow */
   }
 
   /* Fortune explanation en üste */
