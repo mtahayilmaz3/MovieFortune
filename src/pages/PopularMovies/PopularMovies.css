@@ -2,6 +2,8 @@
     padding: 20px;
     text-align: center;
     position: relative; /* Back butonunu konumlandırmak için relative eklendi */
+    min-height: calc(100vh + 100px); /* Extra height so footer appears when scrolling */
+    padding-bottom: 50px; /* Extra bottom padding */
 }
 
 /* BackButton override for PopularMovies */
