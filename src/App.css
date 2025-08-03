@@ -12,7 +12,6 @@ body {
 .app-bg-common {
     position: relative;
     min-height: 100dvh;
-    min-height: 100vh;
     z-index: 0;
 }
 .app-bg-common::before {
@@ -25,7 +24,7 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     background-blend-mode: darken;
-    background-color: rgba(0,0,0,0.8);
+    background-color: rgba(0,0,0,0.7);
     transition: background-image 0.3s;
 }
 @media (min-width: 768px) {

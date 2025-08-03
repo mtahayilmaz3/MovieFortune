@@ -24,41 +24,11 @@
 }
 
 /* HERO ALANI: Karartma efekti */
-.hero::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7); /* Siyah karartma */
-    z-index: 0; /* Arka planda kalması için */
-}
+
 
 /* ANA KAPLAYICI: Bootstrap grid ile uyumlu */
 .split-container {
     width: 100%;
-    height: 100%;
-    position: relative;
-    z-index: 1; /* Üst katmanda yer alır */
-    max-width: 100vw; /* Ekran genişliğini aşmasın */
-    max-height: 100vh; /* Ekran yüksekliğini aşmasın */
-    overflow: hidden; /* Tüm scroll'ları önle */
-    background: transparent !important; /* Bootstrap container override */
-}
-
-/* Bootstrap container-fluid için şeffaflık ve overflow kontrolü */
-.hero .container-fluid {
-    background: transparent !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-    max-width: 100vw !important;
-    max-height: 100vh !important;
-}
-
-/* Desktop için kartlar yan yana ama geniş aralıklı */
-.cards-row {
-    display: contents; /* Bootstrap grid'e müdahale etme */
 }
 
 /* Mobile kartların açıklamaları - Bootstrap ile uyumlu */
