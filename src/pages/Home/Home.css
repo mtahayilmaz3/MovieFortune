@@ -1,16 +1,17 @@
 .hero {
   position: relative;
   width: 100%;
-  height: calc(var(--vh, 1vh) * 100) !important;
+  min-height: calc(var(--vh, 1vh) * 90); /* 90vh kullanarak footer için yer bırak */
+  height: auto; /* Auto height footer için */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: white;
   text-align: center;
-  overflow: hidden;
+  overflow: visible; /* Footer'ın görünmesi için visible */
   max-width: 100vw;
-  z-index: -1; /* Her şeyin arkasında kalsın */
+  z-index: 1; /* İçeriğin görünür olması için pozitif z-index */
 }
 /* Bootstrap override - Tüm elementleri şeffaf yap */
 .hero * {
@@ -25,17 +26,18 @@
 /* HERO ALANI: Karartma efekti */
 .hero::before {
   content: "";
-  position: fixed; /* Artık absolute değil! */
+  position: absolute; /* Fixed yerine absolute kullan */
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-image: url("/public/images/background.jpg");
+  width: 100%;
+  height: 100%;
+  background-image: url("/images/background.jpg");
   background-size: cover;
   background-position: top;
   background-repeat: no-repeat;
+  background-blend-mode: multiply; /* Karartma efektini doğru şekilde uygula */
   background-color: rgba(0, 0, 0, 0.7); /* Karartma efekti */
-  z-index: -1; /* Her şeyin arkasında kalsın */
+  z-index: -2; /* Her şeyin arkasında kalsın */
 }
 
 /* ANA KAPLAYICI: Bootstrap grid ile uyumlu */
@@ -45,8 +47,8 @@
   position: relative;
   z-index: 1; /* Üst katmanda yer alır */
   max-width: 100vw; /* Ekran genişliğini aşmasın */
-  max-height: 100vh; /* Ekran yüksekliğini aşmasın */
-  overflow: hidden; /* Tüm scroll'ları önle */
+  min-height: auto; /* Footer için yer bırak */
+  overflow: visible; /* Footer görünümü için visible */
   background: transparent !important; /* Bootstrap container override */
 }
 
@@ -54,9 +56,9 @@
 .hero .container-fluid {
   background: transparent !important;
   padding: 0 !important;
-  overflow: hidden !important;
+  overflow: visible !important; /* Footer görünümü için visible */
   max-width: 100vw !important;
-  max-height: 100vh !important;
+  height: auto !important; /* Footer için yer bırak */
 }
 
 /* Desktop için kartlar yan yana ama geniş aralıklı */
@@ -156,14 +158,14 @@
 /* Bootstrap row ve col sınıfları için şeffaflık ve overflow kontrolü */
 .split-container.row {
   background: transparent !important;
-  overflow: hidden !important;
+  overflow: visible !important; /* Footer görünümü için visible */
   margin: 0 !important;
 }
 
 .split-container .col-lg-4,
 .split-container .col-12 {
   background: transparent !important;
-  overflow: hidden !important;
+  overflow: visible !important; /* Footer görünümü için visible */
   padding: 0 !important;
 }
 
@@ -398,7 +400,8 @@
 /* Mobile için temel düzenlemeler */
 @media (max-width: 770px) {
   .hero {
-    height: calc(var(--vh, 1vh) * 100);
+    min-height: calc(var(--vh, 1vh) * 85); /* Footer için yer bırak */
+    height: auto; /* Otomatik yükseklik */
     background-attachment: scroll;
     padding: 1rem 0.5rem !important;
     display: flex !important;
@@ -406,6 +409,7 @@
     justify-content: flex-start !important;
     align-items: stretch !important;
     gap: 1rem !important;
+    overflow: visible !important; /* Footer görünümü için */
   }
 
   /* Container-fluid mobile düzenlemesi */

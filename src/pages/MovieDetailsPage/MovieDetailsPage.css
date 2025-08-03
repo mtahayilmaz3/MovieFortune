@@ -17,7 +17,7 @@
 @media (max-width: 576px) {
     .movie-details {
         padding: 10px;
-        min-height: 100vh;
+        min-height: calc(100vh - 120px); /* Footer için yer bırak */
         background-image: var(--mobile-bg) !important;
         background-size: cover;
         background-position: center top;
