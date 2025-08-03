@@ -54,7 +54,7 @@ const MovieDetailsPage = () => {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await response.json();
-        setIsFavorite(data.includes(Number(id)));
+        setIsFavorite(data.includes(id));
       } catch (error) {
         console.error("Error fetching favorite status:", error);
       } finally {
@@ -70,7 +70,7 @@ const MovieDetailsPage = () => {
         });
         const data = await response.json();
         // Backend doğrudan bir dizi döndürüyor: [1, 2, 3, 4]
-        setIsWatched(data.includes(Number(id))); // ✅
+        +setIsWatched(data.watchedIds?.includes(id));
       } catch (error) {
         console.error("Error fetching watched status:", error);
       } finally {
