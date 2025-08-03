@@ -2,8 +2,16 @@
     padding: 20px;
     text-align: center;
     position: relative; /* Back butonunu konumlandırmak için relative eklendi */
-    min-height: calc(100vh + 100px); /* Extra height so footer appears when scrolling */
-    padding-bottom: 50px; /* Extra bottom padding */
+    min-height: calc(100vh - 100px); /* Normal height for proper layout */
+    padding-bottom: 30px; /* Reduced bottom padding */
+}
+
+/* Mobile viewport stabilization */
+@media (max-width: 770px) {
+    .popular-movies {
+        min-height: 100%; /* Use percentage instead of vh to prevent jumping */
+        padding-bottom: 20px;
+    }
 }
 
 /* BackButton override for PopularMovies */

@@ -1,8 +1,8 @@
 .hero {
   position: relative;
   width: 100%;
-  min-height: calc(100vh + 150px); /* Viewport height plus extra so footer appears when scrolling */
-  height: calc(100vh + 150px); /* Same height to ensure footer is reachable */
+  min-height: 100vh; /* Normal viewport height */
+  height: auto; /* Let content determine height naturally */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -385,8 +385,8 @@
 /* Mobile için temel düzenlemeler */
 @media (max-width: 770px) {
   .hero {
-    min-height: calc(100vh + 120px); /* Mobile'da da extra height for footer */
-    height: calc(100vh + 120px); /* Adjustable height */
+    min-height: 100%; /* Use percentage instead of vh to prevent jumping */
+    height: auto; /* Let content determine height naturally */
     background-attachment: scroll;
     padding: 1rem 0.5rem !important;
     display: flex !important;
