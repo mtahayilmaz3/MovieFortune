@@ -70,7 +70,7 @@ const MovieDetailsPage = () => {
         });
         const data = await response.json();
         // Backend doğrudan bir dizi döndürüyor: [1, 2, 3, 4]
-        +setIsWatched(data.watchedIds?.includes(id));
+        setIsWatched(data.watchedIds?.includes(id));
       } catch (error) {
         console.error("Error fetching watched status:", error);
       } finally {
