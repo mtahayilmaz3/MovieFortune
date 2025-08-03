@@ -22,19 +22,21 @@ const App = () => {
     return (
         <Router>
             <Header />
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/genre/:id" element={<GenreMovies />} />
-                <Route path="/movie/:id" element={<MovieDetailsPage />} />
-                <Route path="/search/:query" element={<SearchResults />} />
-                <Route path="/popular" element={<PopularMovies />} /> {/* Popular Movies rotası eklendi */}
-                <Route path="/register" element={<Register />} /> {/* Register rotası eklendi */}
-                <Route path="/login" element={<Login />} /> {/* Login rotası eklendi */}
-                <Route path="/favorites" element={<Favorites />} /> {/* Favorites rotası eklendi */}
-                <Route path="/profile" element={<MyProfile />} />
-                <Route path="/contact" element={<ContactUs />} />
-                <Route path="/watchedmovies" element={<WatchedMovies />} />
-            </Routes>
+            <main className="main-content">
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/genre/:id" element={<GenreMovies />} />
+                    <Route path="/movie/:id" element={<MovieDetailsPage />} />
+                    <Route path="/search/:query" element={<SearchResults />} />
+                    <Route path="/popular" element={<PopularMovies />} /> {/* Popular Movies rotası eklendi */}
+                    <Route path="/register" element={<Register />} /> {/* Register rotası eklendi */}
+                    <Route path="/login" element={<Login />} /> {/* Login rotası eklendi */}
+                    <Route path="/favorites" element={<Favorites />} /> {/* Favorites rotası eklendi */}
+                    <Route path="/profile" element={<MyProfile />} />
+                    <Route path="/contact" element={<ContactUs />} />
+                    <Route path="/watchedmovies" element={<WatchedMovies />} />
+                </Routes>
+            </main>
             <Footer /> {/* Footer bileşeni eklendi */}
             <BackToTop /> {/* Her sayfada görünmesi için buraya ekledik */}
         </Router>

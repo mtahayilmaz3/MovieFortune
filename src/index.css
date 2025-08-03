@@ -20,20 +20,37 @@ body {
     background-color: rgba(0, 0, 0, 0.7);
 }
 
-/* Mobile için global background düzeltmesi */
+/* Mobile için global background düzeltmesi - Gelişmiş mobil stabilizasyon */
 @media (max-width: 770px) {
     body {
         background-attachment: scroll; /* Mobile'da scroll */
         background-position: center top;
         background-size: cover;
-        transform: translateZ(0); /* Hardware acceleration */
-        will-change: transform; /* Browser optimizasyonu */
-        /* Mobile viewport stabilization */
-        min-height: 100%;
-        height: auto;
-        /* Prevent background size jumping */
+        /* CRITICAL: Mobile viewport stabilization */
+        min-height: 100vh;
+        min-height: -webkit-fill-available; /* iOS Safari için */
+        height: 100%;
+        
+        /* Prevent background jumping during scroll/address bar hide */
         background-size: cover !important;
         background-position: center top !important;
+        background-attachment: scroll !important;
+        
+        /* Enhanced stability for Chrome mobile */
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        
+        /* Prevent resize on orientation change */
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+    
+    /* Prevent browser zoom/resize affecting background */
+    html {
+        height: 100%;
+        height: -webkit-fill-available;
     }
 }
 
@@ -48,7 +65,8 @@ body {
 /* Mobile viewport stabilization for root */
 @media (max-width: 770px) {
     #root {
-        min-height: 100%;
+        min-height: 100vh;
+        min-height: -webkit-fill-available; /* iOS Safari için */
         height: auto;
     }
 }
@@ -56,8 +74,21 @@ body {
 /* Main content container - should push footer down */
 .main-content {
     flex: 1;
-    min-height: calc(100vh - 120px); /* Reduced space to normal proportions */
+    min-height: calc(100vh - 140px); /* Header ve footer için space */
     padding-bottom: 20px; /* Small padding before footer */
+    width: 100%;
+    position: relative;
+}
+
+/* Mobile main content adjustments */
+@media (max-width: 770px) {
+    .main-content {
+        min-height: calc(100vh - 120px); /* Mobile için daha az space */
+        padding-bottom: 15px;
+        /* Ensure content flows naturally */
+        display: flex;
+        flex-direction: column;
+    }
 }
 
 /* Bağlantılar */

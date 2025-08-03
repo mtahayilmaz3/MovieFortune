@@ -13,6 +13,19 @@
   max-width: 100vw;
   z-index: 1; /* İçeriğin görünür olması için pozitif z-index */
 }
+
+/* Mobile hero adjustments */
+@media (max-width: 770px) {
+  .hero {
+    min-height: 100vh;
+    min-height: -webkit-fill-available; /* iOS Safari için */
+    padding: 20px 0; /* Mobile için ekstra padding */
+    justify-content: flex-start; /* İçeriği üstten başlat */
+    padding-top: 60px; /* Header için space */
+    box-sizing: border-box;
+  }
+}
+
 /* Bootstrap override - Tüm elementleri şeffaf yap */
 .hero * {
   background-color: transparent !important;
