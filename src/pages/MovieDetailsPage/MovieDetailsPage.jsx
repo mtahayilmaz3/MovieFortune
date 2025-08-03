@@ -68,9 +68,8 @@ const MovieDetailsPage = () => {
         const response = await fetch("/api/watched", {
           headers: { Authorization: `Bearer ${token}` },
         });
-        const data = await response.json();
-        // Backend doğrudan bir dizi döndürüyor: [1, 2, 3, 4]
-        setIsWatched(data.watchedIds?.includes(id));
+        const data = await response.json(); // ["1311031", "10312", ...]
+        setIsWatched(data.includes(id)); // ❗ doğru key
       } catch (error) {
         console.error("Error fetching watched status:", error);
       } finally {
