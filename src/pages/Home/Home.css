@@ -10,7 +10,7 @@
   text-align: center;
   overflow: hidden;
   max-width: 100vw;
-  z-index: -1; /* Her şeyin arkasında kalsın */
+  z-index: 1; /* İçeriğin görünür olması için pozitif z-index */
 }
 /* Bootstrap override - Tüm elementleri şeffaf yap */
 .hero * {
@@ -30,12 +30,13 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-image: url("/public/images/background.jpg");
+  background-image: url("/images/background.jpg");
   background-size: cover;
   background-position: top;
   background-repeat: no-repeat;
+  background-blend-mode: multiply; /* Karartma efektini doğru şekilde uygula */
   background-color: rgba(0, 0, 0, 0.7); /* Karartma efekti */
-  z-index: -1; /* Her şeyin arkasında kalsın */
+  z-index: -2; /* Her şeyin arkasında kalsın */
 }
 
 /* ANA KAPLAYICI: Bootstrap grid ile uyumlu */
