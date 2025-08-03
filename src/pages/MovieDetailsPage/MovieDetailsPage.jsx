@@ -69,11 +69,12 @@ const MovieDetailsPage = () => {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await response.json();
-        setIsWatched(data.watchedIds?.includes(parseInt(id)));
+        // Backend doğrudan bir dizi döndürüyor: [1, 2, 3, 4]
+        setIsWatched(data.includes(Number(id))); // ✅
       } catch (error) {
         console.error("Error fetching watched status:", error);
       } finally {
-        setIsWatchedLoaded(true); // ✅ Yükleme tamamlandı
+        setIsWatchedLoaded(true);
       }
     };
 
@@ -318,22 +319,26 @@ const MovieDetailsPage = () => {
           <div className="col-12 col-md-8 col-lg-9 movie-info">
             {/* Action Buttons - Only visible on tablet and desktop */}
             <div className="d-none d-md-block">
-              <WatchedButton
-                movie={movie}
-                isWatched={isWatched}
-                onToggleWatched={(movieId, newIsWatched) =>
-                  setIsWatched(newIsWatched)
-                }
-                position="top-right"
-              />
-              <FavoriteButton
-                movie={movie}
-                isFavorite={isFavorite}
-                onFavoritesChange={(movieId, newIsFavorite) =>
-                  setIsFavorite(newIsFavorite)
-                }
-                position="top-right"
-              />
+              {isWatchedLoaded && (
+                <WatchedButton
+                  movie={movie}
+                  isWatched={isWatched}
+                  onToggleWatched={(movieId, newIsWatched) =>
+                    setIsWatched(newIsWatched)
+                  }
+                  position="top-right"
+                />
+              )}
+              {isFavoriteLoaded && (
+                <FavoriteButton
+                  movie={movie}
+                  isFavorite={isFavorite}
+                  onFavoritesChange={(movieId, newIsFavorite) =>
+                    setIsFavorite(newIsFavorite)
+                  }
+                  position="top-right"
+                />
+              )}
             </div>
             <div className="movie-part">
               <h2 className="text-center">{title}</h2>
