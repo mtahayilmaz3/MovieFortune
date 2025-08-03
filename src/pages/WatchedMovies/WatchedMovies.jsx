@@ -77,7 +77,7 @@ const WatchedMovies = () => {
     );
 
     return (
-        <div className="app-bg-common watched-container container-fluid">
+        <div className="watched-container container-fluid">
             <div className="row justify-content-center">
                 <div className="col-12 text-center">
                     <h2 className="section-title display-3 display-md-2 display-lg-1 fw-bold text-warning mb-4">

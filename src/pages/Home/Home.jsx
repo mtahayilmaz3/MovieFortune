@@ -135,7 +135,7 @@ const Home = () => {
     };
 
     return (
-        <div className="app-bg-common hero" style={{ minHeight: '100dvh' }}>
+        <div className="hero">
             <div className="container-fluid h-100">
                 {/* Mobile için fal açıklaması - row dışında */}
                 <div className="fortune-explanation d-block d-lg-none">

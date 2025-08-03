@@ -1,41 +1,9 @@
-
 body {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
     background-color: #111;
     color: #fff;
-    overflow-x: hidden;
-}
-
-/* Ortak arka plan için her sayfa kapsayıcısında kullanılacak */
-.app-bg-common {
-    position: relative;
-    min-height: 100dvh;
-    z-index: 0;
-}
-.app-bg-common::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background-image: var(--mobile-bg, url('/images/background.jpg'));
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-blend-mode: darken;
-    background-color: rgba(0,0,0,0.7);
-    transition: background-image 0.3s;
-}
-@media (min-width: 768px) {
-  .app-bg-common::before {
-    background-image: var(--tablet-bg, url('/images/background.jpg'));
-  }
-}
-@media (min-width: 1200px) {
-  .app-bg-common::before {
-    background-image: var(--desktop-bg, url('/images/background.jpg'));
-  }
 }
 
 a {

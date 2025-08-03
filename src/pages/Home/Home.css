@@ -2,15 +2,20 @@
 .hero {
     position: relative;
     width: 100%;
-    min-height: 100dvh;
+    height: 91.5vh; /* Sayfanın büyük kısmını kaplar */
+    background-image: url('/public/images/background.jpg'); /* Arka plan resmi */
+    background-size: cover; /* Görselin tamamını kaplar */
+    background-position: top; /* Görselin yukarı hizalanması */
+    background-repeat: no-repeat; /* Tekrar etmeyen arka plan */
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    text-align: center;
-    overflow: hidden;
-    max-width: 100vw;
+    align-items: center; /* Yatay ortalama */
+    justify-content: center; /* Dikey ortalama */
+    color: white; /* Beyaz yazı */
+    text-align: center; /* Ortalanmış metin */
+    overflow: hidden; /* Taşan içerikleri gizler */
+    max-width: 100vw; /* Ekran genişliğini aşmasın */
+    max-height: 100vh; /* Ekran yüksekliğini aşmasın */
 }
 
 /* Bootstrap override - Tüm elementleri şeffaf yap */
@@ -24,11 +29,41 @@
 }
 
 /* HERO ALANI: Karartma efekti */
-
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Siyah karartma */
+    z-index: 0; /* Arka planda kalması için */
+}
 
 /* ANA KAPLAYICI: Bootstrap grid ile uyumlu */
 .split-container {
     width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1; /* Üst katmanda yer alır */
+    max-width: 100vw; /* Ekran genişliğini aşmasın */
+    max-height: 100vh; /* Ekran yüksekliğini aşmasın */
+    overflow: hidden; /* Tüm scroll'ları önle */
+    background: transparent !important; /* Bootstrap container override */
+}
+
+/* Bootstrap container-fluid için şeffaflık ve overflow kontrolü */
+.hero .container-fluid {
+    background: transparent !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+}
+
+/* Desktop için kartlar yan yana ama geniş aralıklı */
+.cards-row {
+    display: contents; /* Bootstrap grid'e müdahale etme */
 }
 
 /* Mobile kartların açıklamaları - Bootstrap ile uyumlu */
@@ -356,7 +391,7 @@
 /* Mobile için temel düzenlemeler */
 @media (max-width: 770px) {
     .hero {
-        min-height: 100dvh;
+        height: 100vh;
         padding: 1rem 0.5rem !important;
         display: flex !important;
         flex-direction: column !important;

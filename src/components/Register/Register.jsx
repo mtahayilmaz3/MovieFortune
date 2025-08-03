@@ -60,7 +60,7 @@ const Register = () => {
     };
 
     return (
-        <div className="app-bg-common hero" style={{ minHeight: '100dvh' }}>
+        <div className="hero">
             <BackButton />
             
             <div className="form-container">
