@@ -230,7 +230,7 @@ const MovieDetailsPage = () => {
       // Fallback: use poster image if backdrop is not available
       const fallbackImage = poster_path
         ? `https://image.tmdb.org/t/p/original${poster_path}`
-        : "/images/background.jpg"; // Default background
+        : "/public/images/background.jpg"; // Default background
 
       return {
         mobile: fallbackImage,
