@@ -6,7 +6,7 @@ body {
     background-position: top;
     font-family: 'Roboto', sans-serif;
     position: relative;
-    min-height: 100vh;
+    min-height: calc(100vh - 120px); /* Footer için yer bırak */
 }
 
 body::before {
@@ -37,7 +37,7 @@ body::before {
     position: relative;
     z-index: 1;
     color: #fff;
-    min-height: calc(100vh - 60px);
+    min-height: calc(100vh - 180px); /* Footer ve margin için yer bırak */
 }
 
 /* Responsive padding */
