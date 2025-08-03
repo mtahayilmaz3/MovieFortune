@@ -1,483 +1,495 @@
-/* HERO ALANI: Ana görsel arka plan alanı */
 .hero {
-    position: relative;
-    width: 100%;
-    height: 91.5vh; /* Sayfanın büyük kısmını kaplar */
-    background-image: url('/public/images/background.jpg'); /* Arka plan resmi */
-    background-size: cover; /* Görselin tamamını kaplar */
-    background-position: top; /* Görselin yukarı hizalanması */
-    background-repeat: no-repeat; /* Tekrar etmeyen arka plan */
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Yatay ortalama */
-    justify-content: center; /* Dikey ortalama */
-    color: white; /* Beyaz yazı */
-    text-align: center; /* Ortalanmış metin */
-    overflow: hidden; /* Taşan içerikleri gizler */
-    max-width: 100vw; /* Ekran genişliğini aşmasın */
-    max-height: 100vh; /* Ekran yüksekliğini aşmasın */
+  position: relative;
+  width: 100%;
+  min-height: calc(var(--vh, 1vh) * 90); /* 90vh kullanarak footer için yer bırak */
+  height: auto; /* Auto height footer için */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  overflow: visible; /* Footer'ın görünmesi için visible */
+  max-width: 100vw;
+  z-index: 1; /* İçeriğin görünür olması için pozitif z-index */
 }
-
 /* Bootstrap override - Tüm elementleri şeffaf yap */
 .hero * {
-    background-color: transparent !important;
+  background-color: transparent !important;
 }
 
 /* Sadece fortune-explanation'ın arka planını koru */
 .hero .fortune-explanation {
-    background: rgba(0, 0, 0, 0.6) !important;
+  background: rgba(0, 0, 0, 0.6) !important;
 }
 
 /* HERO ALANI: Karartma efekti */
 .hero::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7); /* Siyah karartma */
-    z-index: 0; /* Arka planda kalması için */
+  content: "";
+  position: absolute; /* Fixed yerine absolute kullan */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("/public/images/background.jpg");
+  background-size: cover;
+  background-position: top;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply; /* Karartma efektini doğru şekilde uygula */
+  background-color: rgba(0, 0, 0, 0.7); /* Karartma efekti */
+  z-index: -2; /* Her şeyin arkasında kalsın */
 }
 
 /* ANA KAPLAYICI: Bootstrap grid ile uyumlu */
 .split-container {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    z-index: 1; /* Üst katmanda yer alır */
-    max-width: 100vw; /* Ekran genişliğini aşmasın */
-    max-height: 100vh; /* Ekran yüksekliğini aşmasın */
-    overflow: hidden; /* Tüm scroll'ları önle */
-    background: transparent !important; /* Bootstrap container override */
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1; /* Üst katmanda yer alır */
+  max-width: 100vw; /* Ekran genişliğini aşmasın */
+  min-height: auto; /* Footer için yer bırak */
+  overflow: visible; /* Footer görünümü için visible */
+  background: transparent !important; /* Bootstrap container override */
 }
 
 /* Bootstrap container-fluid için şeffaflık ve overflow kontrolü */
 .hero .container-fluid {
-    background: transparent !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-    max-width: 100vw !important;
-    max-height: 100vh !important;
+  background: transparent !important;
+  padding: 0 !important;
+  overflow: visible !important; /* Footer görünümü için visible */
+  max-width: 100vw !important;
+  height: auto !important; /* Footer için yer bırak */
 }
 
 /* Desktop için kartlar yan yana ama geniş aralıklı */
 .cards-row {
-    display: contents; /* Bootstrap grid'e müdahale etme */
+  display: contents; /* Bootstrap grid'e müdahale etme */
 }
 
 /* Mobile kartların açıklamaları - Bootstrap ile uyumlu */
 .card-description {
-    text-align: center;
-    margin: 0 !important;
-    padding: 0.3rem !important;
+  text-align: center;
+  margin: 0 !important;
+  padding: 0.3rem !important;
 }
 
 @media (max-width: 770px) {
-    .card-description {
-        margin: 0 !important;
-        padding: 0.2rem !important;
-        order: 0 !important;
-        margin-top: 1.5rem !important;
-        margin-bottom: 0.2rem !important;
-    }
+  .card-description {
+    margin: 0 !important;
+    padding: 0.2rem !important;
+    order: 0 !important;
+    margin-top: 1.5rem !important;
+    margin-bottom: 0.2rem !important;
+  }
 }
 
 /* Bootstrap display utilities ile kontrol edilir */
 .card-description h3 {
-    font-family: 'Cinzel Decorative', serif;
-    color: #ffd700;
-    font-size: 1rem;
-    margin: 0 0 0.2rem 0;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  font-family: "Cinzel Decorative", serif;
+  color: #ffd700;
+  font-size: 1rem;
+  margin: 0 0 0.2rem 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .card-description p {
-    color: #ffe0a6;
-    font-size: 0.8rem;
-    margin: 0;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  color: #ffe0a6;
+  font-size: 0.8rem;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
 
 /* Fortune explanation - Bootstrap ile uyumlu */
 .fortune-explanation {
-    text-align: center;
-    margin-bottom: 2rem;
-    padding: 1rem;
-    background: rgba(0, 0, 0, 0.6);
-    border-radius: 15px;
-    border: 2px solid #ffd700;
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 15px;
+  border: 2px solid #ffd700;
 }
 
 .fortune-explanation h2 {
-    font-family: 'Cinzel Decorative', serif;
-    color: #ffd700;
-    font-size: 1.5rem;
-    margin: 0 0 0.5rem 0;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  font-family: "Cinzel Decorative", serif;
+  color: #ffd700;
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .fortune-explanation p {
-    color: #ffe0a6;
-    font-size: 0.9rem;
-    margin: 0.3rem 0;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-    line-height: 1.4;
+  color: #ffe0a6;
+  font-size: 0.9rem;
+  margin: 0.3rem 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  line-height: 1.4;
 }
 
 .fortune-explanation .instruction {
-    color: #ffd700;
-    font-weight: bold;
-    font-size: 0.95rem;
-    margin-top: 0.8rem;
-    animation: pulse 2s infinite;
+  color: #ffd700;
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin-top: 0.8rem;
+  animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
 }
 
 /* Mobile için manuel flip kontrolü - global */
 .card.flipped {
-    transform: rotateY(180deg) !important;
+  transform: rotateY(180deg) !important;
 }
 
 .left-section,
 .right-section {
-    position: relative;
-    background: transparent !important; /* Bootstrap override için */
-    /* Bootstrap flex utilities kullanılıyor: d-flex flex-column justify-content-center align-items-center */
+  position: relative;
+  background: transparent !important; /* Bootstrap override için */
+  /* Bootstrap flex utilities kullanılıyor: d-flex flex-column justify-content-center align-items-center */
 }
 
 /* Bootstrap row ve col sınıfları için şeffaflık ve overflow kontrolü */
 .split-container.row {
-    background: transparent !important;
-    overflow: hidden !important;
-    margin: 0 !important;
+  background: transparent !important;
+  overflow: visible !important; /* Footer görünümü için visible */
+  margin: 0 !important;
 }
 
 .split-container .col-lg-4,
 .split-container .col-12 {
-    background: transparent !important;
-    overflow: hidden !important;
-    padding: 0 !important;
+  background: transparent !important;
+  overflow: visible !important; /* Footer görünümü için visible */
+  padding: 0 !important;
 }
 
 /* TAROT KARTLARI: Ana kapsayıcı - Bootstrap ile uyumlu */
 .tarot-button-container {
-    position: relative;
-    display: inline-block;
-    width: 280px; /* Monitör için optimize */
-    height: 380px; /* Monitör için optimize */
-    perspective: 1000px;
-    cursor: pointer;
-    background: transparent !important;
-    margin: 0 auto; /* Bootstrap center için */
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
+  position: relative;
+  display: inline-block;
+  width: 280px; /* Monitör için optimize */
+  height: 380px; /* Monitör için optimize */
+  perspective: 1000px;
+  cursor: pointer;
+  background: transparent !important;
+  margin: 0 auto; /* Bootstrap center için */
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /* Kart container'ının parent'larını da şeffaf yap */
 .tarot-button-container * {
-    background: transparent !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /* TAROT KARTLARI: Kartın ön ve arka yüzü */
 .card {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d; /* 3D dönüşüm için */
-    transition: transform 0.6s ease; /* Dönüşüm animasyonu */
-    background: transparent !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d; /* 3D dönüşüm için */
+  transition: transform 0.6s ease; /* Dönüşüm animasyonu */
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .card-front,
 .card-back {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden; /* Kartın arkasını gizler */
-    border-radius: 12px; /* Köşeleri yuvarlar */
-    overflow: hidden; /* Taşan içerikleri gizler */
-    background: transparent !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden; /* Kartın arkasını gizler */
+  border-radius: 12px; /* Köşeleri yuvarlar */
+  overflow: hidden; /* Taşan içerikleri gizler */
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .card-front img,
 .card-back img {
-    width: 100%; /* Görsel genişliği */
-    height: 100%; /* Görsel yüksekliği */
-    object-fit: cover; /* Görselleri düzgün sığdırır */
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
+  width: 100%; /* Görsel genişliği */
+  height: 100%; /* Görsel yüksekliği */
+  object-fit: cover; /* Görselleri düzgün sığdırır */
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /* TAROT KARTLARI: Kartın arka yüzü */
 .card-back {
-    display: flex;
-    justify-content: center;
-    align-items: center; /* Ortalanmış içerik */
-    transform: rotateY(180deg); /* Y ekseninde döner */
-    position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Ortalanmış içerik */
+  transform: rotateY(180deg); /* Y ekseninde döner */
+  position: relative;
 }
 
 /* TAROT KARTLARI: Arka yüz metni - Bootstrap ile */
 .card-back-text {
-    position: absolute;
-    top: -10%;
-    left: 25%;
-    right: 25%;
-    bottom: -10%;
-    z-index: 2;
-    color: white;
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 0.75rem;
-    text-align: center;
-    overflow: hidden;
-    word-wrap: break-word;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-    line-height: 1.25;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  position: absolute;
+  top: -10%;
+  left: 25%;
+  right: 25%;
+  bottom: -10%;
+  z-index: 2;
+  color: white;
+  font-family: "Cinzel Decorative", serif;
+  font-size: 0.75rem;
+  text-align: center;
+  overflow: hidden;
+  word-wrap: break-word;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* TAROT KARTLARI: Hover durumu */
 .tarot-button-container:hover .card {
-    transform: rotateY(180deg); /* Y ekseninde 180 derece döner */
+  transform: rotateY(180deg); /* Y ekseninde 180 derece döner */
 }
 
 /* ORTADAKİ YAZILAR: Başlık ve kayan metin kapsayıcı */
 .center-text-container {
-    position: absolute;
-    top: 50%; /* Yatay merkez */
-    left: 50%; /* Dikey merkez */
-    transform: translate(-50%, -50%); /* Tam merkez */
-    text-align: center;
-    z-index: 5; /* Üst katmanda yer alır */
-    font-family: 'Cinzel Decorative', serif;
+  position: absolute;
+  top: 50%; /* Yatay merkez */
+  left: 50%; /* Dikey merkez */
+  transform: translate(-50%, -50%); /* Tam merkez */
+  text-align: center;
+  z-index: 5; /* Üst katmanda yer alır */
+  font-family: "Cinzel Decorative", serif;
 }
 
 /* ORTADAKİ YAZILAR: Başlık */
 .movie-fortune-title {
-    font-size: 3.1rem;
-    font-weight: bold;
-    color: #ffe0a6; /* Altın yazı */
-    text-transform: uppercase; /* Büyük harf */
-    margin: 20px 0;
-    line-height: 3; /* Satır aralığı */
-    background: linear-gradient(90deg, #ffe0a6, #ffc700); /* Altın sarısı geçiş efekti */
-    background-clip: text; /* Standart özellik */
-    -webkit-background-clip: text; /* Arka plan geçişini yazıya uygular */
-    -webkit-text-fill-color: transparent; /* Şeffaf metin */
+  font-size: 3.1rem;
+  font-weight: bold;
+  color: #ffe0a6; /* Altın yazı */
+  text-transform: uppercase; /* Büyük harf */
+  margin: 20px 0;
+  line-height: 3; /* Satır aralığı */
+  background: linear-gradient(
+    90deg,
+    #ffe0a6,
+    #ffc700
+  ); /* Altın sarısı geçiş efekti */
+  background-clip: text; /* Standart özellik */
+  -webkit-background-clip: text; /* Arka plan geçişini yazıya uygular */
+  -webkit-text-fill-color: transparent; /* Şeffaf metin */
 }
 
 /* KAYAN YAZILAR: Kapsayıcı */
 .scrolling-text {
-    position: absolute;
-    top: -100px;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 20px; /* Metinler arası boşluk */
-    animation: scrollAnimation 15s linear infinite; /* Sürekli kayan animasyon */
+  position: absolute;
+  top: -100px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Metinler arası boşluk */
+  animation: scrollAnimation 15s linear infinite; /* Sürekli kayan animasyon */
 }
 
 /* KAYAN YAZILAR: Her bir metin */
 .scrolling-text span {
-    font-size: 2.5rem;
-    color: #ffd700; /* Altın yazı */
-    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.9); /* Gölge efekti */
+  font-size: 2.5rem;
+  color: #ffd700; /* Altın yazı */
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.9); /* Gölge efekti */
 }
 
 /* ANİMASYONLAR: Kayan yazılar */
 @keyframes scrollAnimation {
-    0% {
-        transform: translateY(-500px);
-        opacity: 0.6;
-    }
-    25% {
-        transform: translateY(-250px);
-        opacity: 0.6;
-    }
-    50% {
-        transform: translateY(0);
-        opacity: 0.6;
-    }
-    75% {
-        transform: translateY(250px);
-        opacity: 0.6;
-    }
-    100% {
-        transform: translateY(500px);
-        opacity: 0.6;
-    }
+  0% {
+    transform: translateY(-500px);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateY(-250px);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  75% {
+    transform: translateY(250px);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(500px);
+    opacity: 0.6;
+  }
 }
 
 /* FADE IN ANİMASYONU */
 @keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ORTADAKİ BAŞLIK İÇİN ANİMASYON */
 .center-text-container span {
-    display: block;
-    opacity: 0;
-    transform: translateY(-50px);
-    animation: fadeInDown 1s ease forwards;
+  display: block;
+  opacity: 0;
+  transform: translateY(-50px);
+  animation: fadeInDown 1s ease forwards;
 }
 
 /* Her metne farklı bir gecikme süresi */
 .center-text-container span:nth-child(1) {
-    animation-delay: 1s;
+  animation-delay: 1s;
 }
 
 .center-text-container span:nth-child(2) {
-    animation-delay: 1s;
+  animation-delay: 1s;
 }
 
 .center-text-container span:nth-child(3) {
-    animation-delay: 1s;
+  animation-delay: 1s;
 }
 
 /* RESPONSIVE DESIGN - Bootstrap Breakpoints ile uyumlu */
 
 /* Large screens için ek düzenlemeler */
 @media (min-width: 992px) {
-    .tarot-button-container {
-        width: 320px;
-        height: 420px;
-    }
-    
-    .movie-fortune-title {
-        font-size: 3.5rem;
-    }
-    
-    .scrolling-text span {
-        font-size: 2.8rem;
-    }
-    
-    .card-back-text {
-        font-size: 0.85rem;
-        top: -10%;
-        bottom: -10%;
-        left: 25%;
-        right: 25%;
-        line-height: 1.3;
-    }
+  .tarot-button-container {
+    width: 320px;
+    height: 420px;
+  }
+
+  .movie-fortune-title {
+    font-size: 3.5rem;
+  }
+
+  .scrolling-text span {
+    font-size: 2.8rem;
+  }
+
+  .card-back-text {
+    font-size: 0.85rem;
+    top: -10%;
+    bottom: -10%;
+    left: 25%;
+    right: 25%;
+    line-height: 1.3;
+  }
 }
 
 /* Mobile için temel düzenlemeler */
 @media (max-width: 770px) {
-    .hero {
-        height: 100vh;
-        padding: 1rem 0.5rem !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-start !important;
-        align-items: stretch !important;
-        gap: 1rem !important;
-    }
-    
-    /* Container-fluid mobile düzenlemesi */
-    .hero .container-fluid {
-        height: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 0 !important;
-        flex-grow: 1 !important;
-    }
-    
-    /* Fortune explanation en üste */
-    .fortune-explanation {
-        order: -1 !important;
-        margin: 0 !important;
-        padding: 1rem !important;
-        width: 100% !important;
-        flex-shrink: 0 !important;
-        position: relative !important;
-        z-index: 10 !important;
-        border-radius: 10px !important;
-    }
-    
-    /* Bootstrap row kartları içerir */
-    .hero .row {
-        margin: 0 !important;
-        padding: 0 !important;
-        gap: 0 !important;
-        flex-grow: 1 !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-    }
-    
-    .hero .col-6 {
-        padding: 0.5rem !important;
-        margin: 0 !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-start !important;
-        align-items: center !important;
-        height: 100% !important;
-    }
-    
-    .tarot-button-container {
-        width: 160px;
-        height: 220px;
-        margin: 0 !important;
-        margin-top: 0.5rem !important;
-        flex-shrink: 0 !important;
-    }
-    
-    .movie-fortune-title {
-        font-size: 2rem;
-    }
-    
-    .center-text-container {
-        display: none;
-    }
-    
-    .card-back-text {
-        font-size: 0.55rem;
-        top: 5%;
-        bottom: 5%;
-        left: 20%;
-        right: 20%;
-        line-height: 1.1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    
-    /* Mobile hover disable */
-    .tarot-button-container:hover .card {
-        transform: none !important;
-    }
-    
-    .tarot-button-container .card.flipped {
-        transform: rotateY(180deg) !important;
-    }
+  .hero {
+    min-height: calc(var(--vh, 1vh) * 85); /* Footer için yer bırak */
+    height: auto; /* Otomatik yükseklik */
+    background-attachment: scroll;
+    padding: 1rem 0.5rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    gap: 1rem !important;
+    overflow: visible !important; /* Footer görünümü için */
+  }
+
+  /* Container-fluid mobile düzenlemesi */
+  .hero .container-fluid {
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    flex-grow: 1 !important;
+  }
+
+  /* Fortune explanation en üste */
+  .fortune-explanation {
+    order: -1 !important;
+    margin: 0 !important;
+    padding: 1rem !important;
+    width: 100% !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    z-index: 10 !important;
+    border-radius: 10px !important;
+  }
+
+  /* Bootstrap row kartları içerir */
+  .hero .row {
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    flex-grow: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .hero .col-6 {
+    padding: 0.5rem !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    height: 100% !important;
+  }
+
+  .tarot-button-container {
+    width: 160px;
+    height: 220px;
+    margin: 0 !important;
+    margin-top: 0.5rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  .movie-fortune-title {
+    font-size: 2rem;
+  }
+
+  .center-text-container {
+    display: none;
+  }
+
+  .card-back-text {
+    font-size: 0.55rem;
+    top: 5%;
+    bottom: 5%;
+    left: 20%;
+    right: 20%;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Mobile hover disable */
+  .tarot-button-container:hover .card {
+    transform: none !important;
+  }
+
+  .tarot-button-container .card.flipped {
+    transform: rotateY(180deg) !important;
+  }
 }

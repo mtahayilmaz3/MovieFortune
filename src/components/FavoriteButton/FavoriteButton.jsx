@@ -2,40 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './FavoriteButton.css';
 
-const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
-    const [isFavorite, setIsFavorite] = useState(false);
+const FavoriteButton = ({ movie, onFavoritesChange, position = 'default', isFavorite }) => {
     const navigate = useNavigate();
-    const isLoggedIn = !!localStorage.getItem('token'); // Kullanıcının giriş durumu
-
-    useEffect(() => {
-        if (isLoggedIn) {
-            const fetchFavoriteStatus = async () => {
-                try {
-                    const token = localStorage.getItem('token');
-                    const response = await fetch('http://localhost:5001/api/favorites/ids', {
-                        headers: { Authorization: `Bearer ${token}` },
-                    });
-                    const data = await response.json();
-                    setIsFavorite(data.favoriteIds?.includes(movie.id || movie.movie_id));
-                } catch (error) {
-                    console.error('Error fetching favorite status:', error);
-                }
-            };
-
-            fetchFavoriteStatus();
-        }
-    }, [isLoggedIn, movie.id, movie.movie_id]);
+    const isLoggedIn = !!localStorage.getItem('token');
 
     const handleAddToFavorites = async () => {
+        if (isFavorite) return; // Zaten favorideyse tekrar ekleme
         try {
-            const response = await fetch('http://localhost:5001/api/favorites', {
+            const response = await fetch('/api/favorites', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
                 },
                 body: JSON.stringify({
-                    movie_id: movie.id,
+                    movieId: movie.id,
                     title: movie.title,
                     release_year: movie.release_date.split('-')[0],
                     rating_average: movie.vote_average,
@@ -43,7 +24,6 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
             });
 
             if (response.ok) {
-                setIsFavorite(true);
                 if (onFavoritesChange) {
                     onFavoritesChange(movie.id || movie.movie_id, true);
                 }
@@ -60,17 +40,16 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
         if (!confirmRemoval) return;
 
         try {
-            const response = await fetch('http://localhost:5001/api/favorites', {
+            const response = await fetch('/api/favorites', {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
                 },
-                body: JSON.stringify({ movie_id: movie.id }),
+                body: JSON.stringify({ movieId: movie.id }),
             });
 
             if (response.ok) {
-                setIsFavorite(false);
                 if (onFavoritesChange) {
                     onFavoritesChange(movie.id || movie.movie_id, false);
                 }
@@ -96,7 +75,7 @@ const FavoriteButton = ({ movie, onFavoritesChange, position = 'default' }) => {
         <div className={`heart-container ${position} user-select-none`}>
             <input
                 id={`favorite-checkbox-${movie.id}`}
-                className="checkbox"
+                className={`checkbox${isFavorite ? ' added' : ''}`}
                 type="checkbox"
                 checked={isFavorite}
                 onChange={() => {}}

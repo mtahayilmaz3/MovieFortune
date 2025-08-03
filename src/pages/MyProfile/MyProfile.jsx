@@ -33,7 +33,7 @@ const MyProfile = () => {
             try {
                 const token = localStorage.getItem("token");
                 const response = await fetch(
-                    "http://localhost:5001/api/profile/watched-summary",
+                    "http:///apiprofile/watched-summary",
                     {
                         headers: {
                             Authorization: `Bearer ${token}`,
@@ -61,7 +61,7 @@ const MyProfile = () => {
             try {
                 const token = localStorage.getItem("token");
                 const response = await fetch(
-                    "http://localhost:5001/api/watched",
+                    "http:///apiwatched",
                     {
                         headers: {
                             Authorization: `Bearer ${token}`,
@@ -88,7 +88,7 @@ const MyProfile = () => {
             try {
                 const token = localStorage.getItem("token");
                 const response = await fetch(
-                    "http://localhost:5001/api/profile/favorite-genres",
+                    "http:///apiprofile/favorite-genres",
                     {
                         headers: {
                             Authorization: `Bearer ${token}`,
@@ -115,7 +115,7 @@ const MyProfile = () => {
             setLoading(true);
             try {
                 const token = localStorage.getItem("token");
-                const response = await fetch("http://localhost:5001/api/favorites", {
+                const response = await fetch("http:///apifavorites", {
                     headers: {
                         Authorization: `Bearer ${token}`,
                     },
@@ -233,7 +233,7 @@ const MyProfile = () => {
         const fetchProfileInfo = async () => {
             try {
                 const token = localStorage.getItem("token");
-                const response = await fetch("http://localhost:5001/api/profile-info", {
+                const response = await fetch("http:///apiprofile-info", {
                     headers: {
                         Authorization: `Bearer ${token}`,
                     },

@@ -1,315 +1,299 @@
-/* Hero Container - Ana sayfa gibi background */
-.hero {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    background-image: url('/public/images/background.jpg'); /* Ana sayfadaki gibi */
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed; /* Scroll yaparken sabit kalması için */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-/* Background karartma efekti - Ana sayfadaki gibi */
-.hero::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
-    z-index: 0;
-}
-
 /* Form Container */
 .form-container {
-    padding: 3rem 4rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    background: linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.1),
-            rgba(255, 255, 255, 0.05)
+  padding: 3rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.1),
+      rgba(255, 255, 255, 0.05)
     ),
     rgba(0, 0, 0, 0.8) !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 15px;
-    position: relative;
-    z-index: 2; /* Background'ın üstünde */
-    max-width: 400px;
-    width: 100%;
-    text-align: center;
-    margin: 0 auto; /* Merkezleme için */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  position: relative;
+  z-index: 2; /* Background'ın üstünde */
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  margin: 0 auto; /* Merkezleme için */
 }
 
 /* Title */
 .form-container h2 {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #ffe0a6;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    background: linear-gradient(90deg, #ffe0a6, #ffc700);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ffe0a6;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #ffe0a6, #ffc700);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Input Group */
 .form-group {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
 }
 
 .form-group label {
-    font-size: 1rem;
-    color: #ccc;
+  font-size: 1rem;
+  color: #ccc;
 }
 
 input {
-    padding: 0.8rem 1rem;
-    font-size: 1rem;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.05);
-    color: #fff;
-    outline: none;
-    transition: all 0.3s ease;
-    width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  outline: none;
+  transition: all 0.3s ease;
+  width: 100%;
 }
 
 input:focus {
-    border-color: #ffe0a6;
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 0 8px rgba(255, 224, 166, 0.5);
+  border-color: #ffe0a6;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 8px rgba(255, 224, 166, 0.5);
 }
 
 /* Submit Button */
 .submit-button {
-    width: 100%;
-    padding: 1rem;
-    font-size: 1rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    color: #111;
-    background: linear-gradient(145deg, #ffe0a6, #ffc700);
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #111;
+  background: linear-gradient(145deg, #ffe0a6, #ffc700);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .submit-button:hover {
-    transform: scale(1.05);
-    background: linear-gradient(145deg, #ffc700, #ffe0a6);
-    box-shadow: 0 4px 10px rgba(255, 224, 166, 0.3);
+  transform: scale(1.05);
+  background: linear-gradient(145deg, #ffc700, #ffe0a6);
+  box-shadow: 0 4px 10px rgba(255, 224, 166, 0.3);
 }
 
 .submit-button:active {
-    transform: scale(0.95);
+  transform: scale(0.95);
 }
 
 .input-container {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
 }
 
 .input-container input {
-    flex: 1;
-    padding-right: 30px; /* İkona yer bırak */
-    width: 100%;
+  flex: 1;
+  padding-right: 30px; /* İkona yer bırak */
+  width: 100%;
 }
 
 /* Name input için özel class */
 .input-container.no-icon input {
-    padding-right: 1rem; /* Normal padding */
+  padding-right: 1rem; /* Normal padding */
 }
 
 .input-icon {
-    position: absolute;
-    right: 10px;
-    font-size: 1.2rem;
-    cursor: pointer;
+  position: absolute;
+  right: 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
 }
 
 .password-toggle {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .password-requirements-box {
-    position: relative;
-    margin-top: 0.5rem;
-    background: rgba(30, 30, 47, 0.95);
-    color: white;
-    padding: 12px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 224, 166, 0.2);
-    z-index: 10;
-    width: 100%;
-    text-align: center;
+  position: relative;
+  margin-top: 0.5rem;
+  background: rgba(30, 30, 47, 0.95);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 224, 166, 0.2);
+  z-index: 10;
+  width: 100%;
+  text-align: center;
 }
 
 .password-requirements {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    max-width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  max-width: 100%;
 }
 
 .password-requirements span {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    font-size: 0.8rem;
-    gap: 4px;
-    padding: 2px 4px;
-    border-radius: 4px;
-    white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 0.8rem;
+  gap: 4px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  white-space: nowrap;
 }
 
 .password-requirements .valid {
-    color: green;
+  color: green;
 }
 
 .password-requirements .invalid {
-    color: red;
+  color: red;
 }
 
 /* Notification Box Styling */
 .notification-box {
-    top: 80px !important;
-    right: 10px !important;
-    background-color: #222 !important;
-    color: #ffd700 !important;
-    padding: 10px 20px !important;
-    border-radius: 8px !important;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
-    font-size: 1rem !important;
-    font-weight: bold !important;
-    z-index: 1000 !important;
-    border: 1px solid #ffd700 !important;
-    animation: fadeInOut 5s ease !important;
+  top: 80px !important;
+  right: 10px !important;
+  background-color: #222 !important;
+  color: #ffd700 !important;
+  padding: 10px 20px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+  font-size: 1rem !important;
+  font-weight: bold !important;
+  z-index: 1000 !important;
+  border: 1px solid #ffd700 !important;
+  animation: fadeInOut 5s ease !important;
 }
 
 @keyframes fadeInOut {
-    0% { opacity: 0; transform: translateY(-10px); }
-    10% { opacity: 1; transform: translateY(0); }
-    90% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(-10px); }
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
 
 /* Eski form-message stilini kaldır */
 .form-message {
-    display: none;
+  display: none;
 }
 
 /* Responsive Design - Mevcut stilleri koruyarak */
 @media (max-width: 768px) {
-    .form-container {
-        padding: 2rem 1.5rem !important;
-        gap: 1.5rem !important;
-        max-width: 350px !important;
-        margin: 0 auto !important;
-    }
-    
-    .form-container h2 {
-        font-size: 1.5rem !important;
-    }
-    
-    .password-requirements-box {
-        top: auto !important;
-        position: relative !important;
-        margin-top: 0.5rem !important;
-    }
-    
-    .password-requirements {
-        grid-template-columns: 1fr 1fr;
-        gap: 6px;
-    }
-    
-    .notification-box {
-        right: 5px !important;
-        font-size: 0.9rem !important;
-        padding: 8px 15px !important;
-    }
+  .form-container {
+    padding: 2rem 1.5rem !important;
+    gap: 1.5rem !important;
+    max-width: 350px !important;
+    margin: 0 auto !important;
+  }
+
+  .form-container h2 {
+    font-size: 1.5rem !important;
+  }
+
+  .password-requirements-box {
+    top: auto !important;
+    position: relative !important;
+    margin-top: 0.5rem !important;
+  }
+
+  .password-requirements {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .notification-box {
+    right: 5px !important;
+    font-size: 0.9rem !important;
+    padding: 8px 15px !important;
+  }
 }
 
 @media (max-width: 576px) {
-    .form-container {
-        padding: 1.5rem 1rem !important;
-        gap: 1rem !important;
-        max-width: 300px !important;
-        margin: 1rem auto !important;
-    }
-    
-    .form-container h2 {
-        font-size: 1.3rem !important;
-        letter-spacing: 1px !important;
-    }
-    
-    input {
-        padding: 0.6rem 0.8rem !important;
-        font-size: 0.9rem !important;
-    }
-    
-    .submit-button {
-        padding: 0.8rem !important;
-        font-size: 0.9rem !important;
-    }
-    
-    .input-container {
-        width: 100% !important;
-    }
-    
-    .password-requirements {
-        grid-template-columns: 1fr;
-        gap: 4px;
-    }
-    
-    .password-requirements span {
-        font-size: 0.75rem;
-        justify-content: center;
-    }
-    
-    .notification-box {
-        top: 70px !important;
-        right: 5px !important;
-        font-size: 0.85rem !important;
-        padding: 6px 12px !important;
-    }
+  .form-container {
+    padding: 1.5rem 1rem !important;
+    gap: 1rem !important;
+    max-width: 300px !important;
+    margin: 1rem auto !important;
+  }
+
+  .form-container h2 {
+    font-size: 1.3rem !important;
+    letter-spacing: 1px !important;
+  }
+
+  input {
+    padding: 0.6rem 0.8rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  .submit-button {
+    padding: 0.8rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  .input-container {
+    width: 100% !important;
+  }
+
+  .password-requirements {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .password-requirements span {
+    font-size: 0.75rem;
+    justify-content: center;
+  }
+
+  .notification-box {
+    top: 70px !important;
+    right: 5px !important;
+    font-size: 0.85rem !important;
+    padding: 6px 12px !important;
+  }
 }
 
 @media (max-width: 400px) {
-    .form-container {
-        padding: 1rem !important;
-        max-width: 280px !important;
-        margin: 0.5rem auto !important;
-    }
-    
-    .form-container h2 {
-        font-size: 1.2rem !important;
-    }
-    
-    .password-requirements-box {
-        padding: 8px !important;
-    }
-    
-    .notification-box {
-        font-size: 0.8rem !important;
-        padding: 5px 10px !important;
-    }
+  .form-container {
+    padding: 1rem !important;
+    max-width: 280px !important;
+    margin: 0.5rem auto !important;
+  }
+
+  .form-container h2 {
+    font-size: 1.2rem !important;
+  }
+
+  .password-requirements-box {
+    padding: 8px !important;
+  }
+
+  .notification-box {
+    font-size: 0.8rem !important;
+    padding: 5px 10px !important;
+  }
 }

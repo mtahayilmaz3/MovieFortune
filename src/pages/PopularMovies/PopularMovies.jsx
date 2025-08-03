@@ -12,7 +12,9 @@ const PopularMovies = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [totalPages, setTotalPages] = useState(1);
     const [genres, setGenres] = useState([]);
+    // Artık favori ve izledim state ve fonksiyonları MovieList'te yönetiliyor
     const navigate = useNavigate();
+    // Artık favori ve izledim state ve fonksiyonları MovieList'te yönetiliyor
 
     // Pagination hook'unu kullan
     const {
@@ -35,7 +37,6 @@ const PopularMovies = () => {
                 console.error('Error fetching genres:', error);
             }
         };
-
         fetchGenres();
     }, []);
 
@@ -143,7 +144,9 @@ const PopularMovies = () => {
                         <LoadingSpinner />
                     ) : (
                         <>
-                            <MovieList movies={movies} />
+                            <MovieList
+                                movies={movies}
+                            />
                             <Pagination
                                 currentPage={currentPage}
                                 totalPages={totalPages}

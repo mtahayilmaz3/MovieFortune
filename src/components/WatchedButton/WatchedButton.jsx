@@ -1,33 +1,69 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import './WatchedButton.css';
 
 const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-left' }) => {
-    const handleToggleWatched = async () => {
-        const url = `http://localhost:5001/api/watched${isWatched ? '/remove' : ''}`;
-        const method = isWatched ? 'DELETE' : 'POST';
+    const navigate = useNavigate();
+    const isLoggedIn = !!localStorage.getItem('token');
 
+    const handleChange = (e) => {
+        if (!isLoggedIn) {
+            navigate('/login');
+            return;
+        }
+
+        const shouldBeWatched = e.target.checked;
+
+        if (shouldBeWatched) {
+            addToWatched();
+        } else {
+            removeFromWatched();
+        }
+    };
+
+    const addToWatched = async () => {
         try {
-            const response = await fetch(url, {
-                method,
+            const response = await fetch('/api/watched', {
+                method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${localStorage.getItem('token')}`,
                 },
                 body: JSON.stringify({
-                    movie_id: movie.id,
+                    movieId: movie.id || movie.movie_id,
                     title: movie.title,
                     release_year: movie.release_date ? movie.release_date.split('-')[0] : null,
                     rating_average: movie.vote_average || null,
                 }),
             });
 
-            if (response.ok) {
-                onToggleWatched(movie.id, !isWatched); // Notify parent component
-            } else {
-                console.error('Failed to update watched status.');
+            if (response.ok && onToggleWatched) {
+                onToggleWatched(String(movie.id || movie.movie_id), true);
             }
         } catch (error) {
-            console.error('Error updating watched status:', error);
+            console.error('Error adding to watched:', error);
+        }
+    };
+
+    const removeFromWatched = async () => {
+        const confirmRemoval = window.confirm('Are you sure you want to remove this movie from your watched list?');
+        if (!confirmRemoval) return;
+
+        try {
+            const response = await fetch('/api/watched', {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${localStorage.getItem('token')}`,
+                },
+                body: JSON.stringify({ movieId: movie.id || movie.movie_id }),
+            });
+
+            if (response.ok && onToggleWatched) {
+                onToggleWatched(String(movie.id || movie.movie_id), false);
+            }
+        } catch (error) {
+            console.error('Error removing from watched:', error);
         }
     };
 
@@ -35,13 +71,13 @@ const WatchedButton = ({ movie, isWatched, onToggleWatched, position = 'bottom-l
         <div className={`checkbox-wrapper-10 ${position} user-select-none`}>
             <input
                 type="checkbox"
-                id={`watched-checkbox-${movie.id}`}
-                className="tgl tgl-flip"
+                id={`watched-checkbox-${movie.id || movie.movie_id}`}
+                className={`tgl tgl-flip${isWatched ? ' added' : ''}`}
                 checked={isWatched}
-                onChange={handleToggleWatched}
+                onChange={handleChange}
             />
             <label
-                htmlFor={`watched-checkbox-${movie.id}`}
+                htmlFor={`watched-checkbox-${movie.id || movie.movie_id}`}
                 data-tg-on="Watched"
                 data-tg-off="Not Watched"
                 className="tgl-btn"
