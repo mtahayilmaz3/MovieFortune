@@ -1,31 +1,3 @@
-/* Hero Container - Ana sayfa gibi background */
-.hero {
-  position: relative;
-  width: 100%;
-  height: calc(var(--vh, 1vh) * 100) !important;
-  background-attachment: scroll !important;
-  background-image: url("/public/images/background.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-/* Background karartma efekti - Ana sayfadaki gibi */
-.hero::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.7);
-  z-index: 0;
-}
-
 /* Wrapper */
 .wrapper {
   width: 100vw;
