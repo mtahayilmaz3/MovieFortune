@@ -6,6 +6,14 @@
     padding-bottom: 30px; /* Reduced bottom padding */
 }
 
+/* Mobile viewport stabilization */
+@media (max-width: 770px) {
+    .popular-movies {
+        min-height: 100%; /* Use percentage instead of vh to prevent jumping */
+        padding-bottom: 20px;
+    }
+}
+
 /* BackButton override for PopularMovies */
 .popular-movies .back-button {
     top: 80px !important;

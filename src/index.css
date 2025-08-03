@@ -28,6 +28,12 @@ body {
         background-size: cover;
         transform: translateZ(0); /* Hardware acceleration */
         will-change: transform; /* Browser optimizasyonu */
+        /* Mobile viewport stabilization */
+        min-height: 100%;
+        height: auto;
+        /* Prevent background size jumping */
+        background-size: cover !important;
+        background-position: center top !important;
     }
 }
 
@@ -37,6 +43,14 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+/* Mobile viewport stabilization for root */
+@media (max-width: 770px) {
+    #root {
+        min-height: 100%;
+        height: auto;
+    }
 }
 
 /* Main content container - should push footer down */
