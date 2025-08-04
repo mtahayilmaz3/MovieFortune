@@ -227,8 +227,8 @@ const Home = () => {
                 {/* Kartın ön yüzü */}
                 <div className="card-front">
                   <img src="/images/tarot2.png" alt="Random Movie" />
-                </div>
-                {/* Kartın arka yüzü */}
+                </div> 
+                {/*  Kartın arka yüzü */}
                 <div className="card-back">
                   <img src="/images/tarot2back.png" alt="Tarot Back" />
                   <div className="card-back-text">
