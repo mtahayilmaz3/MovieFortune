@@ -4,7 +4,14 @@
     padding: 40px 0;
     font-family: 'Raleway', sans-serif;
     border-top: 2px solid #ffd700;
+    /* Normal footer positioning - always at bottom */
+    position: relative;
+    width: 100%;
+    margin-top: auto; /* Push to bottom */
+    z-index: 10;
 }
+
+/* Remove visibility classes - not needed anymore */
 
 .footer-section {
     text-align: center;

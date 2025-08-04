@@ -213,7 +213,7 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Desktop: Sağ kart - Mobile: Sağ kart */}
+          {/* Desktop: Sağ kart -Mobile: Sağ kart */}
           <div className="col-lg-4 col-6 right-section d-flex flex-column justify-content-center align-items-center order-3">
             <div className="card-description mobile-only d-block d-lg-none">
               <h3>🎲 Kader Yolu</h3>
@@ -227,8 +227,8 @@ const Home = () => {
                 {/* Kartın ön yüzü */}
                 <div className="card-front">
                   <img src="/images/tarot2.png" alt="Random Movie" />
-                </div>
-                {/* Kartın arka yüzü */}
+                </div> 
+                {/*  Kartın arka yüzü */}
                 <div className="card-back">
                   <img src="/images/tarot2back.png" alt="Tarot Back" />
                   <div className="card-back-text">

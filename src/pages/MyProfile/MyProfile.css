@@ -155,6 +155,11 @@ body::before {
     .chart-wrapper {
         height: 230px;
     }
+    
+    /* Mobile viewport stabilization */
+    .MyProfile {
+        min-height: 100%; /* Use percentage to prevent viewport jumping */
+    }
 }
 
 /* Recent Movies Section */
