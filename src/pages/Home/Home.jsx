@@ -11,7 +11,7 @@ const Home = () => {
   });
   const [isMobile, setIsMobile] = useState(false);
 
-  // Mobile kontrolü
+  //  Mobile kontrolü
   useEffect(() => {
     const checkIsMobile = () => {
       setIsMobile(window.innerWidth <= 767);
